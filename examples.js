@@ -3,7 +3,7 @@
 const ExampleStore=(()=>{
  const cache=new Map(),jobs=new Map(),errors=new Set(),readingJobs=new Map();
  const licenses={'CC BY 2.0 FR':'https://creativecommons.org/licenses/by/2.0/fr/','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/'};
- const key=r=>'tatoeba-v1:'+r.jp+'|'+r.reading;
+ const key=r=>(r.exact?'tatoeba-form-v1:':'tatoeba-v1:')+r.jp+'|'+r.reading;
  const allowed=s=>s&&Number.isSafeInteger(s.id)&&s.id>0&&typeof s.text==='string'&&s.text.trim()&&s.text.length<=400&&Object.hasOwn(licenses,s.license)&&s.is_unapproved!==true;
  const item=s=>({id:s.id,text:s.text,lang:s.lang,owner:typeof s.owner==='string'?s.owner:'',license:s.license,direct:s.is_direct!==false});
  // Tatoeba's Hrkt text format: [word|reading|reading]. Never inject remote HTML.
@@ -37,6 +37,7 @@ const ExampleStore=(()=>{
  }
  // Only derive forms from an explicit Japanese dictionary part-of-speech tag.
  function forms(r){
+  if(r.exact)return [{jp:r.jp,reading:r.reading}];
   const out=[{jp:r.jp,reading:r.reading}],pos=String(r.pos||'').split(/\s*;\s*/),word=r.jp;
   function suffix(end,variants){if(!word.endsWith(end))return;for(const v of variants){const jp=word.slice(0,-end.length)+v,reading=String(r.reading||'').endsWith(end)?r.reading.slice(0,-end.length)+v:'';if(jp.length>=2)out.push({jp,reading})}}
   const godan={v5u:['う','い','わ','った','って'],v5k:['く','き','か','いた','いて'],v5g:['ぐ','ぎ','が','いだ','いで'],v5s:['す','し','さ','した','して'],v5t:['つ','ち','た','った','って'],v5n:['ぬ','に','な','んだ','んで'],v5b:['ぶ','び','ば','んだ','んで'],v5m:['む','み','ま','んだ','んで'],v5r:['る','り','ら','った','って'],'v5k-s':['く','き','か','った','って']};

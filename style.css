@@ -312,3 +312,9 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .reading-writing-choices .char-tab{font-size:17px;min-width:44px;width:auto;padding:8px 12px}
 .reading-word-dialog .vocab-source{margin-top:16px}
 @media(max-width:370px){.reading-form-actions{flex-direction:column}.reading-popup-controls{margin-left:0}}
+
+/* Per-form examples share the existing vocabulary sentence cards. */
+.reading-form-actions .form-example-icon{color:var(--study-example);background:var(--study-example-bg);border-color:var(--study-example-line)}
+.reading-word-dialog .example-jp>div{min-width:0;overflow-wrap:anywhere}
+.reading-word-dialog .verb-form-main{flex:1}
+@media(max-width:370px){.reading-form-actions{flex-direction:row;flex-wrap:wrap;width:94px;justify-content:flex-end}}

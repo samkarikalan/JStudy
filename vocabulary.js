@@ -192,7 +192,7 @@ const Vocabulary=(()=>{
   const sections=variants.map(v=>{
    const g=adjectiveGroups[v.kind]||groups[v.group];
    const d=v.rows.find(x=>x.id==='dictionary');
-   return '<div class="verb-summary"><div class="verb-dictionary jp">'+jp(v.dictionary,d?.reading||r.reading)+'</div><div class="verb-group">'+esc(text(g[0],g[1]))+(v.trans?' · '+esc(text(...trans[v.trans])):'')+'</div><p>'+esc(text(g[2],g[3]))+'</p>'+(v.note?'<p class="verb-note">'+esc(text(...notes[v.note]))+'</p>':'')+'</div>'+v.rows.map(row=>'<article class="verb-form-row"><div class="verb-form-main"><div class="verb-form-label">'+esc(text(...row.label))+'</div><div class="verb-form-word jp">'+jp(row.jp,row.reading)+'</div>'+(row.id==='dictionary'?'':'<div class="verb-rule"><span data-raw-jp>'+esc(row.rule)+'</span></div>')+'</div>'+(writing?'<div class="reading-form-actions">'+speaker(row.reading||row.jp)+iconButton('reading-popup-form:'+(formIndex++),'write',text('Practice writing','எழுத்துப் பயிற்சி'),'tool-icon')+'</div>':speaker(row.reading||row.jp))+'</article>').join('')
+   return '<div class="verb-summary"><div class="verb-dictionary jp">'+jp(v.dictionary,d?.reading||r.reading)+'</div><div class="verb-group">'+esc(text(g[0],g[1]))+(v.trans?' · '+esc(text(...trans[v.trans])):'')+'</div><p>'+esc(text(g[2],g[3]))+'</p>'+(v.note?'<p class="verb-note">'+esc(text(...notes[v.note]))+'</p>':'')+'</div>'+v.rows.map(row=>'<article class="verb-form-row"><div class="verb-form-main"><div class="verb-form-label">'+esc(text(...row.label))+'</div><div class="verb-form-word jp">'+jp(row.jp,row.reading)+'</div>'+(row.id==='dictionary'?'':'<div class="verb-rule"><span data-raw-jp>'+esc(row.rule)+'</span></div>')+'</div>'+(writing?'<div class="reading-form-actions">'+speaker(row.reading||row.jp)+iconButton('reading-popup-example:'+formIndex,'book',text('Examples for this form','இந்த வடிவத்திற்கான உதாரணங்கள்'),'tool-icon form-example-icon')+iconButton('reading-popup-form:'+(formIndex++),'write',text('Practice writing','எழுத்துப் பயிற்சி'),'tool-icon')+'</div>':speaker(row.reading||row.jp))+'</article>').join('')
   }).join('<hr class="forms-divider">');
   return sections+'<p class="hint">'+esc(text('∅ = remove the ending. These are grammatical patterns; some forms may not be natural for every meaning.','∅ = விகுதியை நீக்கு. இவை இலக்கண வடிவங்கள்; எல்லாப் பொருள்களுக்கும் எல்லா வடிவங்களும் இயல்பாக இருக்காது.'))+'</p>';
  }
@@ -202,13 +202,7 @@ const Vocabulary=(()=>{
  }
  function closeDialogButton(){return '<form method="dialog"><button class="vocab-icon-btn tool-icon" aria-label="'+esc(text('Close','மூடு'))+'" title="'+esc(text('Close','மூடு'))+'">'+JIcon('close')+'</button></form>'}
 
- function showVerbForms(r){
-  if(document.getElementById('verbFormsDialog'))return;
-  const html=verbDialogMarkup(r);if(!html)return;
-  const dialog=document.createElement('dialog');dialog.id='verbFormsDialog';dialog.className='verb-forms-dialog';dialog.setAttribute('aria-labelledby','verbFormsTitle');dialog.innerHTML=html;
-  dialog.addEventListener('close',()=>{dialog.remove();document.querySelector('[data-action="vocab-forms"]')?.focus()},{once:true});
-  document.body.appendChild(dialog);dialog.showModal();
- }
+ function showVerbForms(r){return showReadingForms(r,r.jp)}
  let readingPopup=null;
  const writingChars=word=>[...new Set(Array.from(word).filter(c=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々]/u.test(c)))];
  function showReadingForms(r,surface){
@@ -221,8 +215,8 @@ const Vocabulary=(()=>{
   const base=forms.find(f=>f.jp===dict)||{jp:dict,reading:r.reading};
   readingPopup={dialog,trigger,r,surface:original,base,forms,tab:'forms',formsScroll:0,formsAction:'',word:original,writingRecord:null,saved:{char,mode,playing,ink,active,pad}};
   dialog.id='readingWordDialog';dialog.className='verb-forms-dialog reading-word-dialog';dialog.setAttribute('aria-labelledby','readingWordTitle');
-  dialog.addEventListener('close',()=>{const p=readingPopup;readingPopup=null;dialog.remove();if(p){({char,mode,playing,ink,active,pad}=p.saved);if(p.trigger?.isConnected)p.trigger.focus({preventScroll:true});else document.querySelector('[data-action="reading-word:'+encodeURIComponent(surface)+'"]')?.focus({preventScroll:true})}},{once:true});
-  dialog.addEventListener('cancel',e=>{if(readingPopup?.tab==='write'){e.preventDefault();returnToForms()}});
+  dialog.addEventListener('close',()=>{const p=readingPopup;readingPopup=null;dialog.remove();if(p){({char,mode,playing,ink,active,pad}=p.saved);if(page==='vocabularyCard'&&pad!==document.querySelector('#writingPad'))bind();if(p.trigger?.isConnected)p.trigger.focus({preventScroll:true});else document.querySelector(page==='vocabularyCard'?'[data-action="vocab-forms"]':'[data-action="reading-word:'+encodeURIComponent(surface)+'"]')?.focus({preventScroll:true})}},{once:true});
+  dialog.addEventListener('cancel',e=>{if(readingPopup&&readingPopup.tab!=='forms'){e.preventDefault();returnToForms()}});
   document.body.appendChild(dialog);renderReadingPopup();dialog.showModal();
   return true;
  }
@@ -234,41 +228,60 @@ const Vocabulary=(()=>{
   mode='order';playing=false;ink={};active=null;pad=null;requestStroke(char);renderReadingPopup();
  }
  function returnToForms(){
-  const p=readingPopup;if(!p||p.tab!=='write')return;
+  const p=readingPopup;if(!p||p.tab==='forms')return;
   p.tab='forms';playing=false;active=null;renderReadingPopup();
   p.dialog.scrollTop=p.formsScroll;
   const button=p.dialog.querySelector('[data-action="'+p.formsAction+'"]');
   button?.focus({preventScroll:true});
   p.dialog.scrollTop=p.formsScroll;
  }
- function closePopup(){if(!readingPopup)return false;if(readingPopup.tab==='write')returnToForms();else readingPopup.dialog.close();return true}
+ function closePopup(){if(!readingPopup)return false;if(readingPopup.tab!=='forms')returnToForms();else readingPopup.dialog.close();return true}
+ function openFormExamples(row,index){
+  const p=readingPopup;if(!p||p.tab!=='forms')return;
+  p.formsScroll=p.dialog.scrollTop;p.formsAction='reading-popup-example:'+index;p.tab='examples';
+  p.example={row,record:{jp:row.jp,reading:row.reading,exact:true},limit:5};
+  requestFormExamples();p.dialog.scrollTop=0;
+ }
+ function requestFormExamples(action='load'){
+  const p=readingPopup,e=p?.example;if(!e||p.tab!=='examples')return;
+  const r=e.record;
+  const job=action==='more'?ExampleStore.more(r):ExampleStore.load(r,action==='retry');
+  renderReadingPopup();
+  job.then(()=>{if(readingPopup!==p||p.tab!=='examples'||p.example!==e)return;
+   renderReadingPopup();if(state.furigana)ExampleStore.hydrate(r,e.limit).then(changed=>{if(changed&&readingPopup===p&&p.tab==='examples'&&p.example===e)renderReadingPopup()})
+  });
+ }
+ function formExamplesContent(p,japanese){
+  const e=p.example,r=e.record;
+  return '<div class="verb-summary"><div class="verb-form-label">'+esc(text(...e.row.label))+'</div><div class="verb-dictionary jp">'+japanese(r)+'</div></div><p class="hint">'+esc(text(e.row.id==='stem'?'Stem examples may appear inside a longer word or form.':'Examples contain this spelling; meanings may vary by context.',e.row.id==='stem'?'வினை அடிப்படை நீண்ட சொல் அல்லது வடிவத்தினுள் வரலாம்.':'இந்த எழுத்து வடிவம் உள்ள உதாரணங்கள்; சூழலுக்கு ஏற்ப பொருள் மாறலாம்.'))+'</p>'+Furigana.markup(exampleResults(r,e.limit,'form-examples'),state.furigana);
+ }
  function renderReadingPopup(){
   const p=readingPopup;if(!p)return;
-  const tabs=iconButton('reading-popup-tab:forms','forms',text('Forms','சொல் வடிவங்கள்'),'tool-icon'+(p.tab==='forms'?' active':''),p.tab==='forms')+iconButton('reading-popup-tab:write','write',text('Writing practice','எழுத்துப் பயிற்சி'),'tool-icon'+(p.tab==='write'?' active':''),p.tab==='write');
+  const tabs=iconButton('reading-popup-tab:forms','forms',text('Forms','சொல் வடிவங்கள்'),'tool-icon'+(p.tab==='forms'?' active':''),p.tab==='forms')+(p.tab==='examples'?'':iconButton('reading-popup-tab:write','write',text('Writing practice','எழுத்துப் பயிற்சி'),'tool-icon'+(p.tab==='write'?' active':''),p.tab==='write'));
   const japanese=w=>'<span lang="ja" data-raw-jp>'+(state.furigana&&w.reading?Furigana.align(esc(w.jp),esc(w.reading)):esc(w.jp))+'</span>';
   const choices=p.surface.jp===p.base.jp?'': '<div class="char-tabs reading-writing-choices">'+[p.surface,p.base].map((w,i)=>'<button class="char-tab '+(p.word.jp===w.jp?'active':'')+'" data-action="reading-popup-word:'+i+'" aria-pressed="'+(p.word.jp===w.jp)+'">'+japanese(w)+'</button>').join('')+'</div>';
-  const section=p.tab==='forms'?verbContent(p.r,true):'<div class="reading-writing-summary"><div class="verb-dictionary jp">'+japanese(p.word)+'</div>'+choices+'</div>'+writingContent(p.writingRecord)+'<div class="vocab-source"><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>';
+  const section=p.tab==='forms'?verbContent(p.r,true):p.tab==='examples'?formExamplesContent(p,japanese):'<div class="reading-writing-summary"><div class="verb-dictionary jp">'+japanese(p.word)+'</div>'+choices+'</div>'+writingContent(p.writingRecord)+'<div class="vocab-source"><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>';
   const scroll=p.dialog.scrollTop;
-  p.dialog.innerHTML='<div class="verb-dialog-header"><div><h2 id="readingWordTitle">'+esc(p.tab==='forms'?text('Forms','சொல் வடிவங்கள்'):text('Writing practice','எழுத்துப் பயிற்சி'))+'</h2><div class="reading-popup-context">'+japanese(p.surface)+(p.base.jp!==p.surface.jp?' → '+japanese(p.base):'')+'</div></div><div class="reading-popup-controls">'+tabs+iconButton('reading-popup-close','close',p.tab==='write'?text('Close writing and return to forms','எழுத்துப் பயிற்சியை மூடி வடிவங்களுக்குத் திரும்பு'):text('Close','மூடு'),'tool-icon')+'</div></div><div class="verb-dialog-body">'+section+'</div>';
+  p.dialog.innerHTML='<div class="verb-dialog-header"><div><h2 id="readingWordTitle">'+esc(p.tab==='forms'?text('Forms','சொல் வடிவங்கள்'):p.tab==='examples'?text('Examples','உதாரணங்கள்'):text('Writing practice','எழுத்துப் பயிற்சி'))+'</h2><div class="reading-popup-context">'+japanese(p.surface)+(p.base.jp!==p.surface.jp?' → '+japanese(p.base):'')+'</div></div><div class="reading-popup-controls">'+tabs+iconButton('reading-popup-close','close',p.tab!=='forms'?text('Return to forms','வடிவங்களுக்குத் திரும்பு'):text('Close','மூடு'),'tool-icon')+'</div></div><div class="verb-dialog-body">'+section+'</div>';
   p.dialog.scrollTop=scroll||0;
   if(p.tab==='write')bind();else{pad=null;active=null}
  }
  function refreshWriting(){if(readingPopup)renderReadingPopup();else render()}
- function examplesSection(r){
-  if(r.kanaOnly)return '';
-  const status=ExampleStore.status(r),title=text('Examples','உதாரணங்கள்'),rows=ExampleStore.get(r),shown=rows.slice(0,examplesLimit),more=rows.length>shown.length||ExampleStore.hasMore(r);
+ function exampleResults(r,limit,prefix){
+  const status=ExampleStore.status(r),rows=ExampleStore.get(r),shown=rows.slice(0,limit),more=rows.length>shown.length||ExampleStore.hasMore(r);
   const jisho='<a class="example-jisho" href="https://jisho.org/search/'+encodeURIComponent(r.jp+' #sentences')+'" target="_blank" rel="noopener">Jisho '+text('examples','உதாரணங்கள்')+' ↗</a>';
-  let body='';
-  if(examplesOpen){
-   body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp)+'</div>'+speaker(x.jp.text)+'</div><div class="example-bottom"><div class="example-meanings"><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'</div><details class="example-source"><summary aria-label="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'" title="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'">'+JIcon('info')+'</summary><div class="example-credit"><a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a><br>JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></details></div></article>').join('');
+   let body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp)+'</div>'+speaker(x.jp.text)+'</div><div class="example-bottom"><div class="example-meanings"><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'</div><details class="example-source"><summary aria-label="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'" title="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'">'+JIcon('info')+'</summary><div class="example-credit"><a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a><br>JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></details></div></article>').join('');
    if(status==='loading'||status==='new')body+='<p class="muted" role="status">'+text('Loading examples…','உதாரணங்கள் ஏற்றப்படுகின்றன…')+'</p>';
-   else if(status==='error')body+='<div class="row"><p class="muted" role="status">'+text('Could not load more examples. Try again or open Jisho.','மேலும் உதாரணங்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.')+'</p>'+iconButton('vocab-examples-retry','reset',text('Retry examples','மீண்டும் முயலவும்'),'tool-icon')+'</div>';
-   else if(more)body+='<div class="row example-more"><span class="muted">'+shown.length+' '+text('examples shown','உதாரணங்கள்')+'</span>'+iconButton('vocab-examples-more','more',text('Load more examples','மேலும் உதாரணங்கள்'),'tool-icon')+'</div>';
+   else if(status==='error')body+='<div class="row"><p class="muted" role="status">'+text('Could not load more examples. Try again or open Jisho.','மேலும் உதாரணங்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.')+'</p>'+iconButton(prefix+'-retry','reset',text('Retry examples','மீண்டும் முயலவும்'),'tool-icon')+'</div>';
+   else if(more)body+='<div class="row example-more"><span class="muted">'+shown.length+' '+text('examples shown','உதாரணங்கள்')+'</span>'+iconButton(prefix+'-more','more',text('Load more examples','மேலும் உதாரணங்கள்'),'tool-icon')+'</div>';
    else body+='<p class="hint" role="status">'+(shown.length?text('All available examples shown.','கிடைக்கும் உதாரணங்கள் அனைத்தும் காட்டப்பட்டுள்ளன.'):text('No suitable examples found.','பொருத்தமான உதாரணங்கள் கிடைக்கவில்லை.'))+'</p>';
    if(shown.length)body+='<p class="hint">'+'<a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a> · '+text('Tamil shown where available.','கிடைக்கும் தமிழ்ப் பொருள் மட்டும் காட்டப்படும்.')+'</p>';
-   body='<div id="exampleResults" aria-live="polite">'+body+jisho+'</div>';
-  }
-  return '<section class="vocab-examples"><div class="row writing-heading"><h2>'+title+'</h2>'+iconButton('vocab-examples','book',examplesOpen?text('Hide examples','உதாரணங்களை மறை'):text('Show examples','உதாரணங்களைக் காண்க'),'tool-icon'+(examplesOpen?' active':''),examplesOpen)+'</div>'+body+'</section>';
+  return '<div id="'+(r.exact?'formExampleResults':'exampleResults')+'" aria-live="polite">'+body+jisho+'</div>';
+ }
+ function examplesSection(r){
+  if(r.kanaOnly)return '';
+  const title=text('Examples','உதாரணங்கள்');
+  return '<section class="vocab-examples"><div class="row writing-heading"><h2>'+title+'</h2>'+iconButton('vocab-examples','book',examplesOpen?text('Hide examples','உதாரணங்களை மறை'):text('Show examples','உதாரணங்களைக் காண்க'),'tool-icon'+(examplesOpen?' active':''),examplesOpen)+'</div>'+(examplesOpen?exampleResults(r,examplesLimit,'vocab-examples'):'')+'</section>';
  }
  function requestExamples(r,action='load'){
   const id=r.id,job=action==='more'?ExampleStore.more(r):ExampleStore.load(r,action==='retry');
@@ -303,7 +316,7 @@ const Vocabulary=(()=>{
   writingContent(r)+
   '</div><div class="vocab-source"><a href="https://jisho.org/search/'+encodeURIComponent(r.jp)+'" target="_blank" rel="noopener">Jisho.org</a><span>·</span><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a><span>·</span><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></section>';
  }
- function count(){const el=document.querySelector('#writingCount');if(el)el.textContent=text('Your strokes: ','நீங்கள் எழுதிய கோடுகள்: ')+(ink[drawingKey()]||[]).length+' / '+(StrokeStore.get(char)||[]).length}
+ function count(){const el=(readingPopup?.tab==='write'?readingPopup.dialog:document).querySelector('#writingCount');if(el)el.textContent=text('Your strokes: ','நீங்கள் எழுதிய கோடுகள்: ')+(ink[drawingKey()]||[]).length+' / '+(StrokeStore.get(char)||[]).length}
  function point(e){
   const r=pad.getBoundingClientRect();if(!r.width||!r.height)return [0,0];return [Math.max(0,Math.min(109,(e.clientX-r.left)*109/r.width)),Math.max(0,Math.min(109,(e.clientY-r.top)*109/r.height))];
  }
@@ -313,12 +326,15 @@ const Vocabulary=(()=>{
   active=null;count();
  }
  function bind(){
-  pad=document.querySelector('#writingPad');active=null;if(!pad)return;
+  pad=(readingPopup?.tab==='write'?readingPopup.dialog:document).querySelector('#writingPad');active=null;if(!pad)return;
   pad.addEventListener('pointerdown',e=>{if(active||e.button>0)return;e.preventDefault();pad.setPointerCapture?.(e.pointerId);const points=[point(e)],el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('class','handwritten-stroke');el.setAttribute('d',pointsToD(points));pad.querySelector('#writingInk').appendChild(el);active={id:e.pointerId,points,el}});
   pad.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId)return;e.preventDefault();const events=e.getCoalescedEvents?.()||[e];for(const sample of events){const p=point(sample),last=active.points.at(-1);if(Math.hypot(p[0]-last[0],p[1]-last[1])>.25)active.points.push(p)}active.el.setAttribute('d',pointsToD(active.points))});
   pad.addEventListener('pointerup',finish);pad.addEventListener('pointercancel',finish);pad.addEventListener('lostpointercapture',finish);
  }
  function handle(action,value){
+  if(action==='reading-popup-example'&&readingPopup){const row=readingPopup.forms[Number(value)];if(row)openFormExamples(row,value);return}
+  if(action==='form-examples-more'&&readingPopup?.tab==='examples'){const e=readingPopup.example;e.limit=Math.min(e.limit,ExampleStore.get(e.record).length)+5;if(ExampleStore.get(e.record).length<e.limit&&ExampleStore.hasMore(e.record))requestFormExamples('more');else{renderReadingPopup();if(state.furigana)ExampleStore.hydrate(e.record,e.limit).then(changed=>{if(changed&&readingPopup?.tab==='examples'&&readingPopup.example===e)renderReadingPopup()})}return}
+  if(action==='form-examples-retry'&&readingPopup?.tab==='examples'){requestFormExamples('retry');return}
   if(action==='reading-popup-close'){closePopup();return}
   if(action==='reading-popup-tab'&&readingPopup){if(value==='write'&&readingPopup.tab==='forms'){selectPopupWord(readingPopup.word,'reading-popup-tab:write');readingPopup.dialog.scrollTop=0}else if(value==='forms')returnToForms();return}
   if(action==='reading-popup-form'&&readingPopup){const row=readingPopup.forms[Number(value)];if(row){selectPopupWord(row,'reading-popup-form:'+value);readingPopup.dialog.scrollTop=0}return}
