@@ -215,6 +215,8 @@ const Reading=(()=>{
  const entries=()=>state.reading||{};
  const completed=()=>scopedPassages().filter(p=>entries()[p.id]).length;
  const record=p=>entries()[p.id];
+ function snapshot(){return {current,choices:choices.slice(),result}}
+ function restoreView(view){({current,choices,result}=view)}
  function start(id){const p=byId(id);if(!p)return;current=id;choices=Array(p.questions.length).fill(null);result=null}
  function list(){
   const passages=scopedPassages(),status=ReadingLibrary.getStatus(scope),title=local('Load more reading passages','மேலும் வாசிப்புப் பகுதிகளை ஏற்று');
@@ -234,5 +236,5 @@ const Reading=(()=>{
  }
  function restore(target,source){const known=new Map(allPassages().map(p=>[p.id,p.questions.length]));for(const [id,r] of Object.entries(source||{})){const max=known.get(id)||(ReadingLibrary.idPattern.test(id)?10:0);if(max&&r&&Number.isInteger(r.last)&&Number.isInteger(r.best)&&r.last>=0&&r.best>=r.last&&r.best<=max&&Number.isInteger(r.attempts)&&r.attempts>0&&Number.isFinite(r.at))target[id]={last:r.last,best:r.best,attempts:r.attempts,at:r.at}}}
  function progress(){const passages=scopedPassages();return '<section class="card"><h2>Reading practice</h2><p>'+completed()+' / '+passages.length+' passages completed</p>'+bar(completed(),passages.length)+(completed()?passages.filter(p=>record(p)).map(p=>'<div class="word-row"><div><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.level)+' · '+record(p).attempts+' attempt(s)</div></div><span class="tag">Best '+record(p).best+'/'+p.questions.length+'</span></div>').join(''):'<p class="muted">Your reading results will appear here.</p>')+button('Reading practice','nav:reading','full secondary')+'</section>'}
- return {list,display,start,handle,restore,progress,completed,byId,allPassages};
+ return {snapshot,restoreView,list,display,start,handle,restore,progress,completed,byId,allPassages};
 })();

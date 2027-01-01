@@ -87,6 +87,8 @@ const Vocabulary=(()=>{
  }
  function enter(id){query='';limit=40;return load(id)}
  function setQuery(value){query=value;limit=40}
+ function snapshot(){return {query,limit,current,char,mode,playing,ink,examplesOpen,examplesLimit}}
+ function restoreView(view){({query,limit,current,char,mode,playing,ink,examplesOpen,examplesLimit}=view);active=null;pad=null}
  function more(){limit+=40}
  function categoryList(id){
   if(errors.has(id))return '<p class="empty">'+text('Vocabulary could not be loaded. Connect to the internet and retry.','சொற்களை ஏற்ற முடியவில்லை. இணையத்துடன் இணைத்து மீண்டும் முயலவும்.')+'</p>'+iconButton('vocab-retry','reset',text('Retry','மீண்டும் முயலவும்'),'tool-icon');
@@ -217,18 +219,29 @@ const Vocabulary=(()=>{
   // With kana aliases (ひきます), the dictionary form may use kanji (弾く).
   const original=forms.find(f=>f.jp===surface)||{jp:surface,reading:/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(surface)?surface:''};
   const base=forms.find(f=>f.jp===dict)||{jp:dict,reading:r.reading};
-  readingPopup={dialog,trigger,r,surface:original,base,forms,tab:'forms',word:original,writingRecord:null,saved:{char,mode,playing,ink,active,pad}};
+  readingPopup={dialog,trigger,r,surface:original,base,forms,tab:'forms',formsScroll:0,formsAction:'',word:original,writingRecord:null,saved:{char,mode,playing,ink,active,pad}};
   dialog.id='readingWordDialog';dialog.className='verb-forms-dialog reading-word-dialog';dialog.setAttribute('aria-labelledby','readingWordTitle');
   dialog.addEventListener('close',()=>{const p=readingPopup;readingPopup=null;dialog.remove();if(p){({char,mode,playing,ink,active,pad}=p.saved);if(p.trigger?.isConnected)p.trigger.focus({preventScroll:true});else document.querySelector('[data-action="reading-word:'+encodeURIComponent(surface)+'"]')?.focus({preventScroll:true})}},{once:true});
+  dialog.addEventListener('cancel',e=>{if(readingPopup?.tab==='write'){e.preventDefault();returnToForms()}});
   document.body.appendChild(dialog);renderReadingPopup();dialog.showModal();
   return true;
  }
- function selectPopupWord(word){
+ function selectPopupWord(word,action=''){
   if(!readingPopup)return;
+  if(readingPopup.tab==='forms'){readingPopup.formsScroll=readingPopup.dialog.scrollTop;readingPopup.formsAction=action||'reading-popup-tab:write'}
   readingPopup.word=word;readingPopup.tab='write';readingPopup.writingRecord={...readingPopup.r,jp:word.jp,reading:word.reading,chars:writingChars(word.jp)};
   char=readingPopup.writingRecord.chars.find(c=>/\p{Script=Han}/u.test(c))||readingPopup.writingRecord.chars[0]||'';
   mode='order';playing=false;ink={};active=null;pad=null;requestStroke(char);renderReadingPopup();
  }
+ function returnToForms(){
+  const p=readingPopup;if(!p||p.tab!=='write')return;
+  p.tab='forms';playing=false;active=null;renderReadingPopup();
+  p.dialog.scrollTop=p.formsScroll;
+  const button=p.dialog.querySelector('[data-action="'+p.formsAction+'"]');
+  button?.focus({preventScroll:true});
+  p.dialog.scrollTop=p.formsScroll;
+ }
+ function closePopup(){if(!readingPopup)return false;if(readingPopup.tab==='write')returnToForms();else readingPopup.dialog.close();return true}
  function renderReadingPopup(){
   const p=readingPopup;if(!p)return;
   const tabs=iconButton('reading-popup-tab:forms','forms',text('Forms','சொல் வடிவங்கள்'),'tool-icon'+(p.tab==='forms'?' active':''),p.tab==='forms')+iconButton('reading-popup-tab:write','write',text('Writing practice','எழுத்துப் பயிற்சி'),'tool-icon'+(p.tab==='write'?' active':''),p.tab==='write');
@@ -236,7 +249,7 @@ const Vocabulary=(()=>{
   const choices=p.surface.jp===p.base.jp?'': '<div class="char-tabs reading-writing-choices">'+[p.surface,p.base].map((w,i)=>'<button class="char-tab '+(p.word.jp===w.jp?'active':'')+'" data-action="reading-popup-word:'+i+'" aria-pressed="'+(p.word.jp===w.jp)+'">'+japanese(w)+'</button>').join('')+'</div>';
   const section=p.tab==='forms'?verbContent(p.r,true):'<div class="reading-writing-summary"><div class="verb-dictionary jp">'+japanese(p.word)+'</div>'+choices+'</div>'+writingContent(p.writingRecord)+'<div class="vocab-source"><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>';
   const scroll=p.dialog.scrollTop;
-  p.dialog.innerHTML='<div class="verb-dialog-header"><div><h2 id="readingWordTitle">'+esc(p.tab==='forms'?text('Forms','சொல் வடிவங்கள்'):text('Writing practice','எழுத்துப் பயிற்சி'))+'</h2><div class="reading-popup-context">'+japanese(p.surface)+(p.base.jp!==p.surface.jp?' → '+japanese(p.base):'')+'</div></div><div class="reading-popup-controls">'+tabs+closeDialogButton()+'</div></div><div class="verb-dialog-body">'+section+'</div>';
+  p.dialog.innerHTML='<div class="verb-dialog-header"><div><h2 id="readingWordTitle">'+esc(p.tab==='forms'?text('Forms','சொல் வடிவங்கள்'):text('Writing practice','எழுத்துப் பயிற்சி'))+'</h2><div class="reading-popup-context">'+japanese(p.surface)+(p.base.jp!==p.surface.jp?' → '+japanese(p.base):'')+'</div></div><div class="reading-popup-controls">'+tabs+iconButton('reading-popup-close','close',p.tab==='write'?text('Close writing and return to forms','எழுத்துப் பயிற்சியை மூடி வடிவங்களுக்குத் திரும்பு'):text('Close','மூடு'),'tool-icon')+'</div></div><div class="verb-dialog-body">'+section+'</div>';
   p.dialog.scrollTop=scroll||0;
   if(p.tab==='write')bind();else{pad=null;active=null}
  }
@@ -306,8 +319,9 @@ const Vocabulary=(()=>{
   pad.addEventListener('pointerup',finish);pad.addEventListener('pointercancel',finish);pad.addEventListener('lostpointercapture',finish);
  }
  function handle(action,value){
-  if(action==='reading-popup-tab'&&readingPopup){if(value==='write'){selectPopupWord(readingPopup.word);readingPopup.dialog.scrollTop=0}else if(value==='forms'){readingPopup.tab='forms';renderReadingPopup();readingPopup.dialog.scrollTop=0}return}
-  if(action==='reading-popup-form'&&readingPopup){const row=readingPopup.forms[Number(value)];if(row){selectPopupWord(row);readingPopup.dialog.scrollTop=0}return}
+  if(action==='reading-popup-close'){closePopup();return}
+  if(action==='reading-popup-tab'&&readingPopup){if(value==='write'&&readingPopup.tab==='forms'){selectPopupWord(readingPopup.word,'reading-popup-tab:write');readingPopup.dialog.scrollTop=0}else if(value==='forms')returnToForms();return}
+  if(action==='reading-popup-form'&&readingPopup){const row=readingPopup.forms[Number(value)];if(row){selectPopupWord(row,'reading-popup-form:'+value);readingPopup.dialog.scrollTop=0}return}
   if(action==='reading-popup-word'&&readingPopup){const row=[readingPopup.surface,readingPopup.base][Number(value)];if(row){selectPopupWord(row);readingPopup.dialog.scrollTop=0}return}
   const r=readingPopup?readingPopup.writingRecord:byId(current);if(!r)return;
   if(action==='vocab-forms')showVerbForms(r);
@@ -322,5 +336,5 @@ const Vocabulary=(()=>{
   else if(action==='vocab-undo'){(ink[drawingKey()]||[]).pop();refreshWriting()}
   else if(action==='vocab-clear'){ink[drawingKey()]=[];refreshWriting()}
  }
- return {verbDialogMarkup,showReadingForms,records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more};
+ return {snapshot,restoreView,closePopup,verbDialogMarkup,showReadingForms,records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more};
 })();
