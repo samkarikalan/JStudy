@@ -134,6 +134,51 @@ const ReadingLibrary=(()=>{
  return {hydrate,all,more,getStatus,idPattern};
 })();
 
+// Word colors are based on verified vocabulary tags and known surface forms.
+// Unknown or ambiguous words stay in the normal text color. Keep ruby markup intact.
+const ReadingTypography=(()=>{
+ const lex={"noun":"かさ りんご ケーキ コーヒー サンドイッチ スーパー バドミントン パン 一人 一度 一時 一緒 一部 世代 予報 予定 予約 交流 交通 仕事 仕組み 代金 以降 会 会場 会社 会話 会議 低下 体育館 作業 依存 価格 保存 個々 側面 働き 公園 内容 円 写真 出席 出来事 判断 利用 利用者 前提 努力 効果 動物園 区別 区域 単語 博物館 原文 原材料 参加 友 友だち 唯一 商品 商店街 問題 図書館 地域 場 場合 場所 増加 声 変化 変更 外部 天気予報 太鼓 姉 存在 学校 学生 学習 安心 定休日 実現 実績 実験 家 家族 容器 対応 尊重 導入 小学生 展示 市 希望 延長 強調 形 形式 役割 情報 意味 意図 意見 意識 成功 手段 手続き 技術 持参 指標 指示 改善 教室 散歩 数値 文化 文章 料理 料金 方法 有料 本 材料 来館者 桜 検討 構造 機会 機能 欠席 正解 歩 比較 水筒 活動 消費者 混雑 清掃 測定 準備 演奏 無料 牛乳 理解 環境 生活 産地 用意 留守 発言 登録 目的 相手 相談窓口 短縮 確保 確認 禁止 移動 紅茶 経験 結果 練習 美術館 習慣 翻訳 自転車 荷物 行 行為 表現 補給 要求 視点 解決 言語 記号 記憶 記録 訳 訳文 評価 説明 読み 読書 議題 販売 責任 資料 質 質問 趣味 距離 近く 近所 通勤 連絡 運賃 違い 選択 配達 重視 量 開催 間 関係 関心 際 集中 雨 電話 電車 青 音楽 食べ物 食品 飲み物 駅 駐車場","verb":"かかります かかる 乗って 乗ります 予約して 会います 会話できる 余った 作った 作る 使え 使える 使って 使わない 保存される 借りた 借りる 偏る 働け 働ける 写す 出かける 出て 分からない 分かりました 分ける 判断すれば 利用して 加えて 助ける 努力して 参加した 参加したい 参加しました 参加できます 合え 合える 合わせ 合わせて 向け 含まれる 増えた 増えて 増やす 増やせ 増やせば 変更します 失う 始まった 始めた 始めて 始めました 存在しない 学ぶ 安心できる 実現する 導入した 届ける 帰って 帰る 忘れない 応じた 応じる 思います 思って 思われる 感じて 感じない 成功させる 持って 持ってきて 持ってきます 持って行きます 捉える 捨てる 撮る 散歩します 整え 整える 書き出し 来ました 果たして 歩きます 歩く 残した 求める 決める 減らす 減る 理解できる 生じる 用いる 用意して 申し込む 申し込んだ 申し込んで 異なる 着け 着ける 知りません 知りませんでした 確かめる 確認する 確認できる 示さない 示した 示す 移動させている 空いて 築く 終わった 終わったら 終わって 経験した 続け 続ければ 繰り返す 考えます 考える 聞く 行う 行きます 補う 補給できる 要求される 見た 見る 見落とす 覚えて 覚えている 解決した 訳した 話して 話し合え 話し合える 話せ 話せば 認める 説明できる 読む 読め 読める 読書した 読書したい 調べた 調べれば 買います 買う 起きます 起きる 足りない 込んだ 込んで 返して 返せ 迫られる 送った 連絡します 過ごす 選ぶ 選べ 選べます 開きます 降りて 集まる 集中して 電話して 頼って 食べて 食べます 飲みます 飲む","adjective":"きれい 丁寧 丁寧な 不便 不自然 便利 便利な 共通 別 別な 単純 単純な 危険 同じ 多い 多かった 大人 大切 好き 好きで 妥当 妥当だ 安心で 容易 容易にする 少ない 必要 必要で 必要です 必要な 忠実 新しい 明るい 有利 有利だ 望ましい 楽しい 正確 特別 特別な 確か 自由 自由な 若い 複雑 複雑で 詳しい 豊か 豊かにする 身近 適切 重要 重要だ 重要な 長い 青い 静か 非効率 面倒だ","time":"あした きのう きょう 今日 今朝 前日 午前 午後 営業時間 土曜日 夜 平日 日曜日 明日 昨日 昼 時間 月曜日 朝 木曜日 本日 来週 毎日 毎月 毎朝 水曜日 火曜日 第一日曜日 終了時刻 貸出期間 返却日 通勤時間 週末 金曜日 開始時刻 集合時間"};
+ const byFirst=new Map();
+ for(const [kind,words] of Object.entries(lex))for(const word of words.split(' ')){
+  if(!byFirst.has(word[0]))byFirst.set(word[0],[]);
+  byFirst.get(word[0]).push({word,kind});
+ }
+ for(const rows of byFirst.values())rows.sort((a,b)=>b.word.length-a.word.length);
+ const han=c=>!!c&&/[\p{Script=Han}々]/u.test(c);
+ const timed=/^(?:[〇零一二三四五六七八九十百千]+|[0-9０-９]+)(?:時間|時(?:半|(?:[一二三四五六七八九十]+|[0-9０-９]+)分)?|分間?|日間?|週間|か月|ヶ月|円|歳|人|個|つ|冊|本|回)/u;
+ function markup(source,enabled){
+  // Map visible offsets back to the original string. An explicit furigana run
+  // remains indivisible, so a color span never cuts through a ruby annotation.
+  let text='',rawAt=[],boundaries=new Set(),rawPos=0;
+  const ordinary=end=>{while(rawPos<end){rawAt[text.length]=rawPos;text+=source[rawPos++]}rawAt[text.length]=rawPos};
+  for(const m of source.matchAll(/【([^|]+)\|([^】]+)】/g)){
+   ordinary(m.index);boundaries.add(text.length);rawAt[text.length]=m.index;text+=m[1];rawPos=m.index+m[0].length;rawAt[text.length]=rawPos;boundaries.add(text.length);
+  }
+  ordinary(source.length);
+  const render=(from,to)=>Furigana.annotated(source.slice(rawAt[from],rawAt[to]),enabled);
+  let out='',start=0,i=0,lastMatch=-1;
+  while(i<text.length){
+   if(rawAt[i]===undefined){i++;continue}
+   const time=text.slice(i).match(timed)?.[0];
+   const options=[...(time?[{word:time,kind:'time'}]:[]),...(byFirst.get(text[i])||[])].sort((a,b)=>b.word.length-a.word.length||(a.kind==='time'?-1:0));
+   const match=options.find(({word})=>{
+    const end=i+word.length;
+    if(!text.startsWith(word,i)||rawAt[end]===undefined)return false;
+    // Do not color a partial unknown kanji compound.
+    if(han(text[i-1])&&han(word[0])&&!boundaries.has(i)&&lastMatch!==i)return false;
+    if(han(word.at(-1))&&han(text[end])&&!boundaries.has(end)&&!text.slice(end).match(timed))return false;
+    return true;
+   });
+   if(!match){i++;continue}
+   const end=i+match.word.length;
+   out+=render(start,i)+'<span class="reading-word reading-word--'+match.kind+'">'+render(i,end)+'</span>';
+   start=end;i=end;lastMatch=end;
+  }
+  return out+render(start,text.length);
+ }
+ return {markup};
+})();
+
 const Reading=(()=>{
  let current='',choices=[],result=null;
  const levels=['N5','N4','N3','N2','N1'];
@@ -141,6 +186,7 @@ const Reading=(()=>{
  const byId=id=>allPassages().find(p=>p.id===id);
  const plain=s=>s.replace(/【([^|]+)\|([^】]+)】/g,'$1');
  const annotated=s=>Furigana.annotated(s,state.furigana);
+ const colored=s=>ReadingTypography.markup(s,state.furigana);
  const entries=()=>state.reading||{};
  const completed=()=>scopedPassages().filter(p=>entries()[p.id]).length;
  const record=p=>entries()[p.id];
@@ -153,7 +199,7 @@ const Reading=(()=>{
  }
  function display(id){const p=byId(id);if(!p)return list();if(current!==id)start(id);
  const tally=choices.filter(x=>x!==null).length, checked=result!==null;
- return '<section class="card reading-passage"><div class="row"><span class="tag">'+esc(p.level)+'</span><span class="muted">'+p.minutes+' min · '+esc(p.type)+'</span></div><h2 class="reading-title jp" lang="ja">'+esc(p.jp)+'</h2><div class="row reading-tools"><span class="hint">Listen to Japanese</span>'+speaker(plain(p.text))+'</div><p class="reading jp" lang="ja">'+annotated(p.text)+'</p><details><summary>Vocabulary help</summary>'+p.words.map(wordRow).join('')+'</details></section><section class="card"><div class="row"><h2>Comprehension</h2><span class="tag">'+tally+'/'+p.questions.length+'</span></div>'+bar(tally,p.questions.length)+p.questions.map((q,i)=>'<fieldset class="reading-question"><legend><span class="question-number">'+(i+1)+'.</span> <span class="jp" lang="ja">'+annotated(q[0])+'</span></legend>'+(q[4]?'<details class="question-help"><summary>தமிழில் கேள்வி</summary><p class="muted">'+esc(q[4])+'</p></details>':'')+q[1].map((option,j)=>'<button class="option reading-option '+(checked?(j===q[2]?'correct':choices[i]===j?'wrong':''):choices[i]===j?'selected':'')+'" data-action="reading-answer:'+i+'-'+j+'" aria-pressed="'+(choices[i]===j)+'" '+(checked?'disabled':'')+'><span class="option-marker" aria-hidden="true">'+(checked?(j===q[2]?'✓':choices[i]===j?'×':'○'):choices[i]===j?'●':'○')+'</span><span class="jp" lang="ja">'+annotated(option)+'</span></button>').join('')+(checked?'<p class="notice">'+esc(q[3])+'</p>':'')+'</fieldset>').join('')+(!checked?'<button class="button full" data-action="reading-check" '+(tally!==p.questions.length?'disabled':'')+'>Check answers</button>':'')+'</section>'+(checked?'<section class="card" id="reading-result" tabindex="-1"><h2>Result</h2><div class="metric"><div><strong>'+result+' / '+p.questions.length+'</strong>Correct</div><div><strong>'+Math.round(result/p.questions.length*100)+'%</strong>Score</div></div><p class="muted">Your best score: '+record(p).best+'/'+p.questions.length+'</p><details><summary>'+local('English translation','தமிழ் மொழிபெயர்ப்பு')+'</summary><p class="reading-translation">'+esc(p.translation)+'</p></details><div class="controls">'+button('Try again','reading-retry','secondary')+button('Reading list','nav:reading')+'</div></section>':'');
+ return '<section class="card reading-passage"><div class="row"><span class="tag">'+esc(passageLevel[p.level]||p.level)+'</span><span class="muted">'+p.minutes+' min · '+esc(p.type)+'</span></div><h2 class="reading-title jp" lang="ja">'+esc(p.jp)+'</h2><div class="row reading-tools"><span class="hint">Listen to Japanese</span>'+speaker(plain(p.text))+'</div><p class="reading jp" lang="ja">'+colored(p.text)+'</p><details><summary>Vocabulary help</summary>'+p.words.map(wordRow).join('')+'</details></section><section class="card"><div class="row"><h2>Comprehension</h2><span class="tag">'+tally+'/'+p.questions.length+'</span></div>'+bar(tally,p.questions.length)+p.questions.map((q,i)=>'<fieldset class="reading-question"><legend><span class="question-number">'+(i+1)+'.</span> <span class="jp" lang="ja">'+colored(q[0])+'</span></legend>'+(q[4]?'<details class="question-help"><summary>தமிழில் கேள்வி</summary><p class="muted">'+esc(q[4])+'</p></details>':'')+q[1].map((option,j)=>'<button class="option reading-option '+(checked?(j===q[2]?'correct':choices[i]===j?'wrong':''):choices[i]===j?'selected':'')+'" data-action="reading-answer:'+i+'-'+j+'" aria-pressed="'+(choices[i]===j)+'" '+(checked?'disabled':'')+'><span class="option-marker" aria-hidden="true">'+(checked?(j===q[2]?'✓':choices[i]===j?'×':'○'):choices[i]===j?'●':'○')+'</span><span class="jp" lang="ja">'+annotated(option)+'</span></button>').join('')+(checked?'<p class="notice">'+esc(q[3])+'</p>':'')+'</fieldset>').join('')+(!checked?'<button class="button full" data-action="reading-check" '+(tally!==p.questions.length?'disabled':'')+'>Check answers</button>':'')+'</section>'+(checked?'<section class="card" id="reading-result" tabindex="-1"><h2>Result</h2><div class="metric"><div><strong>'+result+' / '+p.questions.length+'</strong>Correct</div><div><strong>'+Math.round(result/p.questions.length*100)+'%</strong>Score</div></div><p class="muted">Your best score: '+record(p).best+'/'+p.questions.length+'</p><details><summary>'+local('English translation','தமிழ் மொழிபெயர்ப்பு')+'</summary><p class="reading-translation">'+esc(p.translation)+'</p></details><div class="controls">'+button('Try again','reading-retry','secondary')+button('Reading list','nav:reading')+'</div></section>':'');
  }
  function handle(verb,val){if(verb==='reading-more'){ReadingLibrary.more(scope);return}const p=byId(current);if(!p)return;
  if(verb==='reading-answer'&&result===null){const [i,j]=val.split('-').map(Number);if(p.questions[i]?.[1][j]!==undefined){choices[i]=j;render();app.querySelector('[data-action="reading-answer:'+i+'-'+j+'"]')?.focus({preventScroll:true})}}

@@ -1,6 +1,6 @@
 # JStudy – Japanese learning
 
-Version 1.19. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.20. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
@@ -51,3 +51,5 @@ Version 1.17 introduces a shared level dashboard (All, N5–N1), scoped vocabula
 Version 1.18 removes the duplicate learning-language selector from the level-selection home screen; Settings remains the only language control.
 
 Version 1.19 adds on-demand reading practice packs, English/Tamil translations and explanations, and IndexedDB reading pack storage. JStudy original practice is separate from linked official JLPT workbooks. To expand the library, add an immutable reading-<level>-<id>.json pack and append its entry to data/reading-index.json; no app version bump required for content-only packs.
+
+Version 1.20 improves reading typography and highlights known word categories using theme-aware colors: nouns, verbs, adjectives and time/number expressions. Uncertain matches use the default text color. Existing question flow and scoring are unchanged.
