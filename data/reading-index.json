@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "level": "N5",
+      "path": "reading-n5-shopping.json"
+    },
+    {
+      "level": "N4",
+      "path": "reading-n4-parcel.json"
+    },
+    {
+      "level": "N3",
+      "path": "reading-n3-shared-bike.json"
+    },
+    {
+      "level": "N2",
+      "path": "reading-n2-library-space.json"
+    },
+    {
+      "level": "N1",
+      "path": "reading-n1-metrics.json"
+    },
+    {
+      "level": "N5",
+      "path": "reading-n5-train.json"
+    },
+    {
+      "level": "N4",
+      "path": "reading-n4-class.json"
+    },
+    {
+      "level": "N3",
+      "path": "reading-n3-remote-work.json"
+    },
+    {
+      "level": "N2",
+      "path": "reading-n2-food-labels.json"
+    },
+    {
+      "level": "N1",
+      "path": "reading-n1-memory.json"
+    },
+    {
+      "level": "N5",
+      "path": "reading-n5-umbrella.json"
+    },
+    {
+      "level": "N4",
+      "path": "reading-n4-museum.json"
+    },
+    {
+      "level": "N3",
+      "path": "reading-n3-weather.json"
+    },
+    {
+      "level": "N2",
+      "path": "reading-n2-meeting.json"
+    },
+    {
+      "level": "N1",
+      "path": "reading-n1-translation.json"
+    }
+  ]
+}

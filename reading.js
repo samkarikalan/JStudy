@@ -99,27 +99,68 @@ questions:[
 ['筆者が考える文化交流とは何ですか。',['すべての人が同じ文化になること','文化の違いを避けること','違いを尊重しながら関係を築くこと'],2,'The final sentence states that respect, not eliminating differences, is central to exchange.']]}
 ];
 
+// GitHub-hosted, append-only reading packs. The manifest is refreshed on every More click.
+const ReadingLibrary=(()=>{
+ const packs=new Map(),records=new Map(),status=new Map(),levels=['N5','N4','N3','N2','N1'];
+ const pathPattern=/^reading-n[1-5]-[a-z0-9-]+\.json$/,idPattern=/^rp-N[1-5]-[a-z0-9-]+$/;
+ const text=x=>typeof x==='string'&&x.length>0&&x.length<=16000;
+ function valid(path,rows){
+  return pathPattern.test(path)&&Array.isArray(rows)&&rows.length>0&&rows.length<=50&&new Set(rows.map(p=>p?.id)).size===rows.length&&rows.every(p=>p&&idPattern.test(p.id)&&p.id.startsWith('rp-'+p.level+'-')&&path.startsWith('reading-'+p.level.toLowerCase()+'-')&&levels.includes(p.level)&&['title','titleTa','jp','type','text','translation','translationTa'].every(k=>text(p[k]))&&Number.isFinite(p.minutes)&&p.minutes>0&&p.minutes<=60&&Array.isArray(p.words)&&p.words.every(w=>Array.isArray(w)&&w.length===4&&w.every(text))&&Array.isArray(p.questions)&&p.questions.length>0&&p.questions.length<=10&&p.questions.every(q=>q&&text(q.jp)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=5&&q.options.every(text)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length&&text(q.en)&&text(q.ta)&&text(q.questionTa)));
+ }
+ function ingest(path,rows){if(!valid(path,rows))return false;packs.set(path,true);for(const p of rows)if(!records.has(p.id))records.set(p.id,p);return true}
+ let hydration;
+ function hydrate(){if(!hydration)hydration=JLPTDatabase.getReadingPacks().then(saved=>{for(const p of saved)ingest(p.path,p.rows)}).catch(()=>{});return hydration}
+ function localized(p){const ta=JLanguage.isTamil(),types={'Daily life':'அன்றாட வாழ்க்கை',Notice:'அறிவிப்பு',Information:'தகவல்',Essay:'கட்டுரை',Argument:'வாதம்',Schedule:'அட்டவணை',Email:'மின்னஞ்சல்',Workplace:'பணியிடம்'};return {...p,title:ta?p.titleTa:p.title,type:ta?(types[p.type]||p.type):p.type,translation:ta?p.translationTa:p.translation,words:p.words.map(w=>[w[0],w[1],ta?w[3]:w[2]]),questions:p.questions.map(q=>[q.jp,q.options,q.answer,ta?q.ta:q.en,ta?q.questionTa:''])}}
+ function all(){return [...records.values()].map(localized)}
+ function getStatus(level){return status.get(level)||'idle'}
+ async function more(level){
+  if(getStatus(level)==='loading')return;
+  status.set(level,'loading');
+  const update=()=>{if(typeof page!=='undefined'&&['reading','dashboard','progress'].includes(page)&&(scope===level||scope==='all'||level==='all'))render()};
+  update();
+  try{
+   await hydrate();
+   const r=await fetch('./data/reading-index.json',{cache:'no-cache'});if(!r.ok)throw Error('Reading index unavailable');
+   const index=await r.json();if(index.schema!==1||!Array.isArray(index.packs)||index.packs.length>10000||index.packs.some(p=>!p||!levels.includes(p.level)||!pathPattern.test(p.path)||!p.path.startsWith('reading-'+p.level.toLowerCase()+'-')))throw Error('Invalid reading index');
+   const candidates=index.packs.filter(p=>(level==='all'||p.level===level)&&!packs.has(p.path));
+   if(!candidates.length){status.set(level,'complete');return}
+   const path=candidates[0].path,res=await fetch('./data/'+path);if(!res.ok)throw Error('Reading pack unavailable');
+   const rows=await res.json();if(!valid(path,rows))throw Error('Invalid reading pack');
+   const saved=await JLPTDatabase.putReadingPack(path,rows);
+   ingest(path,rows);status.set(level,saved?'added':'added-session');
+  }catch(e){console.warn('Reading load failed',e);status.set(level,'error')}
+  finally{update()}
+ }
+ return {hydrate,all,more,getStatus,idPattern};
+})();
+
 const Reading=(()=>{
  let current='',choices=[],result=null;
- const levels=['Beginner','Elementary','Intermediate'];
- const byId=id=>readingPassages.find(p=>p.id===id);
+ const levels=['N5','N4','N3','N2','N1'];
+ const allPassages=()=>[...readingPassages,...ReadingLibrary.all()];
+ const byId=id=>allPassages().find(p=>p.id===id);
  const plain=s=>s.replace(/【([^|]+)\|([^】]+)】/g,'$1');
  const annotated=s=>Furigana.annotated(s,state.furigana);
  const entries=()=>state.reading||{};
  const completed=()=>scopedPassages().filter(p=>entries()[p.id]).length;
  const record=p=>entries()[p.id];
  function start(id){const p=byId(id);if(!p)return;current=id;choices=Array(p.questions.length).fill(null);result=null}
- function list(){const passages=scopedPassages();if(!passages.length)return noContent('Reading passages for this level have not been added yet.','இந்த நிலைக்கான வாசிப்புப் பகுதிகள் இன்னும் சேர்க்கப்படவில்லை.');return '<section class="card"><div class="row"><h2>Reading practice</h2><span class="tag">'+completed()+' / '+passages.length+'</span></div><p class="muted">Read a passage, answer the questions, then check the evidence and translation.</p>'+bar(completed(),passages.length)+'</section>'+levels.filter(level=>passages.some(p=>p.level===level)).map((level,i)=>'<h2 class="sectiontitle">'+level+'</h2><div class="module-list">'+passages.filter(p=>p.level===level).map(p=>{const r=record(p);return card(r?'✓':'読',p.title,p.jp+' · '+p.type+' · '+p.minutes+' min'+(r?' · Best '+r.best+'/'+p.questions.length:''),'read:'+p.id,['','blue','violet'][i])}).join('')+'</div>').join('')}
+ function list(){
+  const passages=scopedPassages(),status=ReadingLibrary.getStatus(scope),title=local('Load more reading passages','மேலும் வாசிப்புப் பகுதிகளை ஏற்று');
+  const msg={loading:local('Loading…','ஏற்றப்படுகிறது…'),added:local('New practice saved for offline use.','புதிய பயிற்சி இணையமின்றி பயன்படுத்த சேமிக்கப்பட்டது.'),'added-session':local('New practice loaded. Offline storage was unavailable.','புதிய பயிற்சி ஏற்றப்பட்டது. இணையமில்லா சேமிப்பு கிடைக்கவில்லை.'),complete:local('All available passages loaded. Tap + to check for new ones.','கிடைக்கும் பகுதிகள் அனைத்தும் ஏற்றப்பட்டன. புதியவற்றைத் தேட + அழுத்தவும்.'),error:local('Could not download more. Check your connection and try again.','மேலும் பதிவிறக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.')};
+  return '<section class="card reading-library-header"><div class="row"><div><h2>'+local('JStudy practice','JStudy பயிற்சி')+'</h2><span class="muted">'+completed()+' / '+passages.length+' '+local('completed','முடிந்தது')+'</span></div><button class="vocab-icon-btn tool-icon reading-more" data-action="reading-more" aria-label="'+esc(title)+'" title="'+esc(title)+'" '+(status==='loading'?'disabled':'')+'>'+JIcon('more')+'</button></div>'+bar(completed(),passages.length)+(msg[status]?'<p class="hint" role="status">'+esc(msg[status])+'</p>':'')+'</section><a class="reading-official card" href="https://www.jlpt.jp/e/samples/sampleindex.html" target="_blank" rel="noopener"><span class="module-icon blue">試</span><span class="module-text"><strong>'+local('Official JLPT practice papers','அதிகாரப்பூர்வ JLPT பயிற்சித் தாள்கள்')+'</strong><span>'+local('2012 & 2018 workbooks · official site','2012 & 2018 பயிற்சித் தொகுப்புகள் · அதிகாரப்பூர்வ தளம்')+'</span></span><span aria-hidden="true">↗</span></a>'+
+  (passages.length?levels.filter(level=>passages.some(p=>(passageLevel[p.level]||p.level)===level)).map((level,i)=>'<h2 class="sectiontitle">'+level+'</h2><div class="module-list">'+passages.filter(p=>(passageLevel[p.level]||p.level)===level).map(p=>{const r=record(p);return card(r?'✓':'読',p.title,p.jp+' · '+p.type+' · '+p.minutes+' min'+(r?' · Best '+r.best+'/'+p.questions.length:''),'read:'+p.id,['','blue','violet','amber','violet'][i])}).join('')+'</div>').join(''):'<section class="card"><p class="muted">'+local('Tap + to download reading practice for this level.','இந்த நிலைக்கான வாசிப்புப் பயிற்சியைப் பதிவிறக்க + அழுத்தவும்.')+'</p></section>');
+ }
  function display(id){const p=byId(id);if(!p)return list();if(current!==id)start(id);
  const tally=choices.filter(x=>x!==null).length, checked=result!==null;
- return '<section class="card reading-passage"><div class="row"><span class="tag">'+esc(p.level)+'</span><span class="muted">'+p.minutes+' min · '+esc(p.type)+'</span></div><h2 class="reading-title jp" lang="ja">'+esc(p.jp)+'</h2><div class="row reading-tools"><span class="hint">Listen to Japanese</span>'+speaker(plain(p.text))+'</div><p class="reading jp" lang="ja">'+annotated(p.text)+'</p><details><summary>Vocabulary help</summary>'+p.words.map(wordRow).join('')+'</details></section><section class="card"><div class="row"><h2>Comprehension</h2><span class="tag">'+tally+'/'+p.questions.length+'</span></div>'+bar(tally,p.questions.length)+p.questions.map((q,i)=>'<fieldset class="reading-question"><legend><span class="question-number">'+(i+1)+'.</span> <span class="jp" lang="ja">'+esc(q[0])+'</span></legend>'+(q[4]?'<details class="question-help"><summary>தமிழில் கேள்வி</summary><p class="muted">'+esc(q[4])+'</p></details>':'')+q[1].map((option,j)=>'<button class="option reading-option '+(checked?(j===q[2]?'correct':choices[i]===j?'wrong':''):choices[i]===j?'selected':'')+'" data-action="reading-answer:'+i+'-'+j+'" aria-pressed="'+(choices[i]===j)+'" '+(checked?'disabled':'')+'><span class="option-marker" aria-hidden="true">'+(checked?(j===q[2]?'✓':choices[i]===j?'×':'○'):choices[i]===j?'●':'○')+'</span><span class="jp" lang="ja">'+esc(option)+'</span></button>').join('')+(checked?'<p class="notice">'+esc(q[3])+'</p>':'')+'</fieldset>').join('')+(!checked?'<button class="button full" data-action="reading-check" '+(tally!==p.questions.length?'disabled':'')+'>Check answers</button>':'')+'</section>'+(checked?'<section class="card" id="reading-result" tabindex="-1"><h2>Result</h2><div class="metric"><div><strong>'+result+' / '+p.questions.length+'</strong>Correct</div><div><strong>'+Math.round(result/p.questions.length*100)+'%</strong>Score</div></div><p class="muted">Your best score: '+record(p).best+'/'+p.questions.length+'</p><details><summary>English translation</summary><p class="reading-translation">'+esc(p.translation)+'</p></details><div class="controls">'+button('Try again','reading-retry','secondary')+button('Reading list','nav:reading')+'</div></section>':'');
+ return '<section class="card reading-passage"><div class="row"><span class="tag">'+esc(p.level)+'</span><span class="muted">'+p.minutes+' min · '+esc(p.type)+'</span></div><h2 class="reading-title jp" lang="ja">'+esc(p.jp)+'</h2><div class="row reading-tools"><span class="hint">Listen to Japanese</span>'+speaker(plain(p.text))+'</div><p class="reading jp" lang="ja">'+annotated(p.text)+'</p><details><summary>Vocabulary help</summary>'+p.words.map(wordRow).join('')+'</details></section><section class="card"><div class="row"><h2>Comprehension</h2><span class="tag">'+tally+'/'+p.questions.length+'</span></div>'+bar(tally,p.questions.length)+p.questions.map((q,i)=>'<fieldset class="reading-question"><legend><span class="question-number">'+(i+1)+'.</span> <span class="jp" lang="ja">'+annotated(q[0])+'</span></legend>'+(q[4]?'<details class="question-help"><summary>தமிழில் கேள்வி</summary><p class="muted">'+esc(q[4])+'</p></details>':'')+q[1].map((option,j)=>'<button class="option reading-option '+(checked?(j===q[2]?'correct':choices[i]===j?'wrong':''):choices[i]===j?'selected':'')+'" data-action="reading-answer:'+i+'-'+j+'" aria-pressed="'+(choices[i]===j)+'" '+(checked?'disabled':'')+'><span class="option-marker" aria-hidden="true">'+(checked?(j===q[2]?'✓':choices[i]===j?'×':'○'):choices[i]===j?'●':'○')+'</span><span class="jp" lang="ja">'+annotated(option)+'</span></button>').join('')+(checked?'<p class="notice">'+esc(q[3])+'</p>':'')+'</fieldset>').join('')+(!checked?'<button class="button full" data-action="reading-check" '+(tally!==p.questions.length?'disabled':'')+'>Check answers</button>':'')+'</section>'+(checked?'<section class="card" id="reading-result" tabindex="-1"><h2>Result</h2><div class="metric"><div><strong>'+result+' / '+p.questions.length+'</strong>Correct</div><div><strong>'+Math.round(result/p.questions.length*100)+'%</strong>Score</div></div><p class="muted">Your best score: '+record(p).best+'/'+p.questions.length+'</p><details><summary>'+local('English translation','தமிழ் மொழிபெயர்ப்பு')+'</summary><p class="reading-translation">'+esc(p.translation)+'</p></details><div class="controls">'+button('Try again','reading-retry','secondary')+button('Reading list','nav:reading')+'</div></section>':'');
  }
- function handle(verb,val){const p=byId(current);if(!p)return;
+ function handle(verb,val){if(verb==='reading-more'){ReadingLibrary.more(scope);return}const p=byId(current);if(!p)return;
  if(verb==='reading-answer'&&result===null){const [i,j]=val.split('-').map(Number);if(p.questions[i]?.[1][j]!==undefined){choices[i]=j;render();app.querySelector('[data-action="reading-answer:'+i+'-'+j+'"]')?.focus({preventScroll:true})}}
  if(verb==='reading-check'&&result===null&&choices.every(x=>x!==null)){result=p.questions.reduce((n,q,i)=>n+(q[2]===choices[i]?1:0),0);const old=record(p)||{best:0,attempts:0};state.reading={...entries(),[p.id]:{last:result,best:Math.max(old.best,result),attempts:old.attempts+1,at:Date.now()}};save();render();app.querySelector('#reading-result')?.focus()}
  if(verb==='reading-retry'){start(p.id);render();window.scrollTo(0,0)}
  }
- function restore(target,source){for(const p of readingPassages){const r=source?.[p.id];if(r&&Number.isInteger(r.last)&&Number.isInteger(r.best)&&r.last>=0&&r.best>=r.last&&r.best<=p.questions.length&&Number.isInteger(r.attempts)&&r.attempts>0&&Number.isFinite(r.at))target[p.id]={last:r.last,best:r.best,attempts:r.attempts,at:r.at}}}
+ function restore(target,source){const known=new Map(allPassages().map(p=>[p.id,p.questions.length]));for(const [id,r] of Object.entries(source||{})){const max=known.get(id)||(ReadingLibrary.idPattern.test(id)?10:0);if(max&&r&&Number.isInteger(r.last)&&Number.isInteger(r.best)&&r.last>=0&&r.best>=r.last&&r.best<=max&&Number.isInteger(r.attempts)&&r.attempts>0&&Number.isFinite(r.at))target[id]={last:r.last,best:r.best,attempts:r.attempts,at:r.at}}}
  function progress(){const passages=scopedPassages();return '<section class="card"><h2>Reading practice</h2><p>'+completed()+' / '+passages.length+' passages completed</p>'+bar(completed(),passages.length)+(completed()?passages.filter(p=>record(p)).map(p=>'<div class="word-row"><div><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.level)+' · '+record(p).attempts+' attempt(s)</div></div><span class="tag">Best '+record(p).best+'/'+p.questions.length+'</span></div>').join(''):'<p class="muted">Your reading results will appear here.</p>')+button('Reading practice','nav:reading','full secondary')+'</section>'}
- return {list,display,start,handle,restore,progress,completed,byId};
+ return {list,display,start,handle,restore,progress,completed,byId,allPassages};
 })();

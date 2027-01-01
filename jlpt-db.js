@@ -1,7 +1,7 @@
 'use strict';
 // Local cache backed by IndexedDB; the GitHub-hosted per-level files remain the master.
 const JLPTDatabase=(()=>{
- const NAME='JStudy-learning-content',VERSION=2;
+ const NAME='JStudy-learning-content',VERSION=3;
  let dbPromise=null;
  const pending=new Map();
  const normalize=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
@@ -18,6 +18,7 @@ const JLPTDatabase=(()=>{
     words.createIndex('level','level',{unique:false});words.createIndex('word','wordKey',{unique:false});words.createIndex('reading','readingKey',{unique:false});words.createIndex('romaji','romajiKey',{unique:false});words.createIndex('terms','terms',{unique:false,multiEntry:true});
     db.createObjectStore('meta',{keyPath:'level'});db.createObjectStore('strokes',{keyPath:'char'});}
     if(!db.objectStoreNames.contains('examples'))db.createObjectStore('examples',{keyPath:'key'});
+    if(!db.objectStoreNames.contains('readingPacks'))db.createObjectStore('readingPacks',{keyPath:'path'});
    };
    request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>{db.close();dbPromise=null};resolve(db)};
    request.onerror=()=>resolve(null);request.onblocked=()=>resolve(null);
@@ -49,7 +50,9 @@ const JLPTDatabase=(()=>{
  async function putStroke(char,paths){const db=await open();if(!db)return;try{const tx=db.transaction('strokes','readwrite'),done=complete(tx);tx.objectStore('strokes').put({char,paths});await done}catch(e){console.warn('Stroke cache unavailable',e)}}
  async function getExamples(key){const db=await open();if(!db)return null;try{return (await req(db.transaction('examples','readonly').objectStore('examples').get(key)))?.rows||null}catch(e){return null}}
  async function putExamples(key,rows){const db=await open();if(!db)return;try{const tx=db.transaction('examples','readwrite'),done=complete(tx);tx.objectStore('examples').put({key,rows,savedAt:Date.now()});await done}catch(e){console.warn('Example cache unavailable',e)}}
- return {load,normalize,getStroke,putStroke,getExamples,putExamples,open};
+ async function getReadingPacks(){const db=await open();if(!db)return [];try{return await req(db.transaction('readingPacks','readonly').objectStore('readingPacks').getAll())}catch(e){return []}}
+ async function putReadingPack(path,rows){const db=await open();if(!db)return false;try{const tx=db.transaction('readingPacks','readwrite'),done=complete(tx);tx.objectStore('readingPacks').put({path,rows});await done;return true}catch(e){console.warn('Reading cache unavailable',e);return false}}
+ return {getReadingPacks,putReadingPack,load,normalize,getStroke,putStroke,getExamples,putExamples,open};
 })();
 
 // Existing bundled KanjiVG paths work offline immediately. Additional characters are

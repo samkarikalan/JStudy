@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rp-N4-museum",
+    "level": "N4",
+    "title": "A museum visit",
+    "titleTa": "அருங்காட்சியக வருகை",
+    "jp": "博物館の見学",
+    "type": "Information",
+    "minutes": 6,
+    "text": "【市|し】の【博物館|はくぶつかん】は、【毎月|まいつき】【第一日曜日|だいいちにちようび】に【入館料|にゅうかんりょう】が【無料|むりょう】になります。ただし、【特別|とくべつ】な【展示|てんじ】を【見る|みる】には【別|べつ】に【料金|りょうきん】が【必要|ひつよう】です。【館内|かんない】では【飲食|いんしょく】できませんが、【一階|いっかい】の【休憩室|きゅうけいしつ】では【飲み物|のみもの】を【飲む|のむ】ことができます。【写真|しゃしん】を【撮る|とる】ときは、フラッシュを【使わない|つかわない】でください。",
+    "translation": "The city museum offers free general admission on the first Sunday of every month. Special exhibitions cost extra. Eating and drinking are not allowed in the galleries, but drinks are allowed in the ground-floor rest area. Do not use flash photography.",
+    "translationTa": "நகர அருங்காட்சியகத்தில் ஒவ்வொரு மாதமும் முதல் ஞாயிற்றுக்கிழமை பொதுநுழைவு இலவசம். சிறப்புக் கண்காட்சிக்கு தனிக் கட்டணம் தேவை. காட்சிப் பகுதிகளில் உணவு பானம் அனுமதி இல்லை; முதல் மாடி ஓய்வறையில் பானம் குடிக்கலாம். புகைப்படம் எடுக்கும்போது ஒளிப்பளிச்சைப் பயன்படுத்தக்கூடாது.",
+    "words": [
+      [
+        "博物館",
+        "はくぶつかん",
+        "museum",
+        "அருங்காட்சியகம்"
+      ],
+      [
+        "無料",
+        "むりょう",
+        "free of charge",
+        "இலவசம்"
+      ]
+    ],
+    "questions": [
+      {
+        "jp": "第一日曜日でもお金が必要なのは何ですか。",
+        "options": [
+          "入口",
+          "休憩室",
+          "特別な展示",
+          "写真"
+        ],
+        "answer": 2,
+        "en": "Special exhibitions have a separate fee.",
+        "ta": "சிறப்புக் கண்காட்சிக்குத் தனிக் கட்டணம் உண்டு.",
+        "questionTa": "முதல் ஞாயிற்றுக்கிழமையிலும் எதற்குக் கட்டணம் வேண்டும்?"
+      },
+      {
+        "jp": "飲み物はどこで飲めますか。",
+        "options": [
+          "展示室",
+          "入口",
+          "二階",
+          "一階の休憩室"
+        ],
+        "answer": 3,
+        "en": "The rest area on the first floor permits drinks.",
+        "ta": "முதல் மாடி ஓய்வறையில் பானம் குடிக்கலாம்.",
+        "questionTa": "பானம் எங்கே குடிக்கலாம்?"
+      }
+    ]
+  }
+]

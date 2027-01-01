@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rp-N5-umbrella",
+    "level": "N5",
+    "title": "A rainy morning",
+    "titleTa": "மழை பெய்யும் காலை",
+    "jp": "雨の朝",
+    "type": "Daily life",
+    "minutes": 5,
+    "text": "【今朝|けさ】は【雨|あめ】です。わたしは【青|あお】いかさを【持|も】って【学校|がっこう】へ【行|い】きます。【友|とも】だちのユキさんはかさがありません。【駅|えき】から【学校|がっこう】まで、ユキさんといっしょに【歩|ある】きます。【午後|ごご】は【雨|あめ】がやみます。",
+    "translation": "It is raining this morning. I take a blue umbrella to school. My friend Yuki has no umbrella. We walk together from the station to school. The rain stops in the afternoon.",
+    "translationTa": "இன்று காலை மழை. நீலக் குடையுடன் பள்ளிக்குச் செல்கிறேன். என் நண்பர் யுகியிடம் குடை இல்லை. நிலையத்திலிருந்து பள்ளி வரை ஒன்றாக நடக்கிறோம். பிற்பகலில் மழை நிற்கிறது.",
+    "words": [
+      [
+        "かさ",
+        "かさ",
+        "umbrella",
+        "குடை"
+      ],
+      [
+        "歩く",
+        "あるく",
+        "to walk",
+        "நடத்தல்"
+      ]
+    ],
+    "questions": [
+      {
+        "jp": "わたしのかさは何色ですか。",
+        "options": [
+          "赤",
+          "青",
+          "白",
+          "黒"
+        ],
+        "answer": 1,
+        "en": "青い means blue.",
+        "ta": "青い என்பது நீலம்.",
+        "questionTa": "என் குடை என்ன நிறம்?"
+      },
+      {
+        "jp": "ユキさんとどこから歩きますか。",
+        "options": [
+          "家",
+          "公園",
+          "駅",
+          "店"
+        ],
+        "answer": 2,
+        "en": "They walk from the station.",
+        "ta": "நிலையத்திலிருந்து நடக்கிறார்கள்.",
+        "questionTa": "யுகியுடன் எங்கிருந்து நடக்கிறார்கள்?"
+      }
+    ]
+  }
+]

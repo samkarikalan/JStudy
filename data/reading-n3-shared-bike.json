@@ -1,0 +1,62 @@
+[
+  {
+    "id": "rp-N3-shared-bike",
+    "level": "N3",
+    "title": "A shared bicycle service",
+    "titleTa": "பகிரப்பட்ட மிதிவண்டி சேவை",
+    "jp": "自転車の共同利用",
+    "type": "Information",
+    "minutes": 8,
+    "text": "【駅前|えきまえ】に【自転車|じてんしゃ】の【共同利用|きょうどうりよう】サービスが【始まった|はじまった】。【利用者|りようしゃ】はスマートフォンで【登録|とうろく】し、【空いて|あいて】いる【自転車|じてんしゃ】を【借りる|かりる】ことができる。【借りた|かりた】【場所|ばしょ】とは【別|べつ】の【返却|へんきゃく】【場所|ばしょ】に【返して|かえして】もよい。ただし、【雨|あめ】の【日|ひ】には【利用者|りようしゃ】が【減る|へる】ため、【管理会社|かんりがいしゃ】は【余った|あまった】【自転車|じてんしゃ】を【駅前|えきまえ】から【商店街|しょうてんがい】へ【移動|いどう】させている。【会社|かいしゃ】によると、【交通|こうつう】の【混雑|こんざつ】を【減らす|へらす】ことが【目的|もくてき】で、【観光客|かんこうきゃく】だけでなく【通勤|つうきん】する【人|ひと】にも【使って|つかって】ほしいという。",
+    "translation": "A bike-sharing service has begun in front of the station. Users register on their phones, borrow available bicycles, and may return them to a different station. However, on rainy days fewer people use the bikes, so the operator moves surplus bicycles from the station to the shopping district. Its aim is to reduce congestion and attract commuters as well as tourists.",
+    "translationTa": "நிலையத்தின் முன் பகிரப்பட்ட மிதிவண்டி சேவை தொடங்கியது. பயனர்கள் கைபேசியில் பதிவு செய்து மிதிவண்டியை எடுத்துக்கொள்ளலாம்; வேறு இடத்திலும் திருப்பிக் கொடுக்கலாம். மழை நாளில் பயனர்கள் குறைவதால் மீதமுள்ள வண்டிகளை நிறுவனம் வணிகத் தெருவுக்கு மாற்றுகிறது. போக்குவரத்து நெரிசலைக் குறைப்பதும் சுற்றுலாப் பயணிகளோடு பணிக்குச் செல்பவர்களையும் ஈர்ப்பதும் நோக்கம்.",
+    "words": [
+      [
+        "共同利用",
+        "きょうどうりよう",
+        "shared use",
+        "பகிர்ந்த பயன்பாடு"
+      ],
+      [
+        "返却",
+        "へんきゃく",
+        "return",
+        "திருப்பிக் கொடுத்தல்"
+      ],
+      [
+        "混雑",
+        "こんざつ",
+        "congestion",
+        "நெரிசல்"
+      ]
+    ],
+    "questions": [
+      {
+        "jp": "借りた自転車はどこに返せるか。",
+        "options": [
+          "借りた場所に限る",
+          "別の返却場所でもよい",
+          "自分の家だけ",
+          "商店街だけ"
+        ],
+        "answer": 1,
+        "en": "The text explicitly allows returning the bike somewhere else.",
+        "ta": "வேறு திருப்பிக் கொடுக்கும் இடத்தில் கொடுக்கலாம்.",
+        "questionTa": "எடுத்த மிதிவண்டியை எங்கே திருப்பலாம்?"
+      },
+      {
+        "jp": "会社がこのサービスを始めた目的は何か。",
+        "options": [
+          "雨を防ぐため",
+          "観光客を減らすため",
+          "登録者を調べるため",
+          "交通の混雑を減らすため"
+        ],
+        "answer": 3,
+        "en": "The final sentence identifies reducing congestion as the purpose.",
+        "ta": "இறுதி வாக்கியம் நெரிசலைக் குறைப்பதைக் குறிக்கிறது.",
+        "questionTa": "சேவையைத் தொடங்கிய நோக்கம் என்ன?"
+      }
+    ]
+  }
+]
