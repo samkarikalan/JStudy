@@ -1,7 +1,7 @@
 /* JStudy: adapted from IBStudy's mobile-first card system and theme tokens. */
 :root{color-scheme:light;--bg:#f2f5f4;--surface:#fff;--ink:#172f34;--muted:#65787b;--line:#e0e8e5;--primary:#14675e;--soft:#eaf3f0;--track:#e5eeeb;--blue:#e4eefb;--blue-ink:#285b96;--violet:#eee8f7;--violet-ink:#7250a0;--amber:#fff0d9;--amber-ink:#94601c;--good:#14675e;--bad:#a33333;--bad-bg:#fce7e7;--hero:#123b40;--on-hero:#fff}
 :root[data-theme=dark]{color-scheme:dark;--bg:#111d21;--surface:#1a2a2e;--ink:#eaf3f1;--muted:#a9bbbc;--line:#34484b;--primary:#96d9c3;--soft:#263d39;--track:#334548;--blue:#233b54;--blue-ink:#a6d0ff;--violet:#3d3153;--violet-ink:#d4baf8;--amber:#483b26;--amber-ink:#ffd89c;--good:#90e0bd;--bad:#ffb5b5;--bad-bg:#542f34;--hero:#214746;--on-hero:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}button,select,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--primary);outline-offset:3px}a{color:var(--primary)}h1,h2,h3,p{margin:0}h1{font-size:21px;line-height:1.25;letter-spacing:-.5px}h2{font-size:19px;letter-spacing:-.3px;margin:0 0 10px}h3{font-size:16px;line-height:1.35}p{margin:7px 0}main{max-width:740px;margin:auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}.app-header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 16px 0}.header-inner{max-width:740px;margin:auto;display:flex;align-items:center;min-height:64px;gap:10px;padding:9px 0}.header-title{flex:1;min-width:0}.header-title small{display:block;color:var(--muted);font-size:11px}.brand-mark,.head-button{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}.brand-mark{background:var(--hero);color:white;font-size:22px;font-weight:800}.head-button{border:0;background:var(--bg);font-size:24px;line-height:1}.menu-panel{max-width:740px;margin:auto;display:grid;gap:6px;padding-bottom:10px}.menu-panel button{border:0;border-radius:10px;background:var(--bg);padding:12px;text-align:left;font-weight:650}.card{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:17px;margin-bottom:11px}.hero{background:var(--hero);color:var(--on-hero);border:0;border-radius:21px;padding:19px}.hero .muted{color:#d2e5e2}.hero h2{font-size:25px;margin-bottom:4px}.hero .bar{background:#426665}.hero .bar span{background:#9cdbbd}.hero .button{background:#e0f4ec;border-color:#e0f4ec;color:#153f3a}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted,.hint{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:var(--soft);color:var(--primary);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap}.tag.done{background:var(--soft);color:var(--good)}.module-list{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:15px}.module-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);min-height:72px}.module-card:active{background:var(--soft)}.module-icon{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-size:21px;font-weight:800}.module-icon.blue{background:var(--blue);color:var(--blue-ink)}.module-icon.violet{background:var(--violet);color:var(--violet-ink)}.module-icon.amber{background:var(--amber);color:var(--amber-ink)}.module-text{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.module-text strong{font-size:15px;line-height:1.3}.module-text span{color:var(--muted);font-size:12px;line-height:1.45}.chevron{font-size:25px;color:var(--muted)}.button{border:1px solid var(--primary);background:var(--primary);color:var(--surface);border-radius:11px;padding:11px 14px;font-weight:700;min-height:44px;display:inline-block;text-align:center}.button.secondary{background:var(--surface);color:var(--primary)}.button.full{width:100%}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.controls>*{flex:1}.bar{height:8px;background:var(--track);border-radius:20px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:var(--primary);border-radius:20px}.sectiontitle{margin:19px 2px 10px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:13px;font-weight:700}select,input,textarea{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:11px;color:var(--ink);font-size:16px;width:100%}.flashcard{display:grid;place-items:center;text-align:center;min-height:270px;gap:8px;align-content:center;background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:20px;margin:12px 0;width:100%}.jp{font-family:system-ui,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}.flashcard .jp{font-size:54px;font-weight:700;overflow-wrap:anywhere}.flashcard .answer{font-size:22px;font-weight:700}.example{padding:12px;background:var(--soft);border-radius:11px;margin:10px 0}.example .jp{font-size:21px;font-weight:650}.word-row{padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}.word-row:last-child{border:0}.word-row .jp{font-size:21px;font-weight:650}.word-row>div{flex:1;min-width:0}.speak{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--primary);font-size:18px;flex-shrink:0}.option{width:100%;display:block;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:13px;margin:8px 0;min-height:48px}.option.correct{background:var(--soft);border-color:var(--good);color:var(--good)}.option.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}.notice{padding:12px;background:var(--soft);border-radius:12px;color:var(--ink);margin:10px 0}.day{border-left:4px solid var(--primary)}.day[data-day="1"]{border-color:#4d8bc8}.day[data-day="2"]{border-color:#a479cd}.day[data-day="3"]{border-color:#d39136}.day[data-day="4"]{border-color:#c56a80}.day[data-day="5"]{border-color:#47a391}.day[data-day="6"]{border-color:#82929e}.day .day-label{font-size:12px;font-weight:700;color:var(--muted)}.metric{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric>div{background:var(--soft);padding:14px;border-radius:12px}.metric strong{font-size:25px;display:block}.foot{font-size:12px;color:var(--muted);margin-top:20px}.empty{text-align:center;padding:24px 12px;color:var(--muted)}.reading{line-height:2;font-size:18px;white-space:pre-wrap}.kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kana-grid button{background:var(--soft);border:1px solid var(--line);border-radius:10px;min-height:56px;padding:5px;font-size:23px}.kana-grid small{display:block;font-size:11px;color:var(--muted)}@media print{.app-header,.controls,.speak,.button{display:none!important}body{background:white;color:black}.card{break-inside:avoid;border:1px solid #bbb}main{max-width:none}}@media(max-width:380px){main{padding:10px 10px 28px}.card{padding:13px}.module-icon{width:40px;height:40px}.flashcard .jp{font-size:44px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}button,select,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--primary);outline-offset:3px}a{color:var(--primary)}h1,h2,h3,p{margin:0}h1{font-size:21px;line-height:1.25;letter-spacing:-.5px}h2{font-size:19px;letter-spacing:-.3px;margin:0 0 10px}h3{font-size:16px;line-height:1.35}p{margin:7px 0}main{max-width:740px;margin:auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}.app-header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 16px 0}.header-inner{max-width:740px;margin:auto;display:flex;align-items:center;min-height:64px;gap:10px;padding:9px 0}.header-title{flex:1;min-width:0}.header-title small{display:block;color:var(--muted);font-size:16px}.brand-mark,.head-button{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}.brand-mark{background:var(--hero);color:white;font-size:22px;font-weight:800}.head-button{border:0;background:var(--bg);font-size:24px;line-height:1}.menu-panel{max-width:740px;margin:auto;display:grid;gap:6px;padding-bottom:10px}.menu-panel button{border:0;border-radius:10px;background:var(--bg);padding:12px;text-align:left;font-weight:650}.card{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:17px;margin-bottom:11px}.hero{background:var(--hero);color:var(--on-hero);border:0;border-radius:21px;padding:19px}.hero .muted{color:#d2e5e2}.hero h2{font-size:25px;margin-bottom:4px}.hero .bar{background:#426665}.hero .bar span{background:#9cdbbd}.hero .button{background:#e0f4ec;border-color:#e0f4ec;color:#153f3a}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted,.hint{font-size:16px;color:var(--muted)}.tag{display:inline-block;background:var(--soft);color:var(--primary);border-radius:20px;padding:4px 9px;font-size:16px;font-weight:700;white-space:nowrap}.tag.done{background:var(--soft);color:var(--good)}.module-list{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:15px}.module-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);min-height:72px}.module-card:active{background:var(--soft)}.module-icon{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-size:21px;font-weight:800}.module-icon.blue{background:var(--blue);color:var(--blue-ink)}.module-icon.violet{background:var(--violet);color:var(--violet-ink)}.module-icon.amber{background:var(--amber);color:var(--amber-ink)}.module-text{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.module-text strong{font-size:18px;line-height:1.3}.module-text span{color:var(--muted);font-size:16px;line-height:1.45}.chevron{font-size:25px;color:var(--muted)}.button{border:1px solid var(--primary);background:var(--primary);color:var(--surface);border-radius:11px;padding:11px 14px;font-weight:700;min-height:44px;display:inline-block;text-align:center}.button.secondary{background:var(--surface);color:var(--primary)}.button.full{width:100%}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.controls>*{flex:1}.bar{height:8px;background:var(--track);border-radius:20px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:var(--primary);border-radius:20px}.sectiontitle{margin:19px 2px 10px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:16px;font-weight:700}select,input,textarea{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:11px;color:var(--ink);font-size:16px;width:100%}.flashcard{display:grid;place-items:center;text-align:center;min-height:270px;gap:8px;align-content:center;background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:20px;margin:12px 0;width:100%}.jp{font-family:system-ui,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}.flashcard .jp{font-size:54px;font-weight:700;overflow-wrap:anywhere}.flashcard .answer{font-size:22px;font-weight:700}.example{padding:12px;background:var(--soft);border-radius:11px;margin:10px 0}.example .jp{font-size:21px;font-weight:650}.word-row{padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}.word-row:last-child{border:0}.word-row .jp{font-size:21px;font-weight:650}.word-row>div{flex:1;min-width:0}.speak{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--primary);font-size:18px;flex-shrink:0}.option{width:100%;display:block;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:13px;margin:8px 0;min-height:48px}.option.correct{background:var(--soft);border-color:var(--good);color:var(--good)}.option.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}.notice{padding:12px;background:var(--soft);border-radius:12px;color:var(--ink);margin:10px 0}.day{border-left:4px solid var(--primary)}.day[data-day="1"]{border-color:#4d8bc8}.day[data-day="2"]{border-color:#a479cd}.day[data-day="3"]{border-color:#d39136}.day[data-day="4"]{border-color:#c56a80}.day[data-day="5"]{border-color:#47a391}.day[data-day="6"]{border-color:#82929e}.day .day-label{font-size:16px;font-weight:700;color:var(--muted)}.metric{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric>div{background:var(--soft);padding:14px;border-radius:12px}.metric strong{font-size:25px;display:block}.foot{font-size:16px;color:var(--muted);margin-top:20px}.empty{text-align:center;padding:24px 12px;color:var(--muted)}.reading{line-height:2;font-size:18px;white-space:pre-wrap}.kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kana-grid button{background:var(--soft);border:1px solid var(--line);border-radius:10px;min-height:56px;padding:5px;font-size:23px}.kana-grid small{display:block;font-size:16px;color:var(--muted)}@media print{.app-header,.controls,.speak,.button{display:none!important}body{background:white;color:black}.card{break-inside:avoid;border:1px solid #bbb}main{max-width:none}}@media(max-width:380px){main{padding:10px 10px 28px}.card{padding:13px}.module-icon{width:40px;height:40px}.flashcard .jp{font-size:44px}}
 
 /* v1.01: reading practice */
 .reading-title{font-size:23px;margin:12px 0 6px}
@@ -9,7 +9,7 @@
 .reading-passage ruby{ruby-align:center}
 .reading-passage rt{font-size:.53em;color:var(--primary);font-weight:550}
 .reading-tools{margin:10px 0 0}
-.reading-tools .button{font-size:13px;padding:8px 12px;min-height:40px}
+.reading-tools .button{font-size:16px;padding:8px 12px;min-height:40px}
 .reading-question{border:0;padding:0 0 16px;margin:0 0 14px;min-width:0;border-bottom:1px solid var(--line)}
 .reading-question legend{padding:0;font-size:16px;font-weight:700;line-height:1.65}
 .question-number{color:var(--primary)}
@@ -29,13 +29,13 @@
 :root[lang="ta"] .module-text strong{line-height:1.5}
 :root[lang="ta"] .module-text>span{line-height:1.6}
 :root[lang="ta"] .word-row>div{overflow-wrap:anywhere}
-:root[lang="ta"] .kana-grid small{font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+:root[lang="ta"] .kana-grid small{font-size:16px;line-height:1.55;overflow-wrap:anywhere}
 :root[lang="ta"] .flashcard .answer{font-size:20px;overflow-wrap:anywhere;max-width:100%}
-.question-help{margin:6px 0 8px}.question-help summary{color:var(--primary);font-size:13px;cursor:pointer}
+.question-help{margin:6px 0 8px}.question-help summary{color:var(--primary);font-size:16px;cursor:pointer}
 
 /* v1.03: persistent furigana control and ruby readings */
 .furigana-toggle{min-width:57px;min-height:44px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;line-height:1.15;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:12px;padding:5px 6px}
-.furigana-toggle span{font-size:10px;font-weight:650;white-space:nowrap}.furigana-toggle strong{font-size:12px;letter-spacing:.04em}
+.furigana-toggle span{font-size:14px;font-weight:650;white-space:nowrap}.furigana-toggle strong{font-size:16px;letter-spacing:.04em}
 .furigana-toggle[aria-pressed="true"]{background:var(--soft);border-color:var(--primary);color:var(--primary)}
 ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;line-height:1.15;color:var(--primary);letter-spacing:0}
 .jp:has(ruby),.reading:has(ruby){line-height:1.9}
@@ -49,8 +49,8 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocab-preview{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .vocab-open{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;border:0;background:none;text-align:left;padding:2px 0;color:var(--ink)}
 .vocab-preview-jp{font-size:25px;font-weight:760;line-height:1.55;overflow-wrap:anywhere}
-.vocab-meaning-primary{font-size:15px;font-weight:650;overflow-wrap:anywhere;line-height:1.5}
-.vocab-meaning-secondary{font-size:13px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}
+.vocab-meaning-primary{font-size:17px;font-weight:650;overflow-wrap:anywhere;line-height:1.5}
+.vocab-meaning-secondary{font-size:16px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}
 .vocab-side{display:flex;flex-direction:column;align-items:center;gap:7px;flex-shrink:0}
 .vocab-write{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--primary);font-size:20px;background:var(--surface)}
 .vocabulary-detail{border-radius:20px;padding:18px}
@@ -65,16 +65,16 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocab-writing{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
 .vocab-writing h2{margin-bottom:14px;font-size:18px}
 .char-tabs,.writing-modes{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
-.char-tab,.writing-modes button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:11px;padding:8px 11px;font-size:13px;min-height:42px;font-weight:650}
+.char-tab,.writing-modes button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:11px;padding:8px 11px;font-size:16px;min-height:42px;font-weight:650}
 .char-tab.active,.writing-modes button.active{border-color:var(--primary);background:var(--soft);color:var(--primary)}
 .char-tab span{font-size:20px;color:var(--ink);font-weight:650}
 .writing-modes{display:grid;grid-template-columns:1.2fr 1fr 1fr}
 .writing-modes button{padding:9px 4px;overflow-wrap:anywhere}
 .stroke-toolbar{margin:8px 0 12px;align-items:center;gap:7px}
-.stroke-toolbar .button{font-size:12px;padding:7px 9px;min-height:38px;flex-shrink:0;max-width:55%;white-space:normal}
+.stroke-toolbar .button{font-size:16px;padding:7px 9px;min-height:38px;flex-shrink:0;max-width:55%;white-space:normal}
 .stroke-grid-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .stroke-tile{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);aspect-ratio:1}
-.stroke-index{position:absolute;left:7px;top:4px;font-size:11px;color:var(--muted);font-weight:650;z-index:1}
+.stroke-index{position:absolute;left:7px;top:4px;font-size:16px;color:var(--muted);font-weight:650;z-index:1}
 .stroke-tile-svg,.animated-kanji,.writing-pad{display:block;width:100%;height:100%;aspect-ratio:1;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .stroke-grid{fill:none;stroke:var(--muted);stroke-dasharray:3 3;stroke-width:.6;opacity:.4}
 .stroke-current,.stroke-done,.stroke-future,.stroke-guide,.stroke-animated{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
@@ -86,23 +86,23 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .writing-pad{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .handwritten-stroke{fill:none;stroke:var(--primary);stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}
 .writing-actions{flex-wrap:wrap;margin:10px 0;gap:7px}
-.writing-actions .muted{flex:1;min-width:98px}.writing-actions .button{min-height:40px;font-size:13px;padding:8px 12px}
-.vocab-source{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.writing-actions .muted{flex:1;min-width:98px}.writing-actions .button{min-height:40px;font-size:16px;padding:8px 12px}
+.vocab-source{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:16px;color:var(--muted);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .vocab-source a{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.stroke-animated{animation:none;stroke-dashoffset:0}}
-@media(max-width:380px){.vocabulary-detail{padding:14px}.vocab-detail-word{font-size:39px}.vocab-detail-primary{font-size:19px}.char-tab{padding:7px 9px}.stroke-grid-tiles{gap:5px}.stroke-toolbar .button{font-size:11px}}
+@media(max-width:380px){.vocabulary-detail{padding:14px}.vocab-detail-word{font-size:39px}.vocab-detail-primary{font-size:19px}.char-tab{padding:7px 9px}.stroke-grid-tiles{gap:5px}.stroke-toolbar .button{font-size:16px}}
 
 /* v1.05: compact icon-only vocabulary controls */
 .j-icon{display:block;width:24px;height:24px;flex-shrink:0;pointer-events:none}
 .speak,.vocab-icon-btn{display:inline-flex;align-items:center;justify-content:center}
-.vocab-meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.vocab-meta{font-size:16px;color:var(--muted);margin-bottom:8px}
 .vocab-top{align-items:center;min-height:58px}
 .vocab-top .speak{border-radius:50%;width:52px;height:52px;margin:0;background:var(--soft);color:var(--primary);border-color:transparent;flex-shrink:0}
 .vocab-top .speak .j-icon{width:28px;height:28px}
 .kana-detail .vocab-detail-word{font-size:78px;line-height:1.25;font-weight:650}
 .kana-meanings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .kana-meanings>div{display:flex;flex-direction:column;gap:3px;min-width:0}
-.kana-meanings span{font-size:12px;color:var(--muted)}
+.kana-meanings span{font-size:16px;color:var(--muted)}
 .kana-meanings strong{font-size:24px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
 .writing-heading{margin-bottom:11px}.writing-heading h2{margin:0}.writing-heading>.j-icon{color:var(--primary);width:21px;height:21px}
 .char-tab{min-width:44px;padding:5px 12px;font-size:18px;line-height:1.2}
@@ -116,14 +116,14 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocab-icon-btn.vocab-write{width:40px;min-height:40px;color:var(--primary)}
 .vocab-icon-btn.vocab-write .j-icon{width:20px;height:20px}
 .stroke-toolbar{min-height:44px;margin:0 0 10px}
-.stroke-toolbar h3{color:var(--primary);font-size:15px;line-height:1.4;min-width:0}
+.stroke-toolbar h3{color:var(--primary);font-size:16px;line-height:1.4;min-width:0}
 .stroke-controls{display:flex;gap:6px;flex-shrink:0}
 .tool-icon{width:44px;height:44px;min-height:44px}
 .tool-icon .j-icon{width:23px;height:23px}
 .writing-actions .tool-icon{background:var(--surface)}
 .stroke-tile{border-radius:11px}
 .vocab-source{margin-top:15px;padding-top:11px}
-@media(max-width:380px){.kana-detail .vocab-detail-word{font-size:68px}.vocab-meta{font-size:12px}.writing-modes .vocab-icon-btn{height:48px}.stroke-toolbar h3{font-size:14px}}
+@media(max-width:380px){.kana-detail .vocab-detail-word{font-size:68px}.vocab-meta{font-size:16px}.writing-modes .vocab-icon-btn{height:48px}.stroke-toolbar h3{font-size:16px}}
 
 /* v1.06: vocabulary category navigation */
 .vocabulary-category-list{gap:9px}
@@ -131,12 +131,12 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocabulary-category-list .module-icon{font-size:23px;font-weight:750}
 .vocabulary-category-header{margin-bottom:10px}
 .vocabulary-category-header h2{margin:0}
-.vocabulary-category-header .hint{font-size:12px;line-height:1.5}
+.vocabulary-category-header .hint{font-size:16px;line-height:1.5}
 .vocabulary-category-words .vocab-preview{margin:8px 0}
 
 .vocab-page-controls{padding:10px 4px 16px;justify-content:space-between}.vocab-page-controls .tool-icon{min-width:44px;min-height:44px;font-size:22px}.vocab-category-header .hint a{color:var(--accent);text-decoration:underline}
 
-.vocabulary-category-list [data-action^="vocab-category:N"] .module-icon{font-size:18px;letter-spacing:-.04em}.vocab-result-level{display:inline-block;margin-inline-start:10px;vertical-align:middle;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
+.vocabulary-category-list [data-action^="vocab-category:N"] .module-icon{font-size:18px;letter-spacing:-.04em}.vocab-result-level{display:inline-block;margin-inline-start:10px;vertical-align:middle;color:var(--muted);font-size:16px;font-weight:600;white-space:nowrap}
 
 .vocab-examples{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
 .vocab-examples .writing-heading{justify-content:space-between;margin-bottom:8px}
@@ -145,11 +145,11 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .example-jp{justify-content:space-between;align-items:center;gap:10px;font-size:20px;font-weight:650;line-height:1.7}
 .example-jp>div{min-width:0;overflow-wrap:anywhere}
 .example-jp .speak{flex:none;width:40px;height:40px}
-.example-translation{font-size:15px;line-height:1.5;margin:5px 0}
+.example-translation{font-size:17px;line-height:1.5;margin:5px 0}
 .example-tamil{color:var(--primary)}
-.example-credit{font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.example-credit{font-size:16px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
 .example-credit a,.example-jisho{color:var(--muted);text-decoration:underline}
-.example-jisho{display:inline-block;margin:8px 0;font-size:13px}
+.example-jisho{display:inline-block;margin:8px 0;font-size:16px}
 
 /* v1.10: semantic memory colors. Same role, same hue across themes and levels. */
 :root{
@@ -182,12 +182,12 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocabulary-category-list .module-icon{color:var(--level-ink);background:var(--level-bg)}
 .vocabulary-category-list .module-text strong{color:var(--level-ink)}
 .vocab-preview{border-inline-start:3px solid var(--level-ink)}
-.vocab-result-level,.vocab-level-marker{display:inline-block;color:var(--level-ink);background:var(--level-bg);border-radius:6px;padding:2px 6px;font-size:11px;line-height:1.4;font-weight:700;white-space:nowrap;vertical-align:middle}
+.vocab-result-level,.vocab-level-marker{display:inline-block;color:var(--level-ink);background:var(--level-bg);border-radius:6px;padding:2px 6px;font-size:16px;line-height:1.4;font-weight:700;white-space:nowrap;vertical-align:middle}
 .vocab-level-marker{margin-inline-start:5px}
 .vocabulary-detail{border-top:3px solid var(--level-ink)}
 .vocab-detail-word,.vocab-preview-jp{color:var(--study-japanese)}
 .vocab-detail-word rt,.vocab-preview-jp rt,.example-jp rt{color:var(--study-reading)}
-.vocab-reading{color:var(--study-reading);font-size:14px;font-weight:550;line-height:1.6}
+.vocab-reading{color:var(--study-reading);font-size:16px;font-weight:550;line-height:1.6}
 .kana-meanings strong.vocab-reading{color:var(--study-reading);font-size:24px}
 .vocabulary-detail [lang="en"].vocab-detail-primary,.vocabulary-detail [lang="en"].vocab-detail-secondary,.vocab-preview [lang="en"].vocab-meaning-primary,.vocab-preview [lang="en"].vocab-meaning-secondary,.example-translation[lang="en"]{color:var(--study-english)}
 .vocabulary-detail [lang="ta"].vocab-detail-primary,.vocabulary-detail [lang="ta"].vocab-detail-secondary,.vocab-preview [lang="ta"].vocab-meaning-primary,.vocab-preview [lang="ta"].vocab-meaning-secondary,.example-tamil,.kana-meanings strong[lang="ta"]{color:var(--study-tamil)}
@@ -265,13 +265,13 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .verb-dialog-body{padding:14px 16px 18px}
 .verb-summary{background:var(--soft);border:1px solid var(--line);padding:13px;border-radius:13px;margin-bottom:6px}
 .verb-dictionary{color:var(--study-japanese);font-size:30px;font-weight:800;line-height:1.7;overflow-wrap:anywhere}
-.verb-group{color:var(--primary);font-weight:750;font-size:14px}
-.verb-summary p{margin:6px 0 0;color:var(--ink);font-size:14px}
+.verb-group{color:var(--primary);font-weight:750;font-size:16px}
+.verb-summary p{margin:6px 0 0;color:var(--ink);font-size:17px}
 .verb-summary .verb-note{color:var(--study-example)}
 .verb-form-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.verb-form-main{min-width:0}.verb-form-label{color:var(--study-english);font-weight:700;font-size:14px}
+.verb-form-main{min-width:0}.verb-form-label{color:var(--study-english);font-weight:700;font-size:16px}
 .verb-form-word{font-size:24px;font-weight:750;color:var(--study-japanese);line-height:1.75;overflow-wrap:anywhere}
-.verb-rule{font-size:15px;color:var(--study-reading);font-weight:650;overflow-wrap:anywhere}
+.verb-rule{font-size:16px;color:var(--study-reading);font-weight:650;overflow-wrap:anywhere}
 .verb-form-row .speak{flex-shrink:0;background:var(--study-japanese-bg);color:var(--study-japanese);min-width:44px;min-height:44px}
 .verb-forms-dialog .hint{margin-top:14px}
 .forms-divider{border:0;border-top:2px solid var(--line);margin:24px 0 16px}
@@ -298,10 +298,10 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .reading-passage .reading-word-link.reading-word--adjective{color:var(--study-tamil)}
 .reading-passage .reading-word-link:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .reading-passage .reading-word-link:active{background:var(--soft)}
-.reading-word-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+.reading-word-hint{font-size:16px;color:var(--muted);margin:10px 0 0}
 .reading-word-dialog .verb-dialog-header{align-items:center;gap:8px;flex-wrap:wrap}
 .reading-word-dialog .verb-dialog-header h2{font-size:18px}
-.reading-popup-context{font-size:15px;font-weight:650;color:var(--study-japanese);line-height:1.65;overflow-wrap:anywhere}
+.reading-popup-context{font-size:16px;font-weight:650;color:var(--study-japanese);line-height:1.65;overflow-wrap:anywhere}
 .reading-popup-controls,.reading-form-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .reading-popup-controls{margin-left:auto}
 .reading-popup-controls .active{color:var(--primary);background:var(--soft);border-color:var(--primary)}
@@ -318,3 +318,12 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .reading-word-dialog .example-jp>div{min-width:0;overflow-wrap:anywhere}
 .reading-word-dialog .verb-form-main{flex:1}
 @media(max-width:370px){.reading-form-actions{flex-direction:row;flex-wrap:wrap;width:94px;justify-content:flex-end}}
+
+/* Readable main text: preserve the furigana scale and allow longer translations and labels to wrap. */
+small{font-size:16px}
+.header-title small,.module-text,.verb-summary,.hint,.foot{overflow-wrap:anywhere}
+.furigana-toggle{padding-inline:5px}
+.reading-word-hint{line-height:1.5}
+.reading-passage>.row:first-child{flex-wrap:wrap}
+.kana-grid small{white-space:normal;overflow-wrap:anywhere}
+.stroke-index{font-size:14px}
