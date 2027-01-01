@@ -1,10 +1,10 @@
 # JStudy – Japanese learning
 
-Version 1.06. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.07. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
-- Vocabulary & Kanji opens seven category cards: Hiragana, Katakana, and estimated JLPT N5–N1 starter collections. Category search includes Japanese, reading, English and Tamil; all writing features are reused.
+- Vocabulary & Kanji opens seven category cards: Hiragana, Katakana, and estimated JLPT N5–N1 collections with 7,808 imported entries plus JStudy supplemental words. Category search includes Japanese, reading, romaji, English and available Tamil translations; all writing features are reused.
 - Vocabulary card controls use accessible icon-only buttons for pronunciation, stroke order, trace, write, playback, reset, undo and clear. Kana cards show a large character, Romaji, Tamil and the stroke count without a redundant selector.
 - Redesigned bilingual vocabulary cards: tap any word or kana for pronunciation, Tamil and English meanings, character-by-character stroke count, animated stroke order, step diagrams, tracing, and freehand writing.
 - Global furigana ON/OFF in the header: curated kana above kanji across all study pages, including vocabulary, flashcards and reading questions. The setting is remembered on the device.
@@ -21,3 +21,10 @@ The actual IB Japanese course variant is unconfirmed. The five themes are supple
 
 ## Third-party stroke-order data
 Derived from [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel and contributors, CC BY-SA 3.0. See [STROKE-DATA-LICENSE.md](STROKE-DATA-LICENSE.md). Jisho.org links are for optional external dictionary reference; the app is independently designed.
+
+
+## Vocabulary data
+
+The master vocabulary is stored in data/jlpt-n5.json through data/jlpt-n1.json. The five imported counts are N5 674, N4 630, N3 1,658, N2 1,776 and N1 3,070. See [source and license](data/LICENSE.md). Existing kana and supplemental JStudy words are preserved. Imported entries include English meanings; Tamil meanings are retained when a matching JStudy entry exists, otherwise explicitly marked unavailable.
+
+The PWA pre-caches the vocabulary files for offline use and imports a level into IndexedDB when first opened, with indexes for level, Japanese, reading, romaji and search terms. Category search and incremental display operate on that level's loaded records; no server or API key is required. Additional KanjiVG stroke diagrams require an internet connection on first use and are then cached. The existing lesson flashcard/review deck remains separate.
