@@ -2,6 +2,8 @@
 // Shared, lightweight outline icons; controls retain accessible names and tooltips.
 const JIcon=(name)=>{
  const shapes={
+ forms:'<path d="M4 5h6v5H4zM14 3h6v4h-6zM14 10h6v4h-6zM14 17h6v4h-6zM10 7.5h2v11.5h2M12 5h2m-2 7h2"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
  more:'<path d="M12 5v14M5 12h14"/>',
  book:'<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2zM12 6v15"/>',
@@ -75,6 +77,7 @@ const Vocabulary=(()=>{
   const job=JLPTDatabase.load(id).then(rows=>{
    const list=rows.map(row=>{
     const starter=records.find(r=>!r.kanaOnly&&r.jp===row.jp&&(JLPTDatabase.normalize(r.reading)===row.readingKey||JLPTDatabase.normalize(r.reading)===row.romajiKey));
+    if(starter&&!starter.pos)starter.pos=row.pos;
     const r={...row,category:id,ta:starter?.ta||'',kanaOnly:false,external:true,chars:[...new Set(Array.from(row.jp).filter(c=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々]/u.test(c)))]};
     external.set(r.id,r);return r;
    });
@@ -169,6 +172,29 @@ const Vocabulary=(()=>{
   }
   return out;
  }
+
+ function verbSection(r){
+  if(!VerbForms.build(r))return '';
+  const title=text('Verb forms','வினைச்சொல் வடிவங்கள்');
+  return '<section class="vocab-verb-section"><div class="row writing-heading"><h2>'+esc(title)+'</h2>'+iconButton('vocab-forms','forms',title,'tool-icon')+'</div></section>';
+ }
+ function verbDialogMarkup(r){
+  const v=VerbForms.build(r);if(!v)return '';
+  const groups=[[],['Group 1 · Godan','குழு 1 · Godan','Change the final kana to the required a/i/e/o row; て and た use sound changes.','இறுதி கானாவை a/i/e/o வரிசைக்கு மாற்றவும்; て, た வடிவங்களில் ஒலி மாற்றம் உண்டு.'],['Group 2 · Ichidan','குழு 2 · Ichidan','Remove the final る and add the new ending.','இறுதி る ஐ நீக்கி புதிய விகுதியைச் சேர்க்கவும்.'],['Group 3 · Irregular','குழு 3 · விதிவிலக்கு','Use the special conjugation patterns for する and 来る.','する, 来る ஆகியவற்றுக்கான சிறப்பு வினை வடிவங்களைப் பயன்படுத்தவும்.']];
+  const g=groups[v.group],trans={transitive:['Transitive','செயப்படுபொருள் குன்றா வினை'],intransitive:['Intransitive','செயப்படுபொருள் குன்றிய வினை'],both:['Transitive / intransitive','இருவகை வினை']};
+  const notes={iku:['行く uses った / って instead of いた / いて.','行く இல் いた / いて க்கு பதில் った / って வரும்.'],uException:['This verb has exceptional た and て forms.','இந்த வினையின் た, て வடிவங்கள் விதிவிலக்கானவை.'],kureru:['The imperative of くれる is くれ.','くれる இன் கட்டளை வடிவம் くれ.'],special:['This compound has special forms; uncertain forms are omitted.','இந்த கூட்டுவினைக்கு சிறப்பு வடிவங்கள் உண்டு; உறுதியற்ற வடிவங்கள் விடப்பட்டுள்ளன.'],kuru:['The reading changes between き, こ and く.','உச்சரிப்பு き, こ, く என மாறும்.'],aru:['The negative of ある is ない.','ある இன் எதிர்மறை ない.'],honorific:['This honorific verb has an exceptional ます stem.','இந்த மரியாதை வினைக்கு சிறப்பு ます அடிப்படை உள்ளது.'],unsupported:['This irregular verb needs individually verified forms.','இந்த விதிவிலக்கு வினையின் வடிவங்கள் தனித்தனியாகச் சரிபார்க்கப்பட வேண்டும்.']};
+  const jp=(word,reading)=>'<span lang="ja" data-raw-jp>'+(state.furigana&&reading?Furigana.align(esc(word),esc(reading)):esc(word))+'</span>';
+  const d=v.rows.find(x=>x.id==='dictionary');
+  const title=text('Verb forms','வினைச்சொல் வடிவங்கள்');
+  return '<div class="verb-dialog-header"><h2 id="verbFormsTitle">'+esc(title)+'</h2><form method="dialog"><button class="vocab-icon-btn tool-icon" aria-label="'+esc(text('Close','மூடு'))+'" title="'+esc(text('Close','மூடு'))+'">'+JIcon('close')+'</button></form></div><div class="verb-dialog-body"><div class="verb-summary"><div class="verb-dictionary jp">'+jp(v.dictionary,d?.reading||r.reading)+'</div><div class="verb-group">'+esc(text(g[0],g[1]))+(v.trans?' · '+esc(text(...trans[v.trans])):'')+'</div><p>'+esc(text(g[2],g[3]))+'</p>'+(v.note?'<p class="verb-note">'+esc(text(...notes[v.note]))+'</p>':'')+'</div>'+v.rows.map(row=>'<article class="verb-form-row"><div class="verb-form-main"><div class="verb-form-label">'+esc(text(...row.label))+'</div><div class="verb-form-word jp">'+jp(row.jp,row.reading)+'</div>'+(row.id==='dictionary'?'':'<div class="verb-rule"><span data-raw-jp>'+esc(row.rule)+'</span></div>')+'</div>'+speaker(row.reading||row.jp)+'</article>').join('')+(v.rows.length?'<p class="hint">'+esc(text('∅ = remove the ending. These are grammatical patterns; some forms may not be natural for every meaning.','∅ = விகுதியை நீக்கு. இவை இலக்கண வடிவங்கள்; எல்லாப் பொருள்களுக்கும் எல்லா வடிவங்களும் இயல்பாக இருக்காது.'))+'</p>':'')+'</div>';
+ }
+ function showVerbForms(r){
+  if(document.getElementById('verbFormsDialog'))return;
+  const html=verbDialogMarkup(r);if(!html)return;
+  const dialog=document.createElement('dialog');dialog.id='verbFormsDialog';dialog.className='verb-forms-dialog';dialog.setAttribute('aria-labelledby','verbFormsTitle');dialog.innerHTML=html;
+  dialog.addEventListener('close',()=>{dialog.remove();document.querySelector('[data-action="vocab-forms"]')?.focus()},{once:true});
+  document.body.appendChild(dialog);dialog.showModal();
+ }
  function examplesSection(r){
   if(r.kanaOnly)return '';
   const status=ExampleStore.status(r),title=text('Examples','உதாரணங்கள்'),rows=ExampleStore.get(r),shown=rows.slice(0,examplesLimit),more=rows.length>shown.length||ExampleStore.hasMore(r);
@@ -205,7 +231,7 @@ const Vocabulary=(()=>{
   const modes=[['order',L.order],['trace',L.trace],['write',L.write]];
   return '<section class="card vocabulary-detail'+(r.kanaOnly?' kana-detail':'')+'" data-level="'+esc(r.category||'')+'"><div class="row vocab-meta"><span>'+esc(kind)+(r.category&&r.category.startsWith('N')?' <span class="vocab-level-marker">'+esc(r.category)+'</span>':'')+'</span><span>'+(paths.length?paths.length+' '+esc(L.stroke):'—')+'</span></div><div class="vocab-top"><div><div class="vocab-detail-word jp" lang="ja">'+wordMarkup(r)+'</div>'+(!r.kanaOnly&&!/[\p{Script=Han}]/u.test(r.jp)&&r.reading!==r.jp?'<div class="vocab-reading">'+esc(r.reading)+'</div>':'')+(r.external&&r.romaji?'<div class="vocab-reading">'+esc(r.romaji)+'</div>':'')+'</div>'+speaker(r.jp)+'</div>'+
   (r.kanaOnly?'<div class="kana-meanings"><div><span>Romaji</span><strong class="vocab-reading">'+esc(r.reading)+'</strong></div><div><span lang="ta">தமிழ்</span><strong lang="ta">'+esc(r.ta||r.en)+'</strong></div></div>':'<p class="vocab-detail-primary" lang="'+primaryLang+'">'+esc(primary)+'</p>'+(secondary&&secondary!==primary?'<p class="vocab-detail-secondary" lang="'+secondaryLang+'">'+esc(secondary)+'</p>':''))+
-  (r.external&&!r.ta?'<p class="hint">'+text('Tamil meaning not yet available.','தமிழ்ப் பொருள் இன்னும் சேர்க்கப்படவில்லை.')+'</p>':'')+examplesSection(r)+'<div class="vocab-writing"><div class="row writing-heading"><h2>'+esc(L.title)+'</h2>'+JIcon('write')+'</div>'+
+  (r.external&&!r.ta?'<p class="hint">'+text('Tamil meaning not yet available.','தமிழ்ப் பொருள் இன்னும் சேர்க்கப்படவில்லை.')+'</p>':'')+verbSection(r)+examplesSection(r)+'<div class="vocab-writing"><div class="row writing-heading"><h2>'+esc(L.title)+'</h2>'+JIcon('write')+'</div>'+
   (r.chars.length>1?'<div class="char-tabs" role="group" aria-label="'+esc(text('Choose a character','எழுத்தைத் தேர்ந்தெடுக்கவும்'))+'">'+r.chars.map((c,i)=>'<button class="char-tab '+(c===char?'active':'')+'" data-action="vocab-char:'+i+'" aria-label="'+esc(c+(StrokeStore.get(c)?' · '+StrokeStore.get(c).length+' '+L.stroke:''))+'" title="'+esc(c+(StrokeStore.get(c)?' · '+StrokeStore.get(c).length+' '+L.stroke:''))+'" aria-pressed="'+(c===char)+'"><span data-raw-jp lang="ja">'+esc(c)+'</span></button>').join('')+'</div>':'')+
   (paths.length?'<div class="writing-modes" role="group" aria-label="'+esc(L.title)+'">'+modes.map(([id,name])=>iconButton('vocab-mode:'+id,id,name,mode===id?'active':'',mode===id)).join('')+'</div>'+
   '<div class="row stroke-toolbar"><h3>'+esc(modeLabel)+'</h3>'+(mode==='order'?'<div class="stroke-controls">'+iconButton('vocab-play','play',playing?L.replay:L.play,'tool-icon play-icon')+iconButton('vocab-reset','reset',L.reset,'tool-icon')+'</div>':'')+'</div>'+
@@ -229,7 +255,8 @@ const Vocabulary=(()=>{
  }
  function handle(action,value){
   const r=byId(current);if(!r)return;
-  if(action==='vocab-examples'&&!r.kanaOnly){examplesOpen=!examplesOpen;if(examplesOpen)requestExamples(r);render()}
+  if(action==='vocab-forms')showVerbForms(r);
+  else if(action==='vocab-examples'&&!r.kanaOnly){examplesOpen=!examplesOpen;if(examplesOpen)requestExamples(r);render()}
   else if(action==='vocab-examples-more'&&!r.kanaOnly&&examplesOpen){examplesLimit=Math.min(examplesLimit,ExampleStore.get(r).length)+5;if(ExampleStore.get(r).length<examplesLimit&&ExampleStore.hasMore(r))requestExamples(r,'more');else refreshReadings();render()}
   else if(action==='vocab-examples-retry'&&!r.kanaOnly){examplesOpen=true;requestExamples(r,'retry');render()}
   else if(action==='vocab-char'){const c=r.chars[Number(value)];if(c){char=c;playing=false;active=null;requestStroke(c);render()}}
@@ -240,5 +267,5 @@ const Vocabulary=(()=>{
   else if(action==='vocab-undo'){(ink[drawingKey()]||[]).pop();render()}
   else if(action==='vocab-clear'){ink[drawingKey()]=[];render()}
  }
- return {records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more};
+ return {verbDialogMarkup,records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more};
 })();

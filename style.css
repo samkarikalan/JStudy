@@ -252,3 +252,25 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 :root[data-contrast="high"] .vocab-category-header .hint a{color:var(--primary)}
 :root[data-contrast="high"] .stroke-future{opacity:.33}
 :root[data-contrast="high"] .stroke-guide{opacity:.52}
+
+/* Verb forms: separate, scrollable popup; follows current theme and contrast. */
+.vocab-verb-section{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.vocab-verb-section .writing-heading{justify-content:space-between;margin:0}
+.vocab-verb-section h2{color:var(--study-english);margin:0}
+.vocab-verb-section .tool-icon{color:var(--study-english);background:var(--blue);border-color:var(--study-english)}
+.verb-forms-dialog{position:fixed;inset:0;width:min(540px,calc(100% - 24px));max-width:540px;max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid var(--line);border-radius:19px;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 70px #0005}
+.verb-forms-dialog::backdrop{background:#0009}
+.verb-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.verb-dialog-header h2{font-size:20px;margin:0}.verb-dialog-header form{margin:0}
+.verb-dialog-body{padding:14px 16px 18px}
+.verb-summary{background:var(--soft);border:1px solid var(--line);padding:13px;border-radius:13px;margin-bottom:6px}
+.verb-dictionary{color:var(--study-japanese);font-size:30px;font-weight:800;line-height:1.7;overflow-wrap:anywhere}
+.verb-group{color:var(--primary);font-weight:750;font-size:14px}
+.verb-summary p{margin:6px 0 0;color:var(--ink);font-size:14px}
+.verb-summary .verb-note{color:var(--study-example)}
+.verb-form-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.verb-form-main{min-width:0}.verb-form-label{color:var(--study-english);font-weight:700;font-size:14px}
+.verb-form-word{font-size:24px;font-weight:750;color:var(--study-japanese);line-height:1.75;overflow-wrap:anywhere}
+.verb-rule{font-size:15px;color:var(--study-reading);font-weight:650;overflow-wrap:anywhere}
+.verb-form-row .speak{flex-shrink:0;background:var(--study-japanese-bg);color:var(--study-japanese);min-width:44px;min-height:44px}
+.verb-forms-dialog .hint{margin-top:14px}
