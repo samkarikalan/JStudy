@@ -22,3 +22,13 @@
 .reading-translation{line-height:1.75}
 #reading-result{scroll-margin-top:85px}
 @media(max-width:380px){.reading-passage .reading{font-size:18px}}
+
+/* v1.02: Tamil study language */
+.language-card{padding:11px 15px}.language-choice{margin:2px 0}.language-choice select{font-weight:650}
+:root[lang="ta"] body{font-family:system-ui,-apple-system,"Noto Sans Tamil","Latha","Nirmala UI",sans-serif;line-height:1.7}
+:root[lang="ta"] .module-text strong{line-height:1.5}
+:root[lang="ta"] .module-text>span{line-height:1.6}
+:root[lang="ta"] .word-row>div{overflow-wrap:anywhere}
+:root[lang="ta"] .kana-grid small{font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+:root[lang="ta"] .flashcard .answer{font-size:20px;overflow-wrap:anywhere;max-width:100%}
+.question-help{margin:6px 0 8px}.question-help summary{color:var(--primary);font-size:13px;cursor:pointer}
