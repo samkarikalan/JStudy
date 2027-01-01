@@ -203,3 +203,5 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocab-writing h2,.vocab-writing .writing-heading>.j-icon{color:var(--primary)}
 .char-tab.active span{color:var(--primary)}
 @media (max-width:380px){.example-row{padding:10px}.example-jp{font-size:18px}}
+
+.example-more{margin:10px 0;justify-content:space-between}.example-more .tool-icon{color:var(--study-example);background:var(--study-example-bg);border-color:var(--study-example-line)}

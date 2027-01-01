@@ -1,6 +1,6 @@
 # JStudy – Japanese learning
 
-Version 1.10. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.11. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
@@ -30,6 +30,8 @@ The master vocabulary is stored in data/jlpt-n5.json through data/jlpt-n1.json. 
 The PWA pre-caches the vocabulary files for offline use and imports a level into IndexedDB when first opened, with indexes for level, Japanese, reading, romaji and search terms. Category search and incremental display operate on that level's loaded records; no server or API key is required. Additional KanjiVG stroke diagrams require an internet connection on first use and are then cached. The existing lesson flashcard/review deck remains separate.
 
 ## On-demand example sentences
-Tap the book icon on a vocabulary word card to retrieve up to five short Japanese examples from the documented [Tatoeba v1 sentence-search API](https://api.tatoeba.org/openapi), including direct English and Tamil translations where available. Sources, sentence authors and licenses are shown with each example; only CC BY 2.0 FR or CC0 1.0 material is displayed. Results are cached locally in IndexedDB after successful retrieval. The app uses device speech and known furigana readings. New lookups require network/API access; Jisho's sentence search is a direct fallback. Kana alphabet cards are excluded because they are characters, not vocabulary words. Corpus entries are community-contributed, not independently reviewed by JStudy.
+Tap the book icon on a vocabulary word card to retrieve Japanese examples in batches of five, with a plus icon to reveal or retrieve more from the documented [Tatoeba v1 sentence-search API](https://api.tatoeba.org/openapi), including direct English and Tamil translations where available. Sources, sentence authors and licenses are shown with each example; only CC BY 2.0 FR or CC0 1.0 material is displayed. Results are cached locally in IndexedDB after successful retrieval. The app uses device speech and known furigana readings. New lookups require network/API access; Jisho's sentence search is a direct fallback. Kana alphabet cards are excluded because they are characters, not vocabulary words. Corpus entries are community-contributed, not independently reviewed by JStudy.
 
-Version 1.10 introduces color-coded vocabulary: gold Japanese words and example targets, teal readings, blue English, lavender Tamil, purple example panels, and green writing practice. JLPT category colors are consistent across cards and level markers, with separate light/dark theme palettes.
+Version 1.10 introduced color-coded vocabulary: gold Japanese words and example targets, teal readings, blue English, lavender Tamil, purple example panels, and green writing practice. JLPT category colors are consistent across cards and level markers, with separate light/dark theme palettes.
+
+Version 1.11 supports API cursor pagination, deduplication, persisted retrieval progress and common inflected forms for explicitly tagged verbs/adjectives. Existing cached examples are preserved; more pages are retrieved only when requested.
