@@ -1,6 +1,6 @@
 # JStudy – Japanese learning
 
-Version 1.08. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.09. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
@@ -28,3 +28,6 @@ Derived from [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel and contribu
 The master vocabulary is stored in data/jlpt-n5.json through data/jlpt-n1.json. The five imported counts are N5 674, N4 630, N3 1,658, N2 1,776 and N1 3,070. See [source and license](data/LICENSE.md). Existing kana and supplemental JStudy words are preserved. Imported entries include English meanings; Tamil meanings are retained when a matching JStudy entry exists, otherwise explicitly marked unavailable.
 
 The PWA pre-caches the vocabulary files for offline use and imports a level into IndexedDB when first opened, with indexes for level, Japanese, reading, romaji and search terms. Category search and incremental display operate on that level's loaded records; no server or API key is required. Additional KanjiVG stroke diagrams require an internet connection on first use and are then cached. The existing lesson flashcard/review deck remains separate.
+
+## On-demand example sentences
+Tap the book icon on a vocabulary word card to retrieve up to five short Japanese examples from the documented [Tatoeba v1 sentence-search API](https://api.tatoeba.org/openapi), including direct English and Tamil translations where available. Sources, sentence authors and licenses are shown with each example; only CC BY 2.0 FR or CC0 1.0 material is displayed. Results are cached locally in IndexedDB after successful retrieval. The app uses device speech and known furigana readings. New lookups require network/API access; Jisho's sentence search is a direct fallback. Kana alphabet cards are excluded because they are characters, not vocabulary words. Corpus entries are community-contributed, not independently reviewed by JStudy.

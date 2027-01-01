@@ -2,6 +2,7 @@
 // Shared, lightweight outline icons; controls retain accessible names and tooltips.
 const JIcon=(name)=>{
  const shapes={
+ book:'<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2zM12 6v15"/>',
  speaker:'<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/>',
  order:'<path d="M10 6h11M10 12h11M10 18h11M3 4h2v4M3 8h4M3 11h3v3H3v3h3"/>',
  trace:'<path d="m14 5 5 5M5 19l-1 1 1-5L16 4a2 2 0 0 1 3 3L8 18z"/><path d="M4 7l3-3 13 13-3 3-4-4M7 10l2-2m5 9 2-2"/>',
@@ -99,13 +100,13 @@ const Vocabulary=(()=>{
  }
  const byId=id=>external.get(id)||records.find(r=>r.id===id);
  const byWord=w=>lookup.get(key(w));
- let current='',char='',mode='order',playing=false,ink={},active=null,pad=null;
+ let current='',char='',mode='order',playing=false,ink={},active=null,pad=null,examplesOpen=false;
  const text=(en,ta)=>JLanguage.isTamil()?ta:en;
  const labels=()=>({title:text('Writing practice','எழுத்துப் பயிற்சி'),order:text('Stroke order','எழுத்துக் கோடுகளின் வரிசை'),trace:text('Trace','மேலெழுதுதல்'),write:text('Write','எழுதுதல்'),stroke:text('strokes','கோடுகள்'),play:text('Play animation','அசைவூட்டத்தைக் காண்க'),replay:text('Replay','மீண்டும் காண்க'),reset:text('Reset animation','அசைவூட்டத்தை மீட்டமைக்கவும்'),undo:text('Undo','பின்செல்'),clear:text('Clear','அழி')});
  const iconButton=(action,icon,label,classes='',pressed=null)=>'<button class="vocab-icon-btn '+classes+'" data-action="'+esc(action)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'"'+(pressed!==null?' aria-pressed="'+pressed+'"':'')+'>'+JIcon(icon)+'</button>';
  function open(id){
   const r=byId(id);if(!r)return false;
-  current=id;char=r.chars.find(c=>/\p{Script=Han}/u.test(c))||r.chars[0]||'';mode='order';playing=false;ink={};active=null;requestStroke(char);return true;
+  current=id;char=r.chars.find(c=>/\p{Script=Han}/u.test(c))||r.chars[0]||'';mode='order';playing=false;ink={};active=null;examplesOpen=false;requestStroke(char);return true;
  }
  function preview(w){
   const r=byWord(w);if(!r)return '<div class="word-row"><div><div class="jp">'+esc(w[0])+'</div><div class="muted">'+esc(w[1])+'</div></div><div>'+esc(w[2])+'</div>'+speaker(w[0])+'</div>';
@@ -131,6 +132,30 @@ const Vocabulary=(()=>{
   const strokes=ink[drawingKey()]||[];
   return '<div class="writing-pad-wrap"><svg id="writingPad" class="writing-pad" viewBox="0 0 109 109" role="img" aria-label="'+esc(text('Draw the character with your finger or mouse','விரல் அல்லது மவுஸ் மூலம் எழுத்தை எழுதுங்கள்'))+'">'+grid+(mode==='trace'?paths.map(d=>path(d,'stroke-guide')).join(''):'')+'<g id="writingInk">'+strokes.map(points=>'<path class="handwritten-stroke" d="'+pointsToD(points)+'"/>').join('')+'</g></svg></div><div class="row writing-actions"><span class="muted" id="writingCount">'+text('Your strokes: ','நீங்கள் எழுதிய கோடுகள்: ')+strokes.length+' / '+paths.length+'</span>'+iconButton('vocab-undo','undo',labels().undo,'tool-icon')+iconButton('vocab-clear','clear',labels().clear,'tool-icon')+'</div><p class="hint">'+(mode==='trace'?text('Trace over the guide, following the stroke order.','வழிகாட்டியின் மேல் சரியான வரிசையில் எழுதிப் பழகுங்கள்.'):text('Write from memory. Compare with the stroke-order diagrams.','நினைவிலிருந்து எழுதுங்கள். பின்னர் கோடுகளின் வரிசையுடன் ஒப்பிடுங்கள்.'))+'</p>';
  }
+ function exampleCredit(s){
+  return '<a href="https://tatoeba.org/sentences/show/'+s.id+'" target="_blank" rel="noopener">#'+s.id+(s.owner?' · '+esc(s.owner):' · Tatoeba')+'</a> · <a href="'+esc(ExampleStore.licenseUrl(s))+'" target="_blank" rel="noopener">'+esc(s.license)+'</a>';
+ }
+ function exampleJapanese(r,value){
+  if(!state.furigana)return esc(value);
+  // Reuse the selected word's known reading; the global furigana engine fills other known words.
+  return value.split(r.jp).map(esc).join(Furigana.align(esc(r.jp),esc(r.reading)));
+ }
+ function examplesSection(r){
+  if(r.kanaOnly)return '';
+  const status=ExampleStore.status(r),title=text('Examples','உதாரணங்கள்');
+  const jisho='<a class="example-jisho" href="https://jisho.org/search/'+encodeURIComponent(r.jp+' #sentences')+'" target="_blank" rel="noopener">Jisho '+text('examples','உதாரணங்கள்')+' ↗</a>';
+  let body='';
+  if(examplesOpen){
+   if(status==='loading'||status==='new')body='<p class="muted" role="status">'+text('Loading examples…','உதாரணங்கள் ஏற்றப்படுகின்றன…')+'</p>';
+   else if(status==='error'||status==='empty')body='<div class="row"><p class="muted" role="status">'+(status==='error'?text('Examples could not be loaded. Check your connection or try Jisho.','உதாரணங்களை ஏற்ற முடியவில்லை. இணையத்தைச் சரிபார்க்கவும்.') :text('No suitable examples found.','பொருத்தமான உதாரணங்கள் கிடைக்கவில்லை.'))+'</p>'+iconButton('vocab-examples-retry','reset',text('Retry examples','மீண்டும் முயலவும்'),'tool-icon')+'</div>';
+   else body=ExampleStore.get(r).map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp.text)+'</div>'+speaker(x.jp.text)+'</div><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'<div class="example-credit">JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></article>').join('')+'<p class="hint">'+text('Tatoeba community examples. Tamil shown where available.','Tatoeba சமூக உதாரணங்கள். கிடைக்கும் தமிழ்ப் பொருள் மட்டும் காட்டப்படும்.')+'</p>';
+   body='<div id="exampleResults" aria-live="polite">'+body+jisho+'</div>';
+  }
+  return '<section class="vocab-examples"><div class="row writing-heading"><h2>'+title+'</h2>'+iconButton('vocab-examples','book',examplesOpen?text('Hide examples','உதாரணங்களை மறை'):text('Show examples','உதாரணங்களைக் காண்க'),'tool-icon'+(examplesOpen?' active':''),examplesOpen)+'</div>'+body+'</section>';
+ }
+ function requestExamples(r,retry=false){
+  const id=r.id;ExampleStore.load(r,retry).then(()=>{if(page==='vocabularyCard'&&lessonId===id&&examplesOpen)render()});
+ }
  function detail(id){
   const r=byId(id);if(!r)return '<p class="empty">Vocabulary not found.</p>';
   if(current!==id)open(id);
@@ -141,7 +166,7 @@ const Vocabulary=(()=>{
   const modes=[['order',L.order],['trace',L.trace],['write',L.write]];
   return '<section class="card vocabulary-detail'+(r.kanaOnly?' kana-detail':'')+'"><div class="row vocab-meta"><span>'+esc(kind)+'</span><span>'+(paths.length?paths.length+' '+esc(L.stroke):'—')+'</span></div><div class="vocab-top"><div><div class="vocab-detail-word jp" lang="ja">'+wordMarkup(r)+'</div>'+(!r.kanaOnly&&!/[\p{Script=Han}]/u.test(r.jp)&&r.reading!==r.jp?'<div class="muted">'+esc(r.reading)+'</div>':'')+(r.external&&r.romaji?'<div class="muted">'+esc(r.romaji)+'</div>':'')+'</div>'+speaker(r.jp)+'</div>'+
   (r.kanaOnly?'<div class="kana-meanings"><div><span>Romaji</span><strong>'+esc(r.reading)+'</strong></div><div><span lang="ta">தமிழ்</span><strong lang="ta">'+esc(r.ta||r.en)+'</strong></div></div>':'<p class="vocab-detail-primary">'+esc(primary)+'</p>'+(secondary&&secondary!==primary?'<p class="vocab-detail-secondary">'+esc(secondary)+'</p>':''))+
-  (r.external&&!r.ta?'<p class="hint">'+text('Tamil meaning not yet available.','தமிழ்ப் பொருள் இன்னும் சேர்க்கப்படவில்லை.')+'</p>':'')+'<div class="vocab-writing"><div class="row writing-heading"><h2>'+esc(L.title)+'</h2>'+JIcon('write')+'</div>'+
+  (r.external&&!r.ta?'<p class="hint">'+text('Tamil meaning not yet available.','தமிழ்ப் பொருள் இன்னும் சேர்க்கப்படவில்லை.')+'</p>':'')+examplesSection(r)+'<div class="vocab-writing"><div class="row writing-heading"><h2>'+esc(L.title)+'</h2>'+JIcon('write')+'</div>'+
   (r.chars.length>1?'<div class="char-tabs" role="group" aria-label="'+esc(text('Choose a character','எழுத்தைத் தேர்ந்தெடுக்கவும்'))+'">'+r.chars.map((c,i)=>'<button class="char-tab '+(c===char?'active':'')+'" data-action="vocab-char:'+i+'" aria-label="'+esc(c+(StrokeStore.get(c)?' · '+StrokeStore.get(c).length+' '+L.stroke:''))+'" title="'+esc(c+(StrokeStore.get(c)?' · '+StrokeStore.get(c).length+' '+L.stroke:''))+'" aria-pressed="'+(c===char)+'"><span data-raw-jp lang="ja">'+esc(c)+'</span></button>').join('')+'</div>':'')+
   (paths.length?'<div class="writing-modes" role="group" aria-label="'+esc(L.title)+'">'+modes.map(([id,name])=>iconButton('vocab-mode:'+id,id,name,mode===id?'active':'',mode===id)).join('')+'</div>'+
   '<div class="row stroke-toolbar"><h3>'+esc(modeLabel)+'</h3>'+(mode==='order'?'<div class="stroke-controls">'+iconButton('vocab-play','play',playing?L.replay:L.play,'tool-icon play-icon')+iconButton('vocab-reset','reset',L.reset,'tool-icon')+'</div>':'')+'</div>'+
@@ -165,7 +190,9 @@ const Vocabulary=(()=>{
  }
  function handle(action,value){
   const r=byId(current);if(!r)return;
-  if(action==='vocab-char'){const c=r.chars[Number(value)];if(c){char=c;playing=false;active=null;requestStroke(c);render()}}
+  if(action==='vocab-examples'&&!r.kanaOnly){examplesOpen=!examplesOpen;if(examplesOpen)requestExamples(r);render()}
+  else if(action==='vocab-examples-retry'&&!r.kanaOnly){examplesOpen=true;requestExamples(r,true);render()}
+  else if(action==='vocab-char'){const c=r.chars[Number(value)];if(c){char=c;playing=false;active=null;requestStroke(c);render()}}
   else if(action==='vocab-stroke-retry'){requestStroke(char,true);render()}
   else if(action==='vocab-mode'&&['order','trace','write'].includes(value)){mode=value;playing=false;active=null;render()}
   else if(action==='vocab-play'){if(mode!=='order')return;playing=true;render()}

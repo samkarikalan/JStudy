@@ -137,3 +137,16 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocab-page-controls{padding:10px 4px 16px;justify-content:space-between}.vocab-page-controls .tool-icon{min-width:44px;min-height:44px;font-size:22px}.vocab-category-header .hint a{color:var(--accent);text-decoration:underline}
 
 .vocabulary-category-list [data-action^="vocab-category:N"] .module-icon{font-size:18px;letter-spacing:-.04em}.vocab-result-level{display:inline-block;margin-inline-start:10px;vertical-align:middle;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
+
+.vocab-examples{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.vocab-examples .writing-heading{justify-content:space-between;margin-bottom:8px}
+.vocab-examples .tool-icon.active{color:var(--primary);border-color:var(--primary);background:var(--soft)}
+.example-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.example-jp{justify-content:space-between;align-items:center;gap:10px;font-size:20px;font-weight:650;line-height:1.7}
+.example-jp>div{min-width:0;overflow-wrap:anywhere}
+.example-jp .speak{flex:none;width:40px;height:40px}
+.example-translation{font-size:15px;line-height:1.5;margin:5px 0}
+.example-tamil{color:var(--primary)}
+.example-credit{font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.example-credit a,.example-jisho{color:var(--muted);text-decoration:underline}
+.example-jisho{display:inline-block;margin:8px 0;font-size:13px}
