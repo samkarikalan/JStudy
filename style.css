@@ -91,3 +91,36 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .vocab-source a{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.stroke-animated{animation:none;stroke-dashoffset:0}}
 @media(max-width:380px){.vocabulary-detail{padding:14px}.vocab-detail-word{font-size:39px}.vocab-detail-primary{font-size:19px}.char-tab{padding:7px 9px}.stroke-grid-tiles{gap:5px}.stroke-toolbar .button{font-size:11px}}
+
+/* v1.05: compact icon-only vocabulary controls */
+.j-icon{display:block;width:24px;height:24px;flex-shrink:0;pointer-events:none}
+.speak,.vocab-icon-btn{display:inline-flex;align-items:center;justify-content:center}
+.vocab-meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.vocab-top{align-items:center;min-height:58px}
+.vocab-top .speak{border-radius:50%;width:52px;height:52px;margin:0;background:var(--soft);color:var(--primary);border-color:transparent;flex-shrink:0}
+.vocab-top .speak .j-icon{width:28px;height:28px}
+.kana-detail .vocab-detail-word{font-size:78px;line-height:1.25;font-weight:650}
+.kana-meanings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.kana-meanings>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kana-meanings span{font-size:12px;color:var(--muted)}
+.kana-meanings strong{font-size:24px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.writing-heading{margin-bottom:11px}.writing-heading h2{margin:0}.writing-heading>.j-icon{color:var(--primary);width:21px;height:21px}
+.char-tab{min-width:44px;padding:5px 12px;font-size:18px;line-height:1.2}
+.char-tabs{margin-bottom:11px}
+.writing-modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.writing-modes .vocab-icon-btn{height:52px;min-width:0;padding:10px 0;border-radius:13px}
+.writing-modes .j-icon{width:27px;height:27px}
+.vocab-icon-btn{width:44px;min-height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);padding:0}
+.writing-modes .vocab-icon-btn{width:100%}
+.vocab-icon-btn[aria-pressed=true],.vocab-icon-btn.play-icon{background:var(--soft);border-color:var(--primary);color:var(--primary)}
+.vocab-icon-btn.vocab-write{width:40px;min-height:40px;color:var(--primary)}
+.vocab-icon-btn.vocab-write .j-icon{width:20px;height:20px}
+.stroke-toolbar{min-height:44px;margin:0 0 10px}
+.stroke-toolbar h3{color:var(--primary);font-size:15px;line-height:1.4;min-width:0}
+.stroke-controls{display:flex;gap:6px;flex-shrink:0}
+.tool-icon{width:44px;height:44px;min-height:44px}
+.tool-icon .j-icon{width:23px;height:23px}
+.writing-actions .tool-icon{background:var(--surface)}
+.stroke-tile{border-radius:11px}
+.vocab-source{margin-top:15px;padding-top:11px}
+@media(max-width:380px){.kana-detail .vocab-detail-word{font-size:68px}.vocab-meta{font-size:12px}.writing-modes .vocab-icon-btn{height:48px}.stroke-toolbar h3{font-size:14px}}
