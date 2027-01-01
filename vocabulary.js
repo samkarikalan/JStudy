@@ -2,6 +2,7 @@
 // Shared, lightweight outline icons; controls retain accessible names and tooltips.
 const JIcon=(name)=>{
  const shapes={
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
  more:'<path d="M12 5v14M5 12h14"/>',
  book:'<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2zM12 6v15"/>',
  speaker:'<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/>',
@@ -174,12 +175,12 @@ const Vocabulary=(()=>{
   const jisho='<a class="example-jisho" href="https://jisho.org/search/'+encodeURIComponent(r.jp+' #sentences')+'" target="_blank" rel="noopener">Jisho '+text('examples','உதாரணங்கள்')+' ↗</a>';
   let body='';
   if(examplesOpen){
-   body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp)+'</div>'+speaker(x.jp.text)+'</div><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'<div class="example-credit">JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></article>').join('');
+   body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp)+'</div>'+speaker(x.jp.text)+'</div><div class="example-bottom"><div class="example-meanings"><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'</div><details class="example-source"><summary aria-label="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'" title="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'">'+JIcon('info')+'</summary><div class="example-credit"><a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a><br>JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></details></div></article>').join('');
    if(status==='loading'||status==='new')body+='<p class="muted" role="status">'+text('Loading examples…','உதாரணங்கள் ஏற்றப்படுகின்றன…')+'</p>';
    else if(status==='error')body+='<div class="row"><p class="muted" role="status">'+text('Could not load more examples. Try again or open Jisho.','மேலும் உதாரணங்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.')+'</p>'+iconButton('vocab-examples-retry','reset',text('Retry examples','மீண்டும் முயலவும்'),'tool-icon')+'</div>';
    else if(more)body+='<div class="row example-more"><span class="muted">'+shown.length+' '+text('examples shown','உதாரணங்கள்')+'</span>'+iconButton('vocab-examples-more','more',text('Load more examples','மேலும் உதாரணங்கள்'),'tool-icon')+'</div>';
    else body+='<p class="hint" role="status">'+(shown.length?text('All available examples shown.','கிடைக்கும் உதாரணங்கள் அனைத்தும் காட்டப்பட்டுள்ளன.'):text('No suitable examples found.','பொருத்தமான உதாரணங்கள் கிடைக்கவில்லை.'))+'</p>';
-   if(shown.length)body+='<p class="hint">'+text('Tatoeba community examples. Tamil shown where available.','Tatoeba சமூக உதாரணங்கள். கிடைக்கும் தமிழ்ப் பொருள் மட்டும் காட்டப்படும்.')+'</p>';
+   if(shown.length)body+='<p class="hint">'+'<a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a> · '+text('Tamil shown where available.','கிடைக்கும் தமிழ்ப் பொருள் மட்டும் காட்டப்படும்.')+'</p>';
    body='<div id="exampleResults" aria-live="polite">'+body+jisho+'</div>';
   }
   return '<section class="vocab-examples"><div class="row writing-heading"><h2>'+title+'</h2>'+iconButton('vocab-examples','book',examplesOpen?text('Hide examples','உதாரணங்களை மறை'):text('Show examples','உதாரணங்களைக் காண்க'),'tool-icon'+(examplesOpen?' active':''),examplesOpen)+'</div>'+body+'</section>';
