@@ -124,3 +124,12 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .stroke-tile{border-radius:11px}
 .vocab-source{margin-top:15px;padding-top:11px}
 @media(max-width:380px){.kana-detail .vocab-detail-word{font-size:68px}.vocab-meta{font-size:12px}.writing-modes .vocab-icon-btn{height:48px}.stroke-toolbar h3{font-size:14px}}
+
+/* v1.06: vocabulary category navigation */
+.vocabulary-category-list{gap:9px}
+.vocabulary-category-list .module-card{min-height:72px}
+.vocabulary-category-list .module-icon{font-size:23px;font-weight:750}
+.vocabulary-category-header{margin-bottom:10px}
+.vocabulary-category-header h2{margin:0}
+.vocabulary-category-header .hint{font-size:12px;line-height:1.5}
+.vocabulary-category-words .vocab-preview{margin:8px 0}

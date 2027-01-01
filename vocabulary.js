@@ -27,6 +27,42 @@ const Vocabulary=(()=>{
  }
  for(const l of course)l.words.forEach((w,i)=>add(w,tamilLessons[l.id]?.words?.[i]));
  for(const p of readingPassages)p.words.forEach((w,i)=>add(w,tamilReading[p.id]?.words?.[i]));
+ // Learning-level estimates for the current vocabulary, not an official JLPT word list.
+ // Use word keys so future inserts do not shift existing categories.
+ const levelWords={
+  N5:'おはようございます こんにちは こんばんは ありがとうございます すみません 名前 学生 初めまして 学校 本 読む 行く 食べる 図書館 友達 電車 起きます 寝ます 飲みます 食べます 勉強します 働きます 見ます 話します 一 二 三 四 五 六 七 八 九 十 日本 人 水 月 火 木 山 川 時間 家族 大切 旅行 写真 去年 便利 問題 仕事 毎朝 起きる 牛乳 かかる 友だち 歳 音楽 円 午前 午後',
+  N4:'趣味 健康 性格 文化 運動 祭り 経験 思い出 観光 情報 携帯電話 利用 社会 地域 教育 規則 ごみ 体育館 場所 持ってくる 練習 雨でも 平日 予約 予定 天気予報 美術館 散歩 近所',
+  N3:'食生活 伝統 技術 発明 協力 活動 責任 環境 営業時間 定休日 運行 運賃 道路工事 延長 手続き 半額 集合時間 開催 演奏 有料 持参 生徒会 実験 集中力 清掃 単純 身近 一方で 共通',
+  N2:'公共交通 節電 資源 分別 使い捨て 市立博物館 貸出期間 返却日 仕組み 端末 適切 視点 交換留学生 尊重 築く',
+  N1:'人工知能 地域社会 公共交通機関 補給 全面的'
+ };
+ const levelByWord=new Map(Object.entries(levelWords).flatMap(([level,words])=>words.split(' ').filter(Boolean).map(w=>[w,level])));
+ const categories=[
+  {id:'hiragana',title:'Hiragana',ta:'ஹிரகானா',icon:'あ',style:''},
+  {id:'katakana',title:'Katakana',ta:'கடகானா',icon:'ア',style:'blue'},
+  {id:'N5',title:'N5',ta:'N5',icon:'5',style:''},
+  {id:'N4',title:'N4',ta:'N4',icon:'4',style:'blue'},
+  {id:'N3',title:'N3',ta:'N3',icon:'3',style:'violet'},
+  {id:'N2',title:'N2',ta:'N2',icon:'2',style:'amber'},
+  {id:'N1',title:'N1',ta:'N1',icon:'1',style:'violet'}
+ ];
+ for(const r of records)r.category=r.kanaOnly?(/[\p{Script=Hiragana}]/u.test(r.jp)?'hiragana':'katakana'):(levelByWord.get(r.jp)||null);
+ const category=id=>categories.find(c=>c.id===id);
+ const categoryName=id=>{const c=category(id);return c?(JLanguage.isTamil()?c.ta:c.title):''};
+ const categoryWords=id=>records.filter(r=>r.category===id);
+ function categoryList(id,query=''){
+  const list=categoryWords(id),q=query.trim().toLowerCase();
+  const matches=q?list.filter(r=>[r.jp,r.reading,r.en,r.ta].some(v=>String(v||'').toLowerCase().includes(q))):list;
+  return matches.length?matches.map(r=>preview([r.jp,r.reading,r.en])).join(''):'<p class="empty">'+text('No matching words.','பொருந்தும் சொற்கள் இல்லை.')+'</p>';
+ }
+ function menu(){
+  return '<div class="module-list vocabulary-category-list">'+categories.map(c=>card(c.icon,categoryName(c.id),categoryWords(c.id).length+' '+text(c.id==='hiragana'||c.id==='katakana'?'characters':'words & kanji',c.id==='hiragana'||c.id==='katakana'?'எழுத்துகள்':'சொற்களும் காஞ்சியும்'),'vocab-category:'+c.id,c.style)).join('')+'</div>';
+ }
+ function categoryPage(id){
+  if(!category(id))return menu();
+  const list=categoryWords(id);
+  return '<div class="card vocab-category-header"><div class="row"><span class="tag">'+list.length+' '+text(id==='hiragana'||id==='katakana'?'characters':'cards',id==='hiragana'||id==='katakana'?'எழுத்துகள்':'அட்டைகள்')+'</span></div><div class="field"><label for="search">'+text('Search','தேடல்')+'</label><input id="search" type="search" aria-label="'+esc(text('Search vocabulary','சொற்களைத் தேடவும்'))+'" placeholder="'+esc(text('Japanese, reading, English or Tamil','ஜப்பானியம், வாசிப்பு, ஆங்கிலம் அல்லது தமிழ்'))+'"></div>'+(id.startsWith('N')?'<p class="hint">'+text('Starter collection by estimated JLPT difficulty; not a complete level list.','தோராயமான JLPT நிலை அடிப்படையிலான தொடக்கத் தொகுப்பு; முழுமையான நிலைப் பட்டியல் அல்ல.')+'</p>':'')+'</div><div id="words" class="vocabulary-category-words">'+categoryList(id)+'</div>';
+ }
  const byId=id=>records.find(r=>r.id===id);
  const byWord=w=>lookup.get(key(w));
  let current='',char='',mode='order',playing=false,ink={},active=null,pad=null;
@@ -97,5 +133,5 @@ const Vocabulary=(()=>{
   else if(action==='vocab-undo'){(ink[drawingKey()]||[]).pop();render()}
   else if(action==='vocab-clear'){ink[drawingKey()]=[];render()}
  }
- return {records,byId,byWord,open,preview,detail,bind,handle};
+ return {records,byId,byWord,open,preview,detail,bind,handle,categories,category,categoryName,categoryWords,categoryList,menu,categoryPage};
 })();
