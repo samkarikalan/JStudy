@@ -291,3 +291,24 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .reading-question .reading-option{font-size:clamp(18px,4.7vw,20px);line-height:1.7;align-items:center;min-height:52px;padding-block:10px}
 .reading-question .reading-option .jp{min-width:0;overflow-wrap:break-word}
 .reading-translation{font-size:17px;line-height:1.8}
+
+/* Tappable conjugations in reading passages and the shared forms/writing popup. */
+.reading-passage .reading-word-link{display:inline;vertical-align:baseline;appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:0;margin:0;font:inherit;font-weight:650;line-height:inherit;letter-spacing:inherit;max-width:100%;min-width:0;white-space:normal;cursor:pointer;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:.18em;border-radius:3px}
+.reading-passage .reading-word-link.reading-word--verb{color:var(--study-reading)}
+.reading-passage .reading-word-link.reading-word--adjective{color:var(--study-tamil)}
+.reading-passage .reading-word-link:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.reading-passage .reading-word-link:active{background:var(--soft)}
+.reading-word-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+.reading-word-dialog .verb-dialog-header{align-items:center;gap:8px;flex-wrap:wrap}
+.reading-word-dialog .verb-dialog-header h2{font-size:18px}
+.reading-popup-context{font-size:15px;font-weight:650;color:var(--study-japanese);line-height:1.65;overflow-wrap:anywhere}
+.reading-popup-controls,.reading-form-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.reading-popup-controls{margin-left:auto}
+.reading-popup-controls .active{color:var(--primary);background:var(--soft);border-color:var(--primary)}
+.reading-form-actions .tool-icon{color:var(--study-reading)}
+.reading-word-dialog .verb-form-row{gap:8px}
+.reading-writing-summary{margin-bottom:14px}
+.reading-writing-choices{margin:8px 0}
+.reading-writing-choices .char-tab{font-size:17px;min-width:44px;width:auto;padding:8px 12px}
+.reading-word-dialog .vocab-source{margin-top:16px}
+@media(max-width:370px){.reading-form-actions{flex-direction:column}.reading-popup-controls{margin-left:0}}
