@@ -150,3 +150,56 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .example-credit{font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
 .example-credit a,.example-jisho{color:var(--muted);text-decoration:underline}
 .example-jisho{display:inline-block;margin:8px 0;font-size:13px}
+
+/* v1.10: semantic memory colors. Same role, same hue across themes and levels. */
+:root{
+ --study-japanese:#865312;--study-japanese-bg:#fff3d9;
+ --study-reading:#156c64;--study-english:#255c96;--study-tamil:#70449b;
+ --study-example:#6245a1;--study-example-bg:#f3effb;--study-example-line:#dfd5f3;
+ --study-rose:#9a4161;--study-rose-bg:#fce9f0;
+ --study-indigo:#4d57a0;--study-indigo-bg:#eceefa;
+ --study-aqua:#13706f;--study-aqua-bg:#e3f4f1;
+}
+:root[data-theme=dark]{
+ --study-japanese:#ffda91;--study-japanese-bg:#3b3222;
+ --study-reading:#9fe0cd;--study-english:#b6d9ff;--study-tamil:#dfc5ff;
+ --study-example:#d2bdff;--study-example-bg:#262638;--study-example-line:#463f60;
+ --study-rose:#ffb5ce;--study-rose-bg:#402b38;
+ --study-indigo:#b6c0ff;--study-indigo-bg:#272e49;
+ --study-aqua:#a0e3db;--study-aqua-bg:#213b3a;
+}
+/* Category color is independent of language and word color. */
+.vocabulary-category-list .module-card,.vocab-preview,.vocabulary-detail{--level-ink:var(--primary);--level-bg:var(--soft)}
+.vocabulary-category-list [data-action="vocab-category:all"]{--level-ink:var(--muted);--level-bg:var(--track)}
+.vocabulary-category-list [data-action="vocab-category:hiragana"],[data-level="hiragana"]{--level-ink:var(--study-aqua);--level-bg:var(--study-aqua-bg)}
+.vocabulary-category-list [data-action="vocab-category:katakana"],[data-level="katakana"]{--level-ink:var(--study-indigo);--level-bg:var(--study-indigo-bg)}
+.vocabulary-category-list [data-action="vocab-category:N4"],[data-level="N4"]{--level-ink:var(--blue-ink);--level-bg:var(--blue)}
+.vocabulary-category-list [data-action="vocab-category:N3"],[data-level="N3"]{--level-ink:var(--violet-ink);--level-bg:var(--violet)}
+.vocabulary-category-list [data-action="vocab-category:N2"],[data-level="N2"]{--level-ink:var(--amber-ink);--level-bg:var(--amber)}
+.vocabulary-category-list [data-action="vocab-category:N1"],[data-level="N1"]{--level-ink:var(--study-rose);--level-bg:var(--study-rose-bg)}
+.vocabulary-category-list .module-card{border-inline-start:4px solid var(--level-ink);padding-inline-start:12px;background:var(--surface)}
+.vocabulary-category-list .module-card:active{background:var(--level-bg)}
+.vocabulary-category-list .module-icon{color:var(--level-ink);background:var(--level-bg)}
+.vocabulary-category-list .module-text strong{color:var(--level-ink)}
+.vocab-preview{border-inline-start:3px solid var(--level-ink)}
+.vocab-result-level,.vocab-level-marker{display:inline-block;color:var(--level-ink);background:var(--level-bg);border-radius:6px;padding:2px 6px;font-size:11px;line-height:1.4;font-weight:700;white-space:nowrap;vertical-align:middle}
+.vocab-level-marker{margin-inline-start:5px}
+.vocabulary-detail{border-top:3px solid var(--level-ink)}
+.vocab-detail-word,.vocab-preview-jp{color:var(--study-japanese)}
+.vocab-detail-word rt,.vocab-preview-jp rt,.example-jp rt{color:var(--study-reading)}
+.vocab-reading{color:var(--study-reading);font-size:14px;font-weight:550;line-height:1.6}
+.kana-meanings strong.vocab-reading{color:var(--study-reading);font-size:24px}
+.vocabulary-detail [lang="en"].vocab-detail-primary,.vocabulary-detail [lang="en"].vocab-detail-secondary,.vocab-preview [lang="en"].vocab-meaning-primary,.vocab-preview [lang="en"].vocab-meaning-secondary,.example-translation[lang="en"]{color:var(--study-english)}
+.vocabulary-detail [lang="ta"].vocab-detail-primary,.vocabulary-detail [lang="ta"].vocab-detail-secondary,.vocab-preview [lang="ta"].vocab-meaning-primary,.vocab-preview [lang="ta"].vocab-meaning-secondary,.example-tamil,.kana-meanings strong[lang="ta"]{color:var(--study-tamil)}
+.vocab-top .speak,.vocab-preview .speak{background:var(--study-japanese-bg);color:var(--study-japanese)}
+.vocab-examples .writing-heading h2{color:var(--study-example)}
+.vocab-examples .tool-icon[aria-pressed=true]{background:var(--study-example-bg);border-color:var(--study-example);color:var(--study-example)}
+.vocab-examples .tool-icon[aria-pressed=false]{color:var(--study-example)}
+.example-row{background:var(--study-example-bg);border:1px solid var(--study-example-line);border-radius:13px;padding:12px;margin:10px 0}
+.example-jp{font-size:19px;line-height:1.8}
+.example-target{color:var(--study-japanese);font-weight:800;text-decoration:underline;text-decoration-color:var(--study-japanese);text-underline-offset:4px;text-decoration-thickness:1px}
+.example-jp .speak{color:var(--study-example);background:var(--surface);border-color:var(--study-example-line)}
+.example-credit{margin-top:8px}
+.vocab-writing h2,.vocab-writing .writing-heading>.j-icon{color:var(--primary)}
+.char-tab.active span{color:var(--primary)}
+@media (max-width:380px){.example-row{padding:10px}.example-jp{font-size:18px}}

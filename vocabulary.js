@@ -115,8 +115,9 @@ const Vocabulary=(()=>{
  function wordMarkup(r){return r.external?'<span data-raw-jp>'+ (state.furigana?Furigana.align(esc(r.jp),esc(r.reading)):esc(r.jp))+'</span>':esc(r.jp)}
  function requestStroke(c,retry=false){if(!c||StrokeStore.get(c))return;const id=current;StrokeStore.ensure(c,retry).then(()=>{if(page==='vocabularyCard'&&lessonId===id&&char===c)render()})}
  function previewRecord(r,showCategory=false){
-  const primary=JLanguage.isTamil()?(r.ta||r.en):r.en,secondary=JLanguage.isTamil()?r.en:r.ta;
-  return '<div class="vocab-preview"><button class="vocab-open" data-action="vocab:'+r.id+'" aria-label="'+esc(text('Open vocabulary card: ','சொல் அட்டையைத் திறக்கவும்: ')+r.jp)+'"><div class="vocab-preview-jp jp" lang="ja">'+wordMarkup(r)+(showCategory?'<span class="vocab-result-level">'+esc(categoryName(r.category))+'</span>':'')+'</div><span class="vocab-meaning-primary">'+esc(primary)+'</span>'+(secondary&&secondary!==primary?'<span class="vocab-meaning-secondary">'+esc(secondary)+'</span>':'')+'</button><div class="vocab-side">'+speaker(r.jp)+iconButton('vocab:'+r.id,'write',text('Writing practice: ','எழுத்துப் பயிற்சி: ')+r.jp,'vocab-write')+'</div></div>';
+  const tamilFirst=JLanguage.isTamil()&&!!r.ta;
+  const primary=tamilFirst?r.ta:r.en,secondary=tamilFirst?r.en:r.ta,primaryLang=tamilFirst?'ta':'en',secondaryLang=tamilFirst?'en':'ta';
+  return '<div class="vocab-preview" data-level="'+esc(r.category||'')+'"><button class="vocab-open" data-action="vocab:'+r.id+'" aria-label="'+esc(text('Open vocabulary card: ','சொல் அட்டையைத் திறக்கவும்: ')+r.jp)+'"><div class="vocab-preview-jp jp" lang="ja">'+wordMarkup(r)+(showCategory?'<span class="vocab-result-level">'+esc(categoryName(r.category))+'</span>':'')+'</div><span class="vocab-meaning-primary" lang="'+primaryLang+'">'+esc(primary)+'</span>'+(secondary&&secondary!==primary?'<span class="vocab-meaning-secondary" lang="'+secondaryLang+'">'+esc(secondary)+'</span>':'')+'</button><div class="vocab-side">'+speaker(r.jp)+iconButton('vocab:'+r.id,'write',text('Writing practice: ','எழுத்துப் பயிற்சி: ')+r.jp,'vocab-write')+'</div></div>';
  }
  const grid='<path class="stroke-grid" d="M54.5 0V109 M0 54.5H109"/>';
  const path=(d,cls,style='')=>'<path class="'+cls+'" d="'+esc(d)+'" pathLength="100"'+(style?' style="'+style+'"':'')+'/>';
@@ -136,9 +137,9 @@ const Vocabulary=(()=>{
   return '<a href="https://tatoeba.org/sentences/show/'+s.id+'" target="_blank" rel="noopener">#'+s.id+(s.owner?' · '+esc(s.owner):' · Tatoeba')+'</a> · <a href="'+esc(ExampleStore.licenseUrl(s))+'" target="_blank" rel="noopener">'+esc(s.license)+'</a>';
  }
  function exampleJapanese(r,value){
-  if(!state.furigana)return esc(value);
-  // Reuse the selected word's known reading; the global furigana engine fills other known words.
-  return value.split(r.jp).map(esc).join(Furigana.align(esc(r.jp),esc(r.reading)));
+  // The same gold target highlight works with furigana on or off.
+  const target=state.furigana?Furigana.align(esc(r.jp),esc(r.reading)):esc(r.jp);
+  return value.split(r.jp).map(esc).join('<span class="example-target">'+target+'</span>');
  }
  function examplesSection(r){
   if(r.kanaOnly)return '';
@@ -160,12 +161,13 @@ const Vocabulary=(()=>{
   const r=byId(id);if(!r)return '<p class="empty">Vocabulary not found.</p>';
   if(current!==id)open(id);
   const L=labels(),paths=StrokeStore.get(char)||[];
-  const primary=JLanguage.isTamil()?(r.ta||r.en):r.en,secondary=JLanguage.isTamil()?r.en:r.ta;
+  const tamilFirst=JLanguage.isTamil()&&!!r.ta;
+  const primary=tamilFirst?r.ta:r.en,secondary=tamilFirst?r.en:r.ta,primaryLang=tamilFirst?'ta':'en',secondaryLang=tamilFirst?'en':'ta';
   const kind=r.kanaOnly?(/[\p{Script=Hiragana}]/u.test(r.jp)?text('Hiragana','ஹிரகானா'):text('Katakana','கடகானா')):/[\p{Script=Han}]/u.test(r.jp)?text('Kanji','காஞ்சி'):text('Kana','கானா');
   const modeLabel=mode==='order'?L.order:mode==='trace'?L.trace:L.write;
   const modes=[['order',L.order],['trace',L.trace],['write',L.write]];
-  return '<section class="card vocabulary-detail'+(r.kanaOnly?' kana-detail':'')+'"><div class="row vocab-meta"><span>'+esc(kind)+'</span><span>'+(paths.length?paths.length+' '+esc(L.stroke):'—')+'</span></div><div class="vocab-top"><div><div class="vocab-detail-word jp" lang="ja">'+wordMarkup(r)+'</div>'+(!r.kanaOnly&&!/[\p{Script=Han}]/u.test(r.jp)&&r.reading!==r.jp?'<div class="muted">'+esc(r.reading)+'</div>':'')+(r.external&&r.romaji?'<div class="muted">'+esc(r.romaji)+'</div>':'')+'</div>'+speaker(r.jp)+'</div>'+
-  (r.kanaOnly?'<div class="kana-meanings"><div><span>Romaji</span><strong>'+esc(r.reading)+'</strong></div><div><span lang="ta">தமிழ்</span><strong lang="ta">'+esc(r.ta||r.en)+'</strong></div></div>':'<p class="vocab-detail-primary">'+esc(primary)+'</p>'+(secondary&&secondary!==primary?'<p class="vocab-detail-secondary">'+esc(secondary)+'</p>':''))+
+  return '<section class="card vocabulary-detail'+(r.kanaOnly?' kana-detail':'')+'" data-level="'+esc(r.category||'')+'"><div class="row vocab-meta"><span>'+esc(kind)+(r.category&&r.category.startsWith('N')?' <span class="vocab-level-marker">'+esc(r.category)+'</span>':'')+'</span><span>'+(paths.length?paths.length+' '+esc(L.stroke):'—')+'</span></div><div class="vocab-top"><div><div class="vocab-detail-word jp" lang="ja">'+wordMarkup(r)+'</div>'+(!r.kanaOnly&&!/[\p{Script=Han}]/u.test(r.jp)&&r.reading!==r.jp?'<div class="vocab-reading">'+esc(r.reading)+'</div>':'')+(r.external&&r.romaji?'<div class="vocab-reading">'+esc(r.romaji)+'</div>':'')+'</div>'+speaker(r.jp)+'</div>'+
+  (r.kanaOnly?'<div class="kana-meanings"><div><span>Romaji</span><strong class="vocab-reading">'+esc(r.reading)+'</strong></div><div><span lang="ta">தமிழ்</span><strong lang="ta">'+esc(r.ta||r.en)+'</strong></div></div>':'<p class="vocab-detail-primary" lang="'+primaryLang+'">'+esc(primary)+'</p>'+(secondary&&secondary!==primary?'<p class="vocab-detail-secondary" lang="'+secondaryLang+'">'+esc(secondary)+'</p>':''))+
   (r.external&&!r.ta?'<p class="hint">'+text('Tamil meaning not yet available.','தமிழ்ப் பொருள் இன்னும் சேர்க்கப்படவில்லை.')+'</p>':'')+examplesSection(r)+'<div class="vocab-writing"><div class="row writing-heading"><h2>'+esc(L.title)+'</h2>'+JIcon('write')+'</div>'+
   (r.chars.length>1?'<div class="char-tabs" role="group" aria-label="'+esc(text('Choose a character','எழுத்தைத் தேர்ந்தெடுக்கவும்'))+'">'+r.chars.map((c,i)=>'<button class="char-tab '+(c===char?'active':'')+'" data-action="vocab-char:'+i+'" aria-label="'+esc(c+(StrokeStore.get(c)?' · '+StrokeStore.get(c).length+' '+L.stroke:''))+'" title="'+esc(c+(StrokeStore.get(c)?' · '+StrokeStore.get(c).length+' '+L.stroke:''))+'" aria-pressed="'+(c===char)+'"><span data-raw-jp lang="ja">'+esc(c)+'</span></button>').join('')+'</div>':'')+
   (paths.length?'<div class="writing-modes" role="group" aria-label="'+esc(L.title)+'">'+modes.map(([id,name])=>iconButton('vocab-mode:'+id,id,name,mode===id?'active':'',mode===id)).join('')+'</div>'+
