@@ -275,3 +275,4 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .verb-form-row .speak{flex-shrink:0;background:var(--study-japanese-bg);color:var(--study-japanese);min-width:44px;min-height:44px}
 .verb-forms-dialog .hint{margin-top:14px}
 .forms-divider{border:0;border-top:2px solid var(--line);margin:24px 0 16px}
+.level-home-heading{margin:8px 2px 14px}.level-home-heading h2{margin:0}.level-selector{margin-bottom:16px}.level-selector .module-card{min-height:76px}.level-selector .module-icon{font-size:24px}.kana-shortcuts{margin-bottom:12px}.hero rt{color:#bdebe1}
