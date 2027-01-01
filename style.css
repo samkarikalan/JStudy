@@ -218,3 +218,37 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .example-source[open]{grid-column:1/-1}
 .example-source[open] summary{background:var(--surface)}
 .example-source .example-credit{margin-top:2px;padding:8px;border-top:1px solid var(--study-example-line);overflow-wrap:anywhere}
+
+/* v1.14: optional high-contrast learning interface, independent of light/dark theme */
+:root[data-contrast="high"]{
+ --bg:#dce4e8;--surface:#ffffff;--ink:#101820;--muted:#34454d;--line:#6b7c84;
+ --primary:#005249;--soft:#ddf3eb;--track:#c5d5d9;
+ --blue:#dbeaff;--blue-ink:#003f83;--violet:#ece0ff;--violet-ink:#4e247c;--amber:#fff0ce;--amber-ink:#6b3900;
+ --good:#005249;--bad:#8c1717;--bad-bg:#ffdfdf;
+ --study-japanese:#663b00;--study-japanese-bg:#ffe8af;
+ --study-reading:#004e46;--study-english:#003f83;--study-tamil:#54217a;
+ --study-example:#44246d;--study-example-bg:#f0e9ff;--study-example-line:#8064a3;
+ --study-rose:#801942;--study-rose-bg:#ffdce6;--study-indigo:#34377f;--study-indigo-bg:#e0e4ff;
+ --study-aqua:#00534f;--study-aqua-bg:#d8f5ee;
+}
+:root[data-theme="dark"][data-contrast="high"]{
+ --bg:#070c10;--surface:#151e24;--ink:#f8fcff;--muted:#d2dfe6;--line:#8296a0;
+ --primary:#b6ffe4;--soft:#173d36;--track:#33484f;
+ --blue:#183a57;--blue-ink:#cce6ff;--violet:#39234e;--violet-ink:#f0dcff;--amber:#493419;--amber-ink:#ffe4a8;
+ --good:#b6ffe4;--bad:#ffcccc;--bad-bg:#4f2028;
+ --study-japanese:#ffe4a8;--study-japanese-bg:#453319;
+ --study-reading:#b6ffe4;--study-english:#cce6ff;--study-tamil:#efd6ff;
+ --study-example:#e9d6ff;--study-example-bg:#291e40;--study-example-line:#ab98d0;
+ --study-rose:#ffc7d8;--study-rose-bg:#492538;--study-indigo:#d2d8ff;--study-indigo-bg:#293451;
+ --study-aqua:#b7ffed;--study-aqua-bg:#163f39;
+}
+:root[data-contrast="high"] input::placeholder,:root[data-contrast="high"] textarea::placeholder{color:var(--muted);opacity:1}
+:root[data-contrast="high"] :is(.card,.module-card,.vocab-preview,.flashcard,.example-row,.option,.head-button,.furigana-toggle,.speak,.vocab-icon-btn,.char-tab,.stroke-tile,input,select,textarea){border-width:2px}
+:root[data-contrast="high"] .head-button{border-style:solid;border-color:var(--line)}
+:root[data-contrast="high"] .vocab-preview,:root[data-contrast="high"] .vocabulary-category-list .module-card{border-inline-start-width:4px}
+:root[data-contrast="high"] .vocabulary-detail{border-top-width:3px}
+:root[data-contrast="high"] .vocab-detail-word,:root[data-contrast="high"] .vocab-preview-jp{font-weight:800}
+:root[data-contrast="high"] :is(.vocab-reading,.vocab-detail-secondary,.vocab-meaning-secondary,.example-translation,rt){font-weight:650}
+:root[data-contrast="high"] .vocab-category-header .hint a{color:var(--primary)}
+:root[data-contrast="high"] .stroke-future{opacity:.33}
+:root[data-contrast="high"] .stroke-guide{opacity:.52}
