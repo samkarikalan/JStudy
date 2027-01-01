@@ -351,7 +351,7 @@ const Furigana=(()=>{
  // Process only text, preserving existing ruby and text entered by the learner.
  function markup(html,enabled){
   if(!enabled)return html;
-  return html.replace(/<textarea\b[^>]*>[\s\S]*?<\/textarea>|<ruby\b[^>]*>[\s\S]*?<\/ruby>|<[^>]+>|[^<]+/g,s=>s.startsWith('<')?s:text(s));
+  return html.replace(/<textarea\b[^>]*>[\s\S]*?<\/textarea>|<span\b[^>]*\bdata-raw-jp\b[^>]*>[\s\S]*?<\/span>|<ruby\b[^>]*>[\s\S]*?<\/ruby>|<[^>]+>|[^<]+/g,s=>s.startsWith('<')?s:text(s));
  }
  function annotated(s,enabled){
   return esc(s.replace(/【([^|]+)\|([^】]+)】/g,'$1'));

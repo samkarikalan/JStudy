@@ -44,3 +44,50 @@ ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;lin
 .header-title h1{overflow-wrap:anywhere}
 .module-icon ruby rt,.brand-mark ruby rt{font-size:.42em}
 @media(max-width:380px){.header-inner{gap:7px}.furigana-toggle{min-width:52px}.header-title h1{font-size:18px}}
+
+/* v1.04: vocabulary cards and KanjiVG writing practice */
+.vocab-preview{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.vocab-open{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;border:0;background:none;text-align:left;padding:2px 0;color:var(--ink)}
+.vocab-preview-jp{font-size:25px;font-weight:760;line-height:1.55;overflow-wrap:anywhere}
+.vocab-meaning-primary{font-size:15px;font-weight:650;overflow-wrap:anywhere;line-height:1.5}
+.vocab-meaning-secondary{font-size:13px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}
+.vocab-side{display:flex;flex-direction:column;align-items:center;gap:7px;flex-shrink:0}
+.vocab-write{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--primary);font-size:20px;background:var(--surface)}
+.vocabulary-detail{border-radius:20px;padding:18px}
+.vocab-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.vocab-top>div{min-width:0;flex:1}
+.vocab-detail-word{font-size:43px;line-height:1.35;font-weight:770;overflow-wrap:anywhere;letter-spacing:.04em}
+.vocab-detail-word:has(ruby){line-height:1.7}
+.vocab-detail-word rt{font-size:.34em;font-weight:500;letter-spacing:0}
+.vocab-top .speak{width:54px;height:54px;border-radius:15px;font-size:25px;margin-top:9px}
+.vocab-detail-primary{font-weight:740;font-size:21px;line-height:1.5;margin:13px 0 6px;overflow-wrap:anywhere}
+.vocab-detail-secondary{font-size:17px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.vocab-writing{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.vocab-writing h2{margin-bottom:14px;font-size:18px}
+.char-tabs,.writing-modes{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.char-tab,.writing-modes button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:11px;padding:8px 11px;font-size:13px;min-height:42px;font-weight:650}
+.char-tab.active,.writing-modes button.active{border-color:var(--primary);background:var(--soft);color:var(--primary)}
+.char-tab span{font-size:20px;color:var(--ink);font-weight:650}
+.writing-modes{display:grid;grid-template-columns:1.2fr 1fr 1fr}
+.writing-modes button{padding:9px 4px;overflow-wrap:anywhere}
+.stroke-toolbar{margin:8px 0 12px;align-items:center;gap:7px}
+.stroke-toolbar .button{font-size:12px;padding:7px 9px;min-height:38px;flex-shrink:0;max-width:55%;white-space:normal}
+.stroke-grid-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stroke-tile{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);aspect-ratio:1}
+.stroke-index{position:absolute;left:7px;top:4px;font-size:11px;color:var(--muted);font-weight:650;z-index:1}
+.stroke-tile-svg,.animated-kanji,.writing-pad{display:block;width:100%;height:100%;aspect-ratio:1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stroke-grid{fill:none;stroke:var(--muted);stroke-dasharray:3 3;stroke-width:.6;opacity:.4}
+.stroke-current,.stroke-done,.stroke-future,.stroke-guide,.stroke-animated{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.stroke-current,.stroke-animated{stroke:var(--primary)}.stroke-done{stroke:var(--ink)}
+.stroke-future{stroke:var(--muted);opacity:.18}.stroke-guide{stroke:var(--muted);opacity:.35;stroke-width:5}
+.stroke-demo,.writing-pad-wrap{max-width:290px;margin:12px auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);width:100%;aspect-ratio:1}
+.stroke-animated{stroke-dasharray:100;stroke-dashoffset:100;animation:draw-stroke .53s linear forwards;animation-delay:var(--stroke-delay)}
+@keyframes draw-stroke{to{stroke-dashoffset:0}}
+.writing-pad{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.handwritten-stroke{fill:none;stroke:var(--primary);stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}
+.writing-actions{flex-wrap:wrap;margin:10px 0;gap:7px}
+.writing-actions .muted{flex:1;min-width:98px}.writing-actions .button{min-height:40px;font-size:13px;padding:8px 12px}
+.vocab-source{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.vocab-source a{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.stroke-animated{animation:none;stroke-dashoffset:0}}
+@media(max-width:380px){.vocabulary-detail{padding:14px}.vocab-detail-word{font-size:39px}.vocab-detail-primary{font-size:19px}.char-tab{padding:7px 9px}.stroke-grid-tiles{gap:5px}.stroke-toolbar .button{font-size:11px}}
