@@ -1,10 +1,10 @@
 # JStudy – Japanese learning
 
-Version 1.07. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.08. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
-- Vocabulary & Kanji opens seven category cards: Hiragana, Katakana, and estimated JLPT N5–N1 collections with 7,808 imported entries plus JStudy supplemental words. Category search includes Japanese, reading, romaji, English and available Tamil translations; all writing features are reused.
+- Vocabulary & Kanji opens eight category cards: All (search across 7,943 cards), Hiragana, Katakana, and estimated JLPT N5–N1 collections with 7,808 imported entries plus JStudy supplemental words. Category search includes Japanese, reading, romaji, English and available Tamil translations; all writing features are reused.
 - Vocabulary card controls use accessible icon-only buttons for pronunciation, stroke order, trace, write, playback, reset, undo and clear. Kana cards show a large character, Romaji, Tamil and the stroke count without a redundant selector.
 - Redesigned bilingual vocabulary cards: tap any word or kana for pronunciation, Tamil and English meanings, character-by-character stroke count, animated stroke order, step diagrams, tracing, and freehand writing.
 - Global furigana ON/OFF in the header: curated kana above kanji across all study pages, including vocabulary, flashcards and reading questions. The setting is remembered on the device.
