@@ -1,0 +1,126 @@
+'use strict';
+// Original graded reading practice. 【word|reading】 renders optional furigana.
+const readingPassages=[
+{id:'morning',level:'Beginner',title:'My morning',jp:'わたしの朝',type:'Daily life',minutes:5,
+text:'わたしは【毎朝|まいあさ】六時半に【起|お】きます。七時にパンを食べて、【牛乳|ぎゅうにゅう】を【飲|の】みます。八時に【学校|がっこう】へ行きます。【学校|がっこう】まで【電車|でんしゃ】で二十分かかります。',
+translation:'I get up at 6:30 every morning. At seven I eat bread and drink milk. At eight I go to school. It takes twenty minutes by train to get to school.',
+words:[['毎朝','まいあさ','every morning'],['起きる','おきる','to get up'],['牛乳','ぎゅうにゅう','milk'],['電車','でんしゃ','train'],['かかる','かかる','to take (time)']],
+questions:[
+['何時に起きますか。',['六時半','七時','八時'],0,'六時半に起きます means “I get up at 6:30.”'],
+['朝、何を飲みますか。',['水','牛乳','お茶'],1,'The passage says 牛乳を飲みます (drink milk).'],
+['学校まで何分かかりますか。',['十分','三十分','二十分'],2,'二十分 means twenty minutes.']]},
+{id:'friend',level:'Beginner',title:'My friend',jp:'友だち',type:'Personal profile',minutes:5,
+text:'わたしの【友|とも】だちはミカさんです。ミカさんは十六【歳|さい】です。【音楽|おんがく】が【好|す】きで、ピアノをひきます。【土曜日|どようび】はよく【図書館|としょかん】へ行きます。【日曜日|にちようび】は【家族|かぞく】と【公園|こうえん】を【散歩|さんぽ】します。',
+translation:'My friend is Mika. She is sixteen years old. She likes music and plays the piano. She often goes to the library on Saturdays. On Sundays she takes a walk in the park with her family.',
+words:[['友だち','ともだち','friend'],['歳','さい','years old'],['音楽','おんがく','music'],['図書館','としょかん','library'],['散歩','さんぽ','a walk']],
+questions:[
+['ミカさんは何歳ですか。',['十五歳','十七歳','十六歳'],2,'十六歳 means 16 years old.'],
+['ミカさんは何が好きですか。',['音楽','料理','スポーツ'],0,'音楽が好きです means she likes music.'],
+['日曜日はだれと散歩しますか。',['友だち','家族','先生'],1,'家族と means with her family.']]},
+{id:'cafe',level:'Beginner',title:'At the café',jp:'カフェのメニュー',type:'Menu',minutes:6,
+text:'【桜|さくら】カフェ\n\nコーヒー　300【円|えん】\n紅茶（こうちゃ）　350円\nケーキ　450円\nサンドイッチ　500円\n\n【営業時間|えいぎょうじかん】：【午前|ごぜん】十時〜【午後|ごご】六時\n【定休日|ていきゅうび】：【月曜日|げつようび】\nケーキとコーヒーのセットは700円です。',
+translation:'Sakura Café. Coffee ¥300, tea ¥350, cake ¥450, sandwich ¥500. Open 10 a.m.–6 p.m. Closed on Mondays. A cake and coffee set costs ¥700.',
+words:[['円','えん','yen'],['営業時間','えいぎょうじかん','opening hours'],['定休日','ていきゅうび','regular closing day'],['午前','ごぜん','a.m.'],['午後','ごご','p.m.']],
+questions:[
+['コーヒーはいくらですか。',['350円','300円','450円'],1,'The menu lists coffee at 300 yen.'],
+['何曜日が休みですか。',['月曜日','土曜日','日曜日'],0,'定休日：月曜日 indicates Monday is the regular closing day.'],
+['ケーキとコーヒーのセットはいくらですか。',['750円','500円','700円'],2,'The last line lists the set price as 700 yen.']]},
+{id:'badminton',level:'Beginner',title:'Badminton invitation',jp:'バドミントンのおさそい',type:'Message',minutes:6,
+text:'ケンさんへ\n\n【土曜日|どようび】にバドミントンをしませんか。【午後|ごご】二時から四時までです。【場所|ばしょ】は【駅|えき】の【近く|ちかく】の【体育館|たいいくかん】です。ラケットと水を【持|も】ってきてください。【雨|あめ】でも【練習|れんしゅう】があります。\n\nユキ',
+translation:'Dear Ken, Would you like to play badminton on Saturday? It is from 2 to 4 p.m. The place is the gym near the station. Please bring a racket and water. Practice will take place even if it rains. Yuki.',
+words:[['体育館','たいいくかん','gymnasium'],['場所','ばしょ','place'],['持ってくる','もってくる','to bring'],['練習','れんしゅう','practice'],['雨でも','あめでも','even if it rains']],
+questions:[
+['練習は何時からですか。',['午前二時','午後四時','午後二時'],2,'午後二時から marks the start at 2 p.m.'],
+['何を持っていきますか。',['ラケットと水','本とノート','お金と弁当'],0,'ラケットと水を持ってきてください asks the recipient to bring a racket and water.'],
+['雨のときはどうしますか。',['中止します','練習があります','駅に行きません'],1,'雨でも means even if it rains, so practice still takes place.']]},
+{id:'station',level:'Elementary',title:'Finding the right bus',jp:'バスの案内',type:'Public notice',minutes:8,
+text:'【駅前|えきまえ】から【市立博物館|しりつはくぶつかん】へ行く方へ\n\n博物館へは三番のバスに【乗|の】ってください。【平日|へいじつ】は二十分ごとに【運行|うんこう】していますが、【日曜日|にちようび】は三十分ごとです。【運賃|うんちん】は【大人|おとな】二百円、【子ども|こども】百円です。博物館前で【降|お】りてください。なお、今週の【土曜日|どようび】は【道路工事|どうろこうじ】のため、バスが【遅|おく】れることがあります。',
+translation:'For people going from the station to the municipal museum: take bus number 3. It runs every 20 minutes on weekdays and every 30 minutes on Sundays. The fare is ¥200 for adults and ¥100 for children. Get off at the Museum stop. This Saturday, buses may be delayed due to roadworks.',
+words:[['市立博物館','しりつはくぶつかん','municipal museum'],['平日','へいじつ','weekday'],['運行','うんこう','service operation'],['運賃','うんちん','fare'],['道路工事','どうろこうじ','roadworks']],
+questions:[
+['日曜日、バスはどのくらいの間隔で来ますか。',['二十分ごと','三十分ごと','一時間ごと'],1,'日曜日は三十分ごとです gives the Sunday interval.'],
+['大人一人と子ども一人の運賃はいくらですか。',['三百円','二百円','四百円'],0,'The adult fare is ¥200 and the child fare is ¥100, totaling ¥300.'],
+['今週の土曜日に注意することは何ですか。',['博物館が閉まる','三番のバスがなくなる','バスが遅れる可能性がある'],2,'道路工事のため、バスが遅れることがあります explains possible delays due to roadworks.']]},
+{id:'library',level:'Elementary',title:'School library rules',jp:'図書館の利用',type:'Notice',minutes:8,
+text:'【図書館|としょかん】では【一人|ひとり】三【冊|さつ】まで本を【借|か】りることができます。【貸出期間|かしだしきかん】は【二週間|にしゅうかん】です。【返却日|へんきゃくび】までに本を返せない【場合|ばあい】は、カウンターで【延長|えんちょう】の手続きをしてください。ただし、ほかの人が【予約|よやく】している本は延長できません。【図書館|としょかん】の中では【飲食|いんしょく】をしないでください。',
+translation:'At the library, each person may borrow up to three books for two weeks. If you cannot return a book by the due date, request an extension at the counter. However, books reserved by someone else cannot be renewed. Please do not eat or drink inside the library.',
+words:[['貸出期間','かしだしきかん','loan period'],['返却日','へんきゃくび','return date'],['延長','えんちょう','extension'],['手続き','てつづき','procedure'],['予約','よやく','reservation']],
+questions:[
+['一人何冊まで借りられますか。',['二冊','四冊','三冊'],2,'一人三冊まで means a maximum of three books per person.'],
+['延長できないのはどんな本ですか。',['ほかの人が予約している本','二週間前に借りた本','カウンターにある本'],0,'ただし introduces the exception: reserved books cannot be extended.'],
+['図書館の中でしてはいけないことは何ですか。',['本を読むこと','飲食すること','本を予約すること'],1,'飲食をしないでください specifically prohibits eating and drinking.']]},
+{id:'weekend',level:'Elementary',title:'A change of plans',jp:'週末の予定',type:'Email',minutes:8,
+text:'アヤさん、こんにちは。\n\n今度の【日曜日|にちようび】、一緒に【動物園|どうぶつえん】へ行く【予定|よてい】でしたね。でも、【天気予報|てんきよほう】によると一日中【雨|あめ】が降るそうです。そこで、【駅|えき】前の【美術館|びじゅつかん】に行くのはどうでしょうか。【学生|がくせい】は【入場料|にゅうじょうりょう】が【半額|はんがく】になるので、【学生証|がくせいしょう】を忘れないでください。【集合時間|しゅうごうじかん】は【予定|よてい】どおり【午前|ごぜん】十一時にしましょう。\n\nリナ',
+translation:'Hello Aya. We were planning to go to the zoo together this Sunday. But according to the weather forecast, it will rain all day. So why not go to the art museum near the station instead? Students get half-price admission, so please remember your student ID. Let us keep the planned meeting time at 11 a.m. Rina.',
+words:[['予定','よてい','plan'],['天気予報','てんきよほう','weather forecast'],['美術館','びじゅつかん','art museum'],['半額','はんがく','half price'],['集合時間','しゅうごうじかん','meeting time']],
+questions:[
+['なぜ動物園に行く予定を変えますか。',['雨が降りそうだから','美術館が無料だから','動物園が遠いから'],0,'The forecast predicts rain all day, motivating the new indoor plan.'],
+['学生証を持っていく理由は何ですか。',['予約するため','入場料が半額になるから','駅で必要だから'],1,'学生は入場料が半額になる means student admission is half price.'],
+['集合時間はどうなりますか。',['午後十一時になる','変更する','変更しない'],2,'予定どおり means as planned, so 11 a.m. remains unchanged.']]},
+{id:'festival',level:'Elementary',title:'Community festival',jp:'地域のお祭り',type:'Event announcement',minutes:9,
+text:'今年の【地域|ちいき】のお祭りは、七月二十日に【開催|かいさい】されます。【会場|かいじょう】の公園には、【地元|じもと】の店が【食べ物|たべもの】や【飲み物|のみもの】を【販売|はんばい】する【予定|よてい】です。【午後|ごご】三時から【子ども|こども】向けのゲームがあり、【午後|ごご】五時からは【太鼓|たいこ】の【演奏|えんそう】が行われます。【参加|さんか】は【無料|むりょう】ですが、【飲食|いんしょく】物は【有料|ゆうりょう】です。車で来ると【駐車場|ちゅうしゃじょう】が足りない【場合|ばあい】があるので、できるだけ【公共交通機関|こうきょうこうつうきかん】を利用してください。',
+translation:'This year the community festival will be held on July 20. Local shops plan to sell food and drinks at the park venue. Games for children start at 3 p.m., and a taiko performance begins at 5 p.m. Participation is free, but food and drinks cost money. Parking may be insufficient, so please use public transport if possible.',
+words:[['地域','ちいき','community / area'],['開催','かいさい','holding an event'],['演奏','えんそう','musical performance'],['有料','ゆうりょう','paid / chargeable'],['公共交通機関','こうきょうこうつうきかん','public transport']],
+questions:[
+['太鼓の演奏はいつ始まりますか。',['午後三時','午前五時','午後五時'],2,'午後五時からは太鼓の演奏 gives the performance start time.'],
+['無料なのは何ですか。',['食べ物','参加すること','飲み物'],1,'参加は無料ですが、飲食物は有料です contrasts free participation with paid refreshments.'],
+['公共交通機関をすすめる理由は何ですか。',['駐車場が足りないかもしれないから','会場が駅の中だから','車は禁止されているから'],0,'The notice says parking may be insufficient, not that cars are forbidden.']]},
+{id:'environment',level:'Intermediate',title:'Reducing waste at school',jp:'学校のごみを減らす',type:'IB theme · Sharing the planet',minutes:12,
+text:'私の【学校|がっこう】では、毎日たくさんのごみが出ています。以前は昼食の後に【使い捨て|つかいすて】の【容器|ようき】を捨てる生徒が多かったのですが、最近、【生徒会|せいとかい】は【水筒|すいとう】や【弁当箱|べんとうばこ】を【持参|じさん】する【活動|かつどう】を始めました。最初は面倒だと感じる生徒もいました。しかし、一か月後にごみの量を調べたところ、【活動|かつどう】を始める前より少なくなっていました。\n\nごみを減らすためには、【一人|ひとり】【一人|ひとり】の【努力|どりょく】だけでなく、【学校|がっこう】が続けやすい【仕組|しく】みを作ることも必要です。例えば、水を【補給|ほきゅう】できる場所を増やせば、【水筒|すいとう】を使う生徒がさらに増えるかもしれません。小さな行動でも、多くの人が続ければ、大きな【変化|へんか】につながると思います。',
+translation:'My school produces a lot of waste every day. Previously, many students threw away disposable containers after lunch, but recently the student council started a campaign to bring reusable bottles and lunchboxes. At first some students found it troublesome. However, when the amount of rubbish was checked a month later, it was lower than before the campaign. Reducing waste requires not only individual effort but also systems that make it easy for students to keep going. For example, more water refill stations might encourage more students to use bottles. I think small actions can lead to big changes when many people continue them.',
+words:[['使い捨て','つかいすて','disposable'],['持参','じさん','bringing something'],['生徒会','せいとかい','student council'],['仕組み','しくみ','system / mechanism'],['補給','ほきゅう','replenishment']],
+questions:[
+['生徒会はどんな活動を始めましたか。',['水筒や弁当箱の持参をすすめる活動','昼食を食べない活動','容器をもっと使う活動'],0,'The first paragraph explicitly describes bringing water bottles and lunchboxes.'],
+['一か月後、ごみの量はどうなりましたか。',['変わらなかった','減った','増えた'],1,'前より少なくなっていました means there was less waste than before.'],
+['筆者が最も伝えたいことは何ですか。',['環境問題は学校だけの責任だ','一人で行動しても意味がない','個人の努力と続けやすい仕組みの両方が大切だ'],2,'The final paragraph uses だけでなく…も to emphasize both personal effort and supportive systems.']]},
+{id:'technology',level:'Intermediate',title:'Smartphones in the classroom',jp:'授業とスマートフォン',type:'IB theme · Human ingenuity',minutes:12,
+text:'スマートフォンは【学習|がくしゅう】に役立つ道具です。分からない言葉をすぐに調べたり、写真で【実験|じっけん】の【記録|きろく】を残したりすることができます。一方で、【授業中|じゅぎょうちゅう】に【関係|かんけい】のない動画を見たり、メッセージを送ったりすると、【集中力|しゅうちゅうりょく】が【低下|ていか】するおそれがあります。\n\nある【学校|がっこう】では、スマートフォンを【全面的|ぜんめんてき】に【禁止|きんし】するのではなく、先生の【指示|しじ】があるときだけ使えるようにしました。生徒は必要な場面で便利な【機能|きのう】を利用しながら、普段は【端末|たんまつ】をしまいます。私は、【技術|ぎじゅつ】を使うこと自体よりも、【目的|もくてき】に合わせて【適切|てきせつ】に使う方法を学ぶことが重要だと考えます。',
+translation:'Smartphones are useful learning tools. Students can look up unfamiliar words and photograph experiments to record them. On the other hand, watching unrelated videos or sending messages in class may reduce concentration. One school did not ban smartphones completely, but instead allowed their use only when teachers instructed students to use them. Students use convenient functions when necessary and otherwise put their devices away. I believe learning to use technology appropriately for a purpose matters more than simply using it.',
+words:[['実験','じっけん','experiment'],['集中力','しゅうちゅうりょく','concentration'],['全面的','ぜんめんてき','complete / comprehensive'],['端末','たんまつ','device'],['適切','てきせつ','appropriate']],
+questions:[
+['スマートフォンを学習に使う利点は何ですか。',['授業中に動画を見ること','知らない言葉をすぐ調べられること','先生の指示が必要なくなること'],1,'The first paragraph cites looking up unfamiliar words immediately as a benefit.'],
+['ある学校はどのような規則を作りましたか。',['スマートフォンを完全に禁止した','いつでも自由に使えるようにした','先生の指示があるときだけ使えるようにした'],2,'全面禁止ではなく、先生の指示があるときだけ is the school’s chosen rule.'],
+['筆者の意見に最も近いものは何ですか。',['目的に合った使い方を学ぶことが大切だ','技術を使うほど必ず成績が上がる','学校には技術が必要ない'],0,'The final sentence directly emphasizes appropriate use based on purpose.']]},
+{id:'volunteer',level:'Intermediate',title:'A volunteer experience',jp:'ボランティアの経験',type:'IB theme · Social organization',minutes:12,
+text:'先月、私は地域の【清掃|せいそう】【活動|かつどう】に初めて【参加|さんか】しました。【参加|さんか】する前は、ごみを拾うだけの【単純|たんじゅん】な【活動|かつどう】だと思っていました。ところが、【活動|かつどう】中に【近所|きんじょ】の人と話をして、どの場所にごみが集まりやすいのか、なぜその場所が汚れやすいのかを知ることができました。【地元|じもと】の人々が長い間、地域の【環境|かんきょう】を守るために【努力|どりょく】していることも分かりました。\n\n【活動|かつどう】が終わった後、私は自分の町を以前より【身近|みぢか】に感じるようになりました。ボランティアは誰かを助けるだけではなく、自分自身が新しい【視点|してん】を得る機会でもあると感じています。',
+translation:'Last month I joined a local cleanup for the first time. Before participating, I thought it was simply a matter of picking up rubbish. Yet, during the activity, I talked with neighbors and learned where rubbish tends to gather and why those places easily get dirty. I also discovered that local people have been working to protect the environment for a long time. After the event, I felt closer to my town than before. I feel that volunteering is not only about helping others but also an opportunity to gain new perspectives myself.',
+words:[['清掃','せいそう','cleaning'],['単純','たんじゅん','simple'],['近所','きんじょ','neighborhood'],['身近','みぢか','close / familiar'],['視点','してん','perspective']],
+questions:[
+['参加する前、筆者は活動をどう考えていましたか。',['難しい研究だと思っていた','地域の人と話す会だと思っていた','ごみを拾うだけだと思っていた'],2,'The opening says the writer initially regarded the activity as simply picking up rubbish.'],
+['活動中に筆者は何を学びましたか。',['ごみが集まる場所や理由','外国語の勉強方法','仕事の探し方'],0,'The conversations revealed where rubbish gathers and why.'],
+['活動後、筆者の気持ちはどう変わりましたか。',['自分の町が嫌いになった','自分の町をより身近に感じた','ボランティアに価値がないと思った'],1,'The second paragraph explicitly describes feeling closer to the town.']]},
+{id:'exchange',level:'Intermediate',title:'Learning through cultural exchange',jp:'文化交流から学んだこと',type:'IB theme · Identities & experiences',minutes:13,
+text:'今年、私の【学校|がっこう】に海外からの【交換留学生|こうかんりゅうがくせい】が来ました。最初、私は【相手|あいて】の国の【文化|ぶんか】についてほとんど知りませんでした。昼休みに一緒に食事をすると、【食べ物|たべもの】の好みや【学校|がっこう】生活には【違い|ちがい】がある一方で、音楽やスポーツなど【共通|きょうつう】する【趣味|しゅみ】も多いことに気づきました。\n\n以前は、【文化|ぶんか】の【違い|ちがい】を【意識|いしき】すると、何を話せばよいか分からなくなることがありました。しかし、【相手|あいて】に【質問|しつもん】し、自分の考えも伝えることで、お互いを少しずつ【理解|りかい】できるようになりました。【文化|ぶんか】【交流|こうりゅう】とは、【違い|ちがい】をなくすことではなく、【違い|ちがい】を【尊重|そんちょう】しながら【関係|かんけい】を【築く|きずく】ことだと思います。',
+translation:'This year an exchange student from overseas came to my school. At first I knew almost nothing about the culture of the student’s country. When we ate together at lunch, I realized that although there were differences in food preferences and school life, we shared many interests, such as music and sports. Previously, when aware of cultural differences, I sometimes did not know what to talk about. But by asking questions and sharing my ideas, we gradually came to understand each other. I think cultural exchange is not about eliminating differences but about building relationships while respecting them.',
+words:[['交換留学生','こうかんりゅうがくせい','exchange student'],['一方で','いっぽうで','while / on the other hand'],['共通','きょうつう','shared / common'],['尊重','そんちょう','respect'],['築く','きずく','to build']],
+questions:[
+['昼休みの交流で筆者は何に気づきましたか。',['文化の違いしかなかった','違いも共通する趣味もあった','食事の好みは全く同じだった'],1,'The phrase 違いがある一方で…共通する趣味も多い identifies both differences and similarities.'],
+['筆者はどうやって相手を理解するようになりましたか。',['質問したり考えを伝えたりして','相手と話さないようにして','同じ趣味だけを選んで'],0,'質問し、自分の考えも伝えることで explains how mutual understanding grew.'],
+['筆者が考える文化交流とは何ですか。',['すべての人が同じ文化になること','文化の違いを避けること','違いを尊重しながら関係を築くこと'],2,'The final sentence states that respect, not eliminating differences, is central to exchange.']]}
+];
+
+const Reading=(()=>{
+ let current='',choices=[],showFurigana=true,result=null;
+ const levels=['Beginner','Elementary','Intermediate'];
+ const byId=id=>readingPassages.find(p=>p.id===id);
+ const plain=s=>s.replace(/【([^|]+)\|([^】]+)】/g,'$1');
+ const annotated=(s,show)=>esc(s).replace(/【([^|]+)\|([^】]+)】/g,(_,word,reading)=>show?'<ruby>'+word+'<rt>'+reading+'</rt></ruby>':word);
+ const entries=()=>state.reading||{};
+ const completed=()=>readingPassages.filter(p=>entries()[p.id]).length;
+ const record=p=>entries()[p.id];
+ function start(id){const p=byId(id);if(!p)return;current=id;choices=Array(p.questions.length).fill(null);result=null;showFurigana=p.level!=='Intermediate'}
+ function list(){return '<section class="card"><div class="row"><h2>Reading practice</h2><span class="tag">'+completed()+' / '+readingPassages.length+'</span></div><p class="muted">Read a passage, answer the questions, then check the evidence and translation.</p>'+bar(completed(),readingPassages.length)+'</section>'+levels.map((level,i)=>'<h2 class="sectiontitle">'+level+'</h2><div class="module-list">'+readingPassages.filter(p=>p.level===level).map(p=>{const r=record(p);return card(r?'✓':'読',p.title,p.jp+' · '+p.type+' · '+p.minutes+' min'+(r?' · Best '+r.best+'/'+p.questions.length:''),'read:'+p.id,['','blue','violet'][i])}).join('')+'</div>').join('')}
+ function display(id){const p=byId(id);if(!p)return list();if(current!==id)start(id);
+ const tally=choices.filter(x=>x!==null).length, checked=result!==null;
+ return '<section class="card reading-passage"><div class="row"><span class="tag">'+esc(p.level)+'</span><span class="muted">'+p.minutes+' min · '+esc(p.type)+'</span></div><h2 class="reading-title jp" lang="ja">'+esc(p.jp)+'</h2><div class="row reading-tools"><button class="button secondary" data-action="reading-furigana" aria-pressed="'+showFurigana+'">'+(showFurigana?'Hide furigana':'Show furigana')+'</button>'+speaker(plain(p.text))+'</div><p class="reading jp" lang="ja">'+annotated(p.text,showFurigana)+'</p><details><summary>Vocabulary help</summary>'+p.words.map(wordRow).join('')+'</details></section><section class="card"><div class="row"><h2>Comprehension</h2><span class="tag">'+tally+'/'+p.questions.length+'</span></div>'+bar(tally,p.questions.length)+p.questions.map((q,i)=>'<fieldset class="reading-question"><legend><span class="question-number">'+(i+1)+'.</span> <span class="jp" lang="ja">'+esc(q[0])+'</span></legend>'+q[1].map((option,j)=>'<button class="option reading-option '+(checked?(j===q[2]?'correct':choices[i]===j?'wrong':''):choices[i]===j?'selected':'')+'" data-action="reading-answer:'+i+'-'+j+'" aria-pressed="'+(choices[i]===j)+'" '+(checked?'disabled':'')+'><span class="option-marker" aria-hidden="true">'+(checked?(j===q[2]?'✓':choices[i]===j?'×':'○'):choices[i]===j?'●':'○')+'</span><span class="jp" lang="ja">'+esc(option)+'</span></button>').join('')+(checked?'<p class="notice">'+esc(q[3])+'</p>':'')+'</fieldset>').join('')+(!checked?'<button class="button full" data-action="reading-check" '+(tally!==p.questions.length?'disabled':'')+'>Check answers</button>':'')+'</section>'+(checked?'<section class="card" id="reading-result" tabindex="-1"><h2>Result</h2><div class="metric"><div><strong>'+result+' / '+p.questions.length+'</strong>Correct</div><div><strong>'+Math.round(result/p.questions.length*100)+'%</strong>Score</div></div><p class="muted">Your best score: '+record(p).best+'/'+p.questions.length+'</p><details><summary>English translation</summary><p class="reading-translation">'+esc(p.translation)+'</p></details><div class="controls">'+button('Try again','reading-retry','secondary')+button('Reading list','nav:reading')+'</div></section>':'');
+ }
+ function handle(verb,val){const p=byId(current);if(!p)return;
+ if(verb==='reading-furigana'){showFurigana=!showFurigana;render()}
+ if(verb==='reading-answer'&&result===null){const [i,j]=val.split('-').map(Number);if(p.questions[i]?.[1][j]!==undefined){choices[i]=j;render();app.querySelector('[data-action="reading-answer:'+i+'-'+j+'"]')?.focus({preventScroll:true})}}
+ if(verb==='reading-check'&&result===null&&choices.every(x=>x!==null)){result=p.questions.reduce((n,q,i)=>n+(q[2]===choices[i]?1:0),0);const old=record(p)||{best:0,attempts:0};state.reading={...entries(),[p.id]:{last:result,best:Math.max(old.best,result),attempts:old.attempts+1,at:Date.now()}};save();render();app.querySelector('#reading-result')?.focus()}
+ if(verb==='reading-retry'){start(p.id);render();window.scrollTo(0,0)}
+ }
+ function restore(target,source){for(const p of readingPassages){const r=source?.[p.id];if(r&&Number.isInteger(r.last)&&Number.isInteger(r.best)&&r.last>=0&&r.best>=r.last&&r.best<=p.questions.length&&Number.isInteger(r.attempts)&&r.attempts>0&&Number.isFinite(r.at))target[p.id]={last:r.last,best:r.best,attempts:r.attempts,at:r.at}}}
+ function progress(){return '<section class="card"><h2>Reading practice</h2><p>'+completed()+' / '+readingPassages.length+' passages completed</p>'+bar(completed(),readingPassages.length)+(completed()?readingPassages.filter(p=>record(p)).map(p=>'<div class="word-row"><div><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.level)+' · '+record(p).attempts+' attempt(s)</div></div><span class="tag">Best '+record(p).best+'/'+p.questions.length+'</span></div>').join(''):'<p class="muted">Your reading results will appear here.</p>')+button('Reading practice','nav:reading','full secondary')+'</section>'}
+ return {list,display,start,handle,restore,progress,completed,byId};
+})();

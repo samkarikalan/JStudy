@@ -1,9 +1,10 @@
 # JStudy – Japanese learning
 
-Version 1.00. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.01. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
+- Dedicated reading practice: 12 graded original passages, 36 comprehension questions, optional furigana, vocabulary help, Japanese read-aloud, explanations, English translations after submission, repeatable scoring and reading progress.
 - Device-local study progress, JSON backup and restore, light/dark/system themes. Offline access after initial successful load.
 - Public course content only; no private student data or tokens are committed.
 
