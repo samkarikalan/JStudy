@@ -137,16 +137,36 @@ const Vocabulary=(()=>{
  function exampleCredit(s){
   return '<a href="https://tatoeba.org/sentences/show/'+s.id+'" target="_blank" rel="noopener">#'+s.id+(s.owner?' · '+esc(s.owner):' · Tatoeba')+'</a> · <a href="'+esc(ExampleStore.licenseUrl(s))+'" target="_blank" rel="noopener">'+esc(s.license)+'</a>';
  }
- function exampleJapanese(r,value){
-  // Highlight dictionary and known inflected forms, longest match first.
-  const forms=ExampleStore.forms(r).sort((a,b)=>b.jp.length-a.jp.length),parts=[];
-  let offset=0;
-  while(offset<value.length){
-   const f=forms.find(x=>value.startsWith(x.jp,offset));
-   if(f){const target=state.furigana&&f.reading?Furigana.align(esc(f.jp),esc(f.reading)):esc(f.jp);parts.push('<span class="example-target">'+target+'</span>');offset+=f.jp.length}
-   else{const start=offset++;while(offset<value.length&&!forms.some(x=>value.startsWith(x.jp,offset)))offset++;parts.push(esc(value.slice(start,offset)))}
+ function exampleJapanese(r,jp){
+  const value=jp.text,forms=ExampleStore.forms(r).sort((a,b)=>b.jp.length-a.jp.length),ranges=[];
+  for(let offset=0;offset<value.length;){
+   const f=forms.find(x=>x.jp&&value.startsWith(x.jp,offset));
+   if(f){ranges.push({start:offset,end:offset+f.jp.length,form:f});offset+=f.jp.length}else offset++;
   }
-  return parts.join('');
+  const wrap=(html,highlight)=>highlight?'<span class="example-target">'+html+'</span>':html;
+  // Plain text and the selected word still work when a source transcription is missing.
+  function fallback(start,end){
+   let out='',offset=start;
+   for(const range of ranges){if(range.end<=start||range.start>=end)continue;
+    const a=Math.max(range.start,start),b=Math.min(range.end,end);
+    out+=esc(value.slice(offset,a));
+    const whole=range.start===a&&range.end===b,word=value.slice(a,b);
+    out+=wrap(state.furigana&&whole&&range.form.reading?Furigana.align(esc(word),esc(range.form.reading)):esc(word),true);offset=b;
+   }
+   return out+esc(value.slice(offset,end));
+  }
+  const pieces=jp.reading?.pieces;
+  if(!state.furigana||!Array.isArray(pieces)||pieces.map(x=>x[0]).join('')!==value)return fallback(0,value.length);
+  let offset=0,out='';
+  for(const [base,reading] of pieces){
+   const end=offset+base.length;
+   if(reading&&/[\p{Script=Han}々]/u.test(base)){
+    const hit=ranges.some(x=>x.start<end&&x.end>offset);
+    out+=wrap(Furigana.align(esc(base),esc(reading)),hit);
+   }else out+=fallback(offset,end);
+   offset=end;
+  }
+  return out;
  }
  function examplesSection(r){
   if(r.kanaOnly)return '';
@@ -154,7 +174,7 @@ const Vocabulary=(()=>{
   const jisho='<a class="example-jisho" href="https://jisho.org/search/'+encodeURIComponent(r.jp+' #sentences')+'" target="_blank" rel="noopener">Jisho '+text('examples','உதாரணங்கள்')+' ↗</a>';
   let body='';
   if(examplesOpen){
-   body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp.text)+'</div>'+speaker(x.jp.text)+'</div><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'<div class="example-credit">JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></article>').join('');
+   body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp)+'</div>'+speaker(x.jp.text)+'</div><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'<div class="example-credit">JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></article>').join('');
    if(status==='loading'||status==='new')body+='<p class="muted" role="status">'+text('Loading examples…','உதாரணங்கள் ஏற்றப்படுகின்றன…')+'</p>';
    else if(status==='error')body+='<div class="row"><p class="muted" role="status">'+text('Could not load more examples. Try again or open Jisho.','மேலும் உதாரணங்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.')+'</p>'+iconButton('vocab-examples-retry','reset',text('Retry examples','மீண்டும் முயலவும்'),'tool-icon')+'</div>';
    else if(more)body+='<div class="row example-more"><span class="muted">'+shown.length+' '+text('examples shown','உதாரணங்கள்')+'</span>'+iconButton('vocab-examples-more','more',text('Load more examples','மேலும் உதாரணங்கள்'),'tool-icon')+'</div>';
@@ -166,7 +186,12 @@ const Vocabulary=(()=>{
  }
  function requestExamples(r,action='load'){
   const id=r.id,job=action==='more'?ExampleStore.more(r):ExampleStore.load(r,action==='retry');
-  job.then(()=>{if(page==='vocabularyCard'&&lessonId===id&&examplesOpen)render()});
+  job.then(()=>{if(page==='vocabularyCard'&&lessonId===id&&examplesOpen){render();refreshReadings()}});
+ }
+ function refreshReadings(){
+  if(!state.furigana||!examplesOpen||page!=='vocabularyCard')return;
+  const id=current,r=byId(id);if(!r)return;
+  ExampleStore.hydrate(r,examplesLimit).then(changed=>{if(changed&&page==='vocabularyCard'&&lessonId===id&&examplesOpen&&state.furigana)render()});
  }
  function detail(id){
   const r=byId(id);if(!r)return '<p class="empty">Vocabulary not found.</p>';
@@ -204,7 +229,7 @@ const Vocabulary=(()=>{
  function handle(action,value){
   const r=byId(current);if(!r)return;
   if(action==='vocab-examples'&&!r.kanaOnly){examplesOpen=!examplesOpen;if(examplesOpen)requestExamples(r);render()}
-  else if(action==='vocab-examples-more'&&!r.kanaOnly&&examplesOpen){examplesLimit=Math.min(examplesLimit,ExampleStore.get(r).length)+5;if(ExampleStore.get(r).length<examplesLimit&&ExampleStore.hasMore(r))requestExamples(r,'more');render()}
+  else if(action==='vocab-examples-more'&&!r.kanaOnly&&examplesOpen){examplesLimit=Math.min(examplesLimit,ExampleStore.get(r).length)+5;if(ExampleStore.get(r).length<examplesLimit&&ExampleStore.hasMore(r))requestExamples(r,'more');else refreshReadings();render()}
   else if(action==='vocab-examples-retry'&&!r.kanaOnly){examplesOpen=true;requestExamples(r,'retry');render()}
   else if(action==='vocab-char'){const c=r.chars[Number(value)];if(c){char=c;playing=false;active=null;requestStroke(c);render()}}
   else if(action==='vocab-stroke-retry'){requestStroke(char,true);render()}
@@ -214,5 +239,5 @@ const Vocabulary=(()=>{
   else if(action==='vocab-undo'){(ink[drawingKey()]||[]).pop();render()}
   else if(action==='vocab-clear'){ink[drawingKey()]=[];render()}
  }
- return {records,byId,byWord,open,preview,detail,bind,handle,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more};
+ return {records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more};
 })();

@@ -1,11 +1,28 @@
 'use strict';
 // Tatoeba v1: exact examples first; then common inflections and cursor pagination.
 const ExampleStore=(()=>{
- const cache=new Map(),jobs=new Map(),errors=new Set();
+ const cache=new Map(),jobs=new Map(),errors=new Set(),readingJobs=new Map();
  const licenses={'CC BY 2.0 FR':'https://creativecommons.org/licenses/by/2.0/fr/','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/'};
  const key=r=>'tatoeba-v1:'+r.jp+'|'+r.reading;
  const allowed=s=>s&&Number.isSafeInteger(s.id)&&s.id>0&&typeof s.text==='string'&&s.text.trim()&&s.text.length<=400&&Object.hasOwn(licenses,s.license)&&s.is_unapproved!==true;
  const item=s=>({id:s.id,text:s.text,lang:s.lang,owner:typeof s.owner==='string'?s.owner:'',license:s.license,direct:s.is_direct!==false});
+ // Tatoeba's Hrkt text format: [word|reading|reading]. Never inject remote HTML.
+ function transcription(s){
+  const candidates=(Array.isArray(s.transcriptions)?s.transcriptions:[]).filter(t=>t?.script==='Hrkt'&&typeof t.text==='string').sort((a,b)=>Number(!!a.needsReview)-Number(!!b.needsReview));
+  for(const t of candidates){
+   const pieces=[];let offset=0;
+   for(const m of t.text.matchAll(/\[([^\[\]|]+)\|([^\[\]]*)\]/gu)){
+    if(m.index>offset)pieces.push([t.text.slice(offset,m.index),'']);
+    const reading=m[2].replace(/\|/g,'');
+    pieces.push([m[1],/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(reading)?reading:'']);
+    offset=m.index+m[0].length;
+   }
+   if(offset<t.text.length)pieces.push([t.text.slice(offset),'']);
+   if(pieces.some(x=>x[1])&&pieces.map(x=>x[0]).join('')===s.text)return {pieces,editor:typeof t.editor==='string'?t.editor:'',needsReview:!!t.needsReview};
+  }
+  return null;
+ }
+ function japaneseItem(s){return {...item(s),reading:transcription(s),readingChecked:Array.isArray(s.transcriptions)}}
  function normalize(data){
   if(!Array.isArray(data))throw Error('Invalid Tatoeba response');
   const rows=[],seen=new Set();
@@ -14,7 +31,7 @@ const ExampleStore=(()=>{
    const translations=s.translations.filter(t=>allowed(t)&&t.is_direct===true);
    const en=translations.find(t=>t.lang==='eng'),ta=translations.find(t=>t.lang==='tam');
    if(!en)continue;
-   seen.add(s.text);rows.push({jp:item(s),en:item(en),ta:ta?item(ta):null});
+   seen.add(s.text);rows.push({jp:japaneseItem(s),en:item(en),ta:ta?item(ta):null});
   }
   return rows;
  }
@@ -41,7 +58,7 @@ const ExampleStore=(()=>{
  async function requestPage(r,state){
   const variants=forms(r),terms=state.phase===0?variants.slice(0,1):variants.slice(1);
   if(!terms.length){advance(state,r);return}
-  const params=new URLSearchParams({lang:'jpn',q:terms.map(x=>quote(x.jp)).join(' | '),sort:'relevance',limit:'15',is_unapproved:'no','trans:lang':'eng','trans:is_direct':'yes','trans:is_unapproved':'no','showtrans:lang':'eng,tam','showtrans:is_direct':'yes','showtrans:is_unapproved':'no'});
+  const params=new URLSearchParams({lang:'jpn',q:terms.map(x=>quote(x.jp)).join(' | '),sort:'relevance',limit:'15',include:'transcriptions',is_unapproved:'no','trans:lang':'eng','trans:is_direct':'yes','trans:is_unapproved':'no','showtrans:lang':'eng,tam','showtrans:is_direct':'yes','showtrans:is_unapproved':'no'});
   if(state.cursor!==null)params.set('after',state.cursor);
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
@@ -79,8 +96,33 @@ const ExampleStore=(()=>{
   })().catch(e=>{console.warn('Examples unavailable',e);errors.add(k);return get(r)}).finally(()=>jobs.delete(k));
   jobs.set(k,job);return job;
  }
+ // Upgrade only visible old cached sentences; preserve their text, translations and paging.
+ async function hydrateOne(jp){
+  if(jp.readingChecked||jp.reading)return;
+  if(!/[\p{Script=Han}々]/u.test(jp.text)){jp.readingChecked=true;return}
+  if(readingJobs.has(jp.id))return readingJobs.get(jp.id).then(result=>{if(result){jp.reading=result.reading;jp.readingChecked=true}});
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  const job=(async()=>{
+   try{
+    const res=await fetch('https://api.tatoeba.org/v1/sentences/'+jp.id+'?include=transcriptions',{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!res.ok)return null;const s=(await res.json()).data;
+    if(s?.id!==jp.id||s.text!==jp.text)return null;
+    return {reading:transcription(s)};
+   }catch(e){return null}finally{clearTimeout(timer)}
+  })().finally(()=>readingJobs.delete(jp.id));
+  readingJobs.set(jp.id,job);const result=await job;
+  if(result){jp.reading=result.reading;jp.readingChecked=true}
+ }
+ async function hydrate(r,limit){
+  const state=cache.get(key(r));if(!state)return false;
+  const missing=state.rows.slice(0,limit).filter(x=>!x.jp.readingChecked&&!x.jp.reading);
+  if(!missing.length)return false;
+  for(let i=0;i<missing.length;i+=3)await Promise.all(missing.slice(i,i+3).map(x=>hydrateOne(x.jp)));
+  if(missing.some(x=>x.jp.readingChecked)){await JLPTDatabase.putExamples(key(r),state);return true}
+  return false;
+ }
  const load=(r,retry=false)=>run(r,false,retry);
  const more=r=>run(r,true);
  const licenseUrl=s=>licenses[s.license]||'';
- return {load,more,get,status,hasMore,licenseUrl,normalize,forms};
+ return {load,more,get,status,hasMore,licenseUrl,normalize,forms,hydrate,transcription};
 })();

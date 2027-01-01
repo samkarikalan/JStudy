@@ -354,7 +354,11 @@ const Furigana=(()=>{
   return html.replace(/<textarea\b[^>]*>[\s\S]*?<\/textarea>|<span\b[^>]*\bdata-raw-jp\b[^>]*>[\s\S]*?<\/span>|<ruby\b[^>]*>[\s\S]*?<\/ruby>|<[^>]+>|[^<]+/g,s=>s.startsWith('<')?s:text(s));
  }
  function annotated(s,enabled){
-  return esc(s.replace(/【([^|]+)\|([^】]+)】/g,'$1'));
+  let out='',offset=0;
+  for(const m of s.matchAll(/【([^|]+)\|([^】]+)】/g)){
+   out+=esc(s.slice(offset,m.index))+(enabled?align(esc(m[1]),esc(m[2])):esc(m[1]));offset=m.index+m[0].length;
+  }
+  return out+esc(s.slice(offset));
  }
  return {text,markup,align,annotated};
 })();

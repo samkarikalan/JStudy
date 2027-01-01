@@ -1,6 +1,6 @@
 # JStudy – Japanese learning
 
-Version 1.11. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.12. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
@@ -35,3 +35,5 @@ Tap the book icon on a vocabulary word card to retrieve Japanese examples in bat
 Version 1.10 introduced color-coded vocabulary: gold Japanese words and example targets, teal readings, blue English, lavender Tamil, purple example panels, and green writing practice. JLPT category colors are consistent across cards and level markers, with separate light/dark theme palettes.
 
 Version 1.11 supports API cursor pagination, deduplication, persisted retrieval progress and common inflected forms for explicitly tagged verbs/adjectives. Existing cached examples are preserved; more pages are retrieved only when requested.
+
+Version 1.12 retrieves Tatoeba Japanese kana transcriptions along with new examples and upgrades previously cached visible sentences by ID on demand. The app validates that the transcription reconstructs the original sentence and generates its own ruby markup; no third-party HTML is inserted. Source readings are used for all annotated kanji, with existing dictionary readings as fallback when the source has no reading. Explicit readings in JStudy reading practice are retained.
