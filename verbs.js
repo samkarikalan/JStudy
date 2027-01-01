@@ -2,11 +2,12 @@
 // Japanese conjugation rules using explicit dictionary POS codes; no guessing from る alone.
 const VerbForms=(()=>{
  const labels={
+ adverb:['Adverb','வினையடை வடிவம்'],becoming:['Becoming (なる)','மாறுதல் (なる)'],making:['Making (する)','மாற்றுதல் (する)'],noun:['Noun form (さ)','பெயர்ச்சொல் வடிவம் (さ)'],attributive:['Before a noun','பெயர்ச்சொல்லுக்கு முன்'],plain:['Plain affirmative','சாதாரண உறுதிவடிவம்'],formalNegative:['Formal negative','முறையான எதிர்மறை'],formalPastNegative:['Formal past negative','முறையான இறந்தகால எதிர்மறை'],
  dictionary:['Dictionary','அகராதி வடிவம்'],stem:['Masu stem','ます அடிப்படை'],polite:['Polite','மரியாதை வடிவம்'],negative:['Negative','எதிர்மறை'],politeNegative:['Polite negative','மரியாதை எதிர்மறை'],past:['Past','இறந்தகாலம்'],politePast:['Polite past','மரியாதை இறந்தகாலம்'],pastNegative:['Past negative','இறந்தகால எதிர்மறை'],politePastNegative:['Polite past negative','மரியாதை இறந்தகால எதிர்மறை'],te:['Te-form','て வடிவம்'],negativeTe:['Negative te-form','எதிர்மறை て வடிவம்'],conditional:['Conditional (ば)','நிபந்தனை (ば)'],tara:['Conditional (たら)','நிபந்தனை (たら)'],volitional:['Volitional','விருப்ப வடிவம்'],imperative:['Imperative (direct)','கட்டளை வடிவம்'],potential:['Potential','திறன் வடிவம்'],passive:['Passive','செயப்பாட்டு வடிவம்'],causative:['Causative','செய்வித்தல்'],causativePassive:['Causative-passive','செய்வித்தல் செயப்பாட்டு'],desire:['Desire (たい)','விருப்பம் (たい)']
  };
  // [dictionary ending, a-row, i-row, e-row, o-row, past, te]
  const godan={v5u:['う','わ','い','え','お','った','って'],v5k:['く','か','き','け','こ','いた','いて'],v5g:['ぐ','が','ぎ','げ','ご','いだ','いで'],v5s:['す','さ','し','せ','そ','した','して'],v5t:['つ','た','ち','て','と','った','って'],v5n:['ぬ','な','に','ね','の','んだ','んで'],v5b:['ぶ','ば','び','べ','ぼ','んだ','んで'],v5m:['む','ま','み','め','も','んだ','んで'],v5r:['る','ら','り','れ','ろ','った','って'],'v5k-s':['く','か','き','け','こ','った','って'],'v5u-s':['う','わ','い','え','お','うた','うて']};
- const starterTags={'読む':'v5m; vt','行く':'v5k-s; vi','食べる':'v1; vt','起きる':'v1; vi','かかる':'v5r; vi','築く':'v5k; vt','持ってくる':'vk; vt'};
+ const starterTags={'大切':'adj-na','便利':'adj-na','健康':'adj-na; n','単純':'adj-na','身近':'adj-na','適切':'adj-na','全面的':'adj-na','明るい':'adj-i','静か':'adj-na','きれい':'adj-na','読む':'v5m; vt','行く':'v5k-s; vi','食べる':'v1; vt','起きる':'v1; vi','かかる':'v5r; vi','築く':'v5k; vt','持ってくる':'vk; vt'};
  function build(r){
   if(!r||r.kanaOnly)return null;
   const pos=String(r.pos||starterTags[r.jp]||'').split(/\s*;\s*/);let jp=r.jp,reading=r.reading||'',group=0,note='',rows=[];
@@ -63,5 +64,37 @@ const VerbForms=(()=>{
   if(pos.includes('vz'))return {group:3,trans,note:'unsupported',rows:[],dictionary:jp};
   return null;
  }
- return {build};
+ // Adjectives have their own endings, never verb endings such as ます or られる.
+ function adjectives(r){
+  if(!r||r.kanaOnly)return [];
+  const pos=String(r.pos||starterTags[r.jp]||'').split(/\s*;\s*/);
+  const jp=r.jp,reading=r.reading||'',out=[];
+  const start=kind=>({kind,group:0,trans:'',note:'',dictionary:jp,rows:[{id:'dictionary',label:labels.dictionary,jp,reading,rule:'—'}]});
+  function row(v,id,word,yomi,rule){v.rows.push({id,label:labels[id],jp:word,reading:yomi,rule})}
+  if((pos.includes('adj-i')||pos.includes('adj-ix'))&&jp.endsWith('い')){
+   const v=start('i-adjective');
+   // いい is exceptional: all non-dictionary stems use よ, not い.
+   const ii=jp==='いい'||pos.includes('adj-ix');
+   const stem=ii?'よ':jp.slice(0,-1);
+   const readStem=ii?'よ':reading.endsWith('い')?reading.slice(0,-1):'';
+   row(v,'polite',jp+'です',reading+'です','+ です');
+   for(const [id,suffix] of [['negative','くない'],['politeNegative','くないです'],['formalNegative','くありません'],['past','かった'],['politePast','かったです'],['pastNegative','くなかった'],['politePastNegative','くなかったです'],['formalPastNegative','くありませんでした'],['te','くて'],['negativeTe','くなくて'],['conditional','ければ'],['tara','かったら'],['adverb','く'],['becoming','くなる'],['making','くする']]){
+    row(v,id,stem+suffix,readStem+suffix,ii?'いい → よ'+suffix:'い → '+suffix);
+   }
+   // Nominalization is not generally productive for fixed expressions.
+   if(!pos.includes('exp')&&!['いけない','すまない','くだらない','たまらない','物足りない'].includes(jp)){
+    const suffix='さ',base=jp==='ない'?'な':stem;
+    row(v,'noun',base+suffix,(jp==='ない'?'な':readStem)+suffix,ii?'いい → よさ':'い → さ');
+   }
+   if(ii)v.note='ii';out.push(v);
+  }
+  if(pos.includes('adj-na')){
+   const v=start('na-adjective');
+   for(const [id,suffix] of [['attributive','な'],['plain','だ'],['polite','です'],['negative','ではない'],['politeNegative','ではありません'],['past','だった'],['politePast','でした'],['pastNegative','ではなかった'],['politePastNegative','ではありませんでした'],['te','で'],['negativeTe','ではなくて'],['conditional','なら'],['tara','だったら'],['adverb','に'],['becoming','になる'],['making','にする']])row(v,id,jp+suffix,reading+suffix,'+ '+suffix);
+   out.push(v);
+  }
+  return out;
+ }
+ function buildAll(r){const v=build(r);return [...(v?[{...v,kind:'verb'}]:[]),...adjectives(r)]}
+ return {build,buildAll};
 })();
