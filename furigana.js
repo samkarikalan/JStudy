@@ -1,0 +1,360 @@
+'use strict';
+// Curated readings for the Japanese learning content, not an automatic guesser.
+const Furigana=(()=>{
+ const kanji=/[\p{Script=Han}々]/u;
+ const kana=/^[\p{Script=Hiragana}\p{Script=Katakana}ー\s]+$/u;
+ const dict=new Map();
+ function add(word,reading){if(kanji.test(word)&&kana.test(reading))dict.set(word,reading.replace(/\s/g,''))}
+ for(const l of course)for(const w of l.words)add(w[0],w[1]);
+ for(const p of readingPassages){
+  for(const w of p.words)add(w[0],w[1]);
+  for(const m of p.text.matchAll(/【([^|]+)\|([^】]+)】/g))add(m[1],m[2]);
+ }
+ const entries=`
+勉強 べんきょう
+勉強方法 べんきょうほうほう
+料理 りょうり
+全面禁止 ぜんめんきんし
+少し すこし
+何です なんです
+助詞 じょし
+動詞 どうし
+漢字 かんじ
+人間 にんげん
+創造性 そうぞうせい
+社会組織 しゃかいそしき
+地球 ちきゅう
+共有 きょうゆう
+私 わたし
+日本語 にほんご
+毎日 まいにち
+昨日 きのう
+七時 しちじ
+六時半 ろくじはん
+八時 はちじ
+十時 じゅうじ
+六時 ろくじ
+二時 にじ
+四時 よじ
+三時 さんじ
+五時 ごじ
+十一時 じゅういちじ
+何時 なんじ
+二十分 にじゅっぷん
+三十分 さんじゅっぷん
+十分 じゅっぷん
+何分 なんぷん
+何歳 なんさい
+十五歳 じゅうごさい
+十七歳 じゅうななさい
+十六歳 じゅうろくさい
+十六 じゅうろく
+何曜日 なんようび
+何冊 なんさつ
+二冊 にさつ
+三冊 さんさつ
+四冊 よんさつ
+一時間 いちじかん
+二週間 にしゅうかん
+三百円 さんびゃくえん
+二百円 にひゃくえん
+四百円 よんひゃくえん
+百円 ひゃくえん
+三番 さんばん
+七月 しちがつ
+二十日 はつか
+一日中 いちにちじゅう
+一か月後 いっかげつご
+何 なに
+朝 あさ
+歳 さい
+先生 せんせい
+お茶 おちゃ
+紅茶 こうちゃ
+お金 おかね
+弁当 べんとう
+休み やすみ
+中止 ちゅうし
+案内 あんない
+博物館前 はくぶつかんまえ
+博物館 はくぶつかん
+今週 こんしゅう
+間隔 かんかく
+可能性 かのうせい
+図書館 としょかん
+二週間前 にしゅうかんまえ
+一緒 いっしょ
+今度 こんど
+駅前 えきまえ
+遠い とおい
+変更 へんこう
+今年 ことし
+飲食物 いんしょくぶつ
+店 みせ
+向け むけ
+車 くるま
+中 なか
+理由 りゆう
+以前 いぜん
+昼食 ちゅうしょく
+後 あと
+生徒 せいと
+最近 さいきん
+最初 さいしょ
+面倒 めんどう
+一か月 いっかげつ
+量 りょう
+前 まえ
+必要 ひつよう
+例えば たとえば
+行動 こうどう
+筆者 ひっしゃ
+最も もっとも
+環境問題 かんきょうもんだい
+意味 いみ
+個人 こじん
+両方 りょうほう
+授業 じゅぎょう
+役立つ やくだつ
+道具 どうぐ
+言葉 ことば
+動画 どうが
+場面 ばめん
+普段 ふだん
+自体 じたい
+方法 ほうほう
+重要 じゅうよう
+利点 りてん
+完全 かんぜん
+自由 じゆう
+意見 いけん
+必ず かならず
+成績 せいせき
+使い方 つかいかた
+合った あった
+先月 せんげつ
+人々 ひとびと
+長い間 ながいあいだ
+長い ながい
+自分 じぶん
+自分自身 じぶんじしん
+町 まち
+誰か だれか
+機会 きかい
+研究 けんきゅう
+会 かい
+外国語 がいこくご
+探し方 さがしかた
+気持ち きもち
+価値 かち
+海外 かいがい
+国 くに
+昼休み ひるやすみ
+食事 しょくじ
+好み このみ
+学校生活 がっこうせいかつ
+生活 せいかつ
+お互い おたがい
+文化交流 ぶんかこうりゅう
+全く まったく
+京都 きょうと
+大阪 おおさか
+夏 なつ
+お寺 おてら
+見学 けんがく
+和食 わしょく
+週末 しゅうまつ
+読書 どくしょ
+次に つぎに
+最後に さいごに
+不便 ふべん
+一方 いっぽう
+個人情報 こじんじょうほう
+注意 ちゅうい
+集中 しゅうちゅう
+清掃活動 せいそうかつどう
+活動中 かつどうちゅう
+活動後 かつどうご
+製品 せいひん
+徹底 てってい
+無駄 むだ
+二つ ふたつ
+名前 なまえ
+仕組み しくみ
+手続き てつづき
+友だち ともだち
+初めまして はじめまして
+お願い おねがい
+好き すき
+楽しい たのしい
+新しい あたらしい
+学べる まなべる
+学んだ まなんだ
+学びました まなびました
+学ぶ まなぶ
+起きる おきる
+起きます おきます
+食べる たべる
+食べて たべて
+食べた たべた
+食べない たべない
+食べます たべます
+食べました たべました
+食べません たべません
+飲む のむ
+飲みます のみます
+行く方 いくかた
+行く いく
+行きます いきます
+行きました いきました
+行きません いきません
+行った いった
+行われます おこなわれます
+読む よむ
+読みます よみます
+住んで すんで
+思う おもう
+思います おもいます
+思って おもって
+思った おもった
+調べる しらべる
+調べた しらべた
+調べたり しらべたり
+調べられる しらべられる
+使う つかう
+使います つかいます
+使える つかえる
+使いすぎる つかいすぎる
+守る まもる
+守らなければ まもらなければ
+減らす へらす
+減った へった
+防ぎ ふせぎ
+保てる たもてる
+書きましょう かきましょう
+持って もって
+乗って のって
+降りる おりる
+降りて おりて
+降る ふる
+降りそう ふりそう
+来る くる
+来ます きます
+来ました きました
+閉まる しまる
+遅れる おくれる
+借りる かりる
+借りた かりた
+借りられます かりられます
+返せない かえせない
+忘れない わすれない
+変える かえる
+変えます かえます
+変わりました かわりました
+変わらなかった かわらなかった
+始まります はじまります
+始めました はじめました
+始める はじめる
+足りない たりない
+出ています でています
+捨てる すてる
+多かった おおかった
+多い おおい
+多く おおく
+感じる かんじる
+感じた かんじた
+感じています かんじています
+感じる かんじる
+少なく すくなく
+続ける つづける
+続けやすい つづけやすい
+続ければ つづければ
+作る つくる
+作りました つくりました
+増やせば ふやせば
+増える ふえる
+増えた ふえた
+小さな ちいさな
+大きな おおきな
+伝える つたえる
+伝えたい つたえたい
+伝えたり つたえたり
+分からない わからない
+分かりました わかりました
+分からなく わからなく
+残したり のこしたり
+見たり みたり
+見る みる
+見ませんでした みませんでした
+送ったり おくったり
+合わせて あわせて
+考えます かんがえます
+考えて かんがえて
+考える かんがえる
+考え かんがえ
+近い ちかい
+上がる あがる
+初めて はじめて
+拾う ひろう
+話す はなす
+話を はなしを
+話せば はなせば
+話さない はなさない
+集まりやすい あつまりやすい
+集まる あつまる
+汚れやすい よごれやすい
+知る しる
+知りませんでした しりませんでした
+知らない しらない
+終わった おわった
+助ける たすける
+得る える
+難しい むずかしい
+嫌い きらい
+気づいた きづいた
+気づきました きづきました
+同じ おなじ
+選んで えらんで
+避ける さける
+築く きずく
+`;
+ for(const line of entries.trim().split('\n')){const [w,r]=line.trim().split(/\s+/);add(w,r)}
+ const norm=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+ const regexEscape=s=>s.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&');
+ // Keep okurigana on the baseline; map each kanji run to its corresponding kana run.
+ function align(word,reading){
+  if(!kanji.test(word)||!kana.test(reading))return word;
+  const chunks=word.match(/[\p{Script=Han}々]+|[^\p{Script=Han}々]+/gu)||[];
+  const pattern='^'+chunks.map(c=>kanji.test(c)?'(.+?)':regexEscape(norm(c))).join('')+'$';
+  const match=norm(reading.replace(/\s/g,'')).match(new RegExp(pattern,'u'));
+  if(!match)return '<ruby>'+word+'<rt>'+reading+'</rt></ruby>';
+  let i=1;return chunks.map(c=>kanji.test(c)?'<ruby>'+c+'<rt>'+match[i++]+'</rt></ruby>':c).join('');
+ }
+ const words=Array.from(dict.keys()).sort((a,b)=>b.length-a.length);
+ // Exact, longest dictionary match. Unknown compounds stay plain rather than inventing readings.
+ const wordRx=new RegExp(words.map(regexEscape).join('|'),'gu');
+ const isHan=c=>!!c&&kanji.test(c);
+ function text(s){
+  let out='',last=0;
+  // Do not apply standalone kanji to fragments of unknown compounds.
+  for(const m of s.matchAll(wordRx)){
+   const at=m.index,w=m[0],end=at+w.length;
+   if(at<last)continue;
+   if(isHan(s[at-1])&&at!==last)continue;
+   if(isHan(s[end])&&!dict.has(s.slice(at,end+1))&&w.length===1)continue;
+   if(w.length===1&&isHan(s[end]))continue;
+   // Avoid wrong standalone numbers before unrecognized counters.
+   out+=s.slice(last,at)+align(w,dict.get(w));last=end;
+  }
+  out+=s.slice(last);return out;
+ }
+ // Process only text, preserving existing ruby and text entered by the learner.
+ function markup(html,enabled){
+  if(!enabled)return html;
+  return html.replace(/<textarea\b[^>]*>[\s\S]*?<\/textarea>|<ruby\b[^>]*>[\s\S]*?<\/ruby>|<[^>]+>|[^<]+/g,s=>s.startsWith('<')?s:text(s));
+ }
+ function annotated(s,enabled){
+  return esc(s.replace(/【([^|]+)\|([^】]+)】/g,'$1'));
+ }
+ return {text,markup,align,annotated};
+})();

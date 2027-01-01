@@ -32,3 +32,15 @@
 :root[lang="ta"] .kana-grid small{font-size:10px;line-height:1.55;overflow-wrap:anywhere}
 :root[lang="ta"] .flashcard .answer{font-size:20px;overflow-wrap:anywhere;max-width:100%}
 .question-help{margin:6px 0 8px}.question-help summary{color:var(--primary);font-size:13px;cursor:pointer}
+
+/* v1.03: persistent furigana control and ruby readings */
+.furigana-toggle{min-width:57px;min-height:44px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;line-height:1.15;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:12px;padding:5px 6px}
+.furigana-toggle span{font-size:10px;font-weight:650;white-space:nowrap}.furigana-toggle strong{font-size:12px;letter-spacing:.04em}
+.furigana-toggle[aria-pressed="true"]{background:var(--soft);border-color:var(--primary);color:var(--primary)}
+ruby{ruby-align:center;ruby-position:over}rt{font-size:.54em;font-weight:550;line-height:1.15;color:var(--primary);letter-spacing:0}
+.jp:has(ruby),.reading:has(ruby){line-height:1.9}
+.flashcard .jp:has(ruby){line-height:1.55}
+.header-title{overflow-wrap:anywhere}
+.header-title h1{overflow-wrap:anywhere}
+.module-icon ruby rt,.brand-mark ruby rt{font-size:.42em}
+@media(max-width:380px){.header-inner{gap:7px}.furigana-toggle{min-width:52px}.header-title h1{font-size:18px}}
