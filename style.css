@@ -457,3 +457,20 @@ input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable
 .vocab-preview:is([data-pos="i-adj"],[data-pos="na-adj"],[data-pos="adj"]) .vocab-preview-jp,.vocab-pos:is([data-pos="i-adj"],[data-pos="na-adj"],[data-pos="adj"]){color:var(--violet-ink)}
 .vocab-preview:is([data-pos="adverb"],[data-pos="number"],[data-pos="pronoun"]) .vocab-preview-jp,.vocab-pos:is([data-pos="adverb"],[data-pos="number"],[data-pos="pronoun"]){color:var(--blue-ink)}
 .vocab-pos[data-pos="noun"]{color:var(--amber-ink)}
+
+/* Compact source disclosures keep attribution available without crowding study screens. */
+.study-source-info{position:relative;flex-shrink:0;min-width:36px}
+.study-source-info summary{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;list-style:none;color:var(--muted);border-radius:10px}
+.study-source-info summary::-webkit-details-marker{display:none}
+.study-source-info summary::marker{content:""}
+.study-source-info summary .j-icon{width:22px;height:22px}
+.study-source-info summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.study-source-info[open] summary{background:var(--soft);color:var(--primary)}
+.study-source-panel{position:absolute;right:0;top:calc(100% + 4px);z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0003;padding:12px;width:min(280px,calc(100vw - 64px));font-size:16px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;text-align:left}
+.study-source-panel p:first-child{margin-top:0}
+.study-source-footer{display:flex;justify-content:flex-end}
+.study-source-footer .study-source-panel{position:static;box-shadow:none}
+.study-source-heading h2{margin:0}
+.vocab-progress-heading{flex-wrap:wrap;gap:4px}
+.vocab-progress-meta{margin-inline-start:auto;gap:3px}
+.vocab-category-header .vocab-study-controls{margin-top:0}
