@@ -1,6 +1,6 @@
 # JStudy – Japanese learning
 
-Version 1.36. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.37. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
@@ -86,3 +86,6 @@ Version 1.35 consolidates vocabulary card counts into the study progress counter
 
 
 Version 1.36: N5-first Kanji Memory popup with 125 beginner characters (JStudy learning selection, not an official JLPT list). Original English/Tamil visual memory cues and common readings, related N5 vocabulary, selected similar-character comparisons and reveal-based recall. Colored component tiles are visual study aids, not etymological claims. Selected verified stroke group diagrams reuse KanjiVG paths under the existing stroke license. The popup is available from vocabulary writing controls and the beginner memory list; closing restores the caller. Related word Tamil translations use existing cached translations or English fallback.
+
+
+Version 1.37: Smart flashcard creator on All/Hard/Good/Easy review lists. Filter by existing vocabulary word types (including all adjectives and verbs + adjectives), select 5–100 cards, All or custom quantity, and choose shuffled or existing list order. Search and word type restrict both preview and generated deck; matching count and effective session size update immediately. Defaults are 20 random cards; preferences are stored per review list on the device and included in progress backups. Existing rating, learning direction, return navigation and review IDs are preserved.

@@ -448,5 +448,5 @@ const Vocabulary=(()=>{
   else if(action==='vocab-undo'){(ink[drawingKey()]||[]).pop();refreshWriting()}
   else if(action==='vocab-clear'){ink[drawingKey()]=[];refreshWriting()}
  }
- return {snapshot,restoreView,closePopup,verbDialogMarkup,showReadingForms,showCharacterPractice,flashAnimation:animation,records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more,restoreProgress,capturePosition,onScroll,afterRender,setFilter,resume,toggleStudied,typesFor,isStudied};
+ return {snapshot,restoreView,closePopup,verbDialogMarkup,showReadingForms,showCharacterPractice,flashAnimation:animation,records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more,restoreProgress,capturePosition,onScroll,afterRender,setFilter,resume,toggleStudied,typesFor,wordTypes:()=>typeDefs.map(x=>[...x]),isStudied};
 })();

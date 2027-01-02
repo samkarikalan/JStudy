@@ -513,3 +513,13 @@ input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable
 .memory-question{font-size:76px;font-weight:750;min-height:130px;color:var(--muted)}.memory-recall .button{margin-top:12px}
 .memory-source{justify-content:flex-end;margin-top:8px}
 :root[data-contrast=high] .memory-part,:root[data-contrast=high] .memory-readings>div,:root[data-contrast=high] .memory-kanji-grid button{border-width:2px}
+
+/* v1.37: compact smart flashcard creator within the existing deck list */
+.flash-creator{display:grid;gap:10px;margin-bottom:12px}
+.flash-list-head .flash-creator .field{margin:0;min-width:0}
+.flash-creator-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flash-creator select,.flash-creator input{width:100%;min-width:0}
+.flash-creator .field label{font-size:16px;font-weight:700}
+.flash-creator .flash-custom-count[hidden]{display:none!important}
+.flash-creator #flashCreatorStart{margin-top:2px}
+@media(max-width:350px){.flash-creator-grid{gap:7px}.flash-creator select{padding-left:8px;padding-right:8px}}
