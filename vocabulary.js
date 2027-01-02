@@ -117,14 +117,14 @@ const Vocabulary=(()=>{
  }
  function preview(w){
   const r=byWord(w);if(!r)return '<div class="word-row"><div><div class="jp">'+esc(w[0])+'</div><div class="muted">'+esc(w[1])+'</div></div><div>'+esc(w[2])+'</div>'+speaker(w[0])+'</div>';
-  return previewRecord(r);
+  return previewRecord(JLanguage.isTamil()&&!r.ta&&TamilTranslation.hasTamil(w[2])?{...r,ta:w[2]}:r);
  }
  function wordMarkup(r){return r.external?'<span data-raw-jp>'+ (state.furigana?Furigana.align(esc(r.jp),esc(r.reading)):esc(r.jp))+'</span>':esc(r.jp)}
  function requestStroke(c,retry=false){if(!c||StrokeStore.get(c))return;const id=current,popup=readingPopup;StrokeStore.ensure(c,retry).then(()=>{if(popup){if(readingPopup===popup&&popup.tab==='write'&&char===c)renderReadingPopup()}else if(page==='vocabularyCard'&&lessonId===id&&char===c)render()})}
  function previewRecord(r,showCategory=false){
   const tamilFirst=JLanguage.isTamil()&&!!r.ta;
   const primary=tamilFirst?r.ta:r.en,secondary=tamilFirst?r.en:r.ta,primaryLang=tamilFirst?'ta':'en',secondaryLang=tamilFirst?'en':'ta';
-  return '<div class="vocab-preview" data-level="'+esc(r.category||'')+'"><button class="vocab-open" data-action="vocab:'+r.id+'" aria-label="'+esc(text('Open vocabulary card: ','சொல் அட்டையைத் திறக்கவும்: ')+r.jp)+'"><div class="vocab-preview-jp jp" lang="ja">'+wordMarkup(r)+(showCategory?'<span class="vocab-result-level">'+esc(categoryName(r.category))+'</span>':'')+'</div><span class="vocab-meaning-primary" lang="'+primaryLang+'">'+esc(primary)+'</span>'+(secondary&&secondary!==primary?'<span class="vocab-meaning-secondary" lang="'+secondaryLang+'">'+esc(secondary)+'</span>':'')+'</button><div class="vocab-side">'+speaker(r.jp)+iconButton('vocab:'+r.id,'write',text('Writing practice: ','எழுத்துப் பயிற்சி: ')+r.jp,'vocab-write')+'</div></div>';
+  return '<div class="vocab-preview" data-level="'+esc(r.category||'')+'"><button class="vocab-open" data-action="vocab:'+r.id+'" aria-label="'+esc(text('Open vocabulary card: ','சொல் அட்டையைத் திறக்கவும்: ')+r.jp)+'"><div class="vocab-preview-jp jp" lang="ja">'+wordMarkup(r)+(showCategory?'<span class="vocab-result-level">'+esc(categoryName(r.category))+'</span>':'')+'</div>'+(JLanguage.isTamil()&&!r.ta?'<span class="vocab-meaning-primary" lang="ta">'+TamilTranslation.slot(r.en,{cacheOnly:true})+'</span>':'')+'<span class="vocab-meaning-primary" lang="'+primaryLang+'">'+esc(primary)+'</span>'+(secondary&&secondary!==primary?'<span class="vocab-meaning-secondary" lang="'+secondaryLang+'">'+esc(secondary)+'</span>':'')+'</button><div class="vocab-side">'+speaker(r.jp)+iconButton('vocab:'+r.id,'write',text('Writing practice: ','எழுத்துப் பயிற்சி: ')+r.jp,'vocab-write')+'</div></div>';
  }
  const grid='<path class="stroke-grid" d="M54.5 0V109 M0 54.5H109"/>';
  const path=(d,cls,style='')=>'<path class="'+cls+'" d="'+esc(d)+'" pathLength="100"'+(style?' style="'+style+'"':'')+'/>';
@@ -264,18 +264,24 @@ const Vocabulary=(()=>{
   const scroll=p.dialog.scrollTop;
   p.dialog.innerHTML='<div class="verb-dialog-header"><div><h2 id="readingWordTitle">'+esc(p.tab==='forms'?text('Forms','சொல் வடிவங்கள்'):p.tab==='examples'?text('Examples','உதாரணங்கள்'):text('Writing practice','எழுத்துப் பயிற்சி'))+'</h2><div class="reading-popup-context">'+japanese(p.surface)+(p.base.jp!==p.surface.jp?' → '+japanese(p.base):'')+'</div></div><div class="reading-popup-controls">'+tabs+iconButton('reading-popup-close','close',p.tab!=='forms'?text('Return to forms','வடிவங்களுக்குத் திரும்பு'):text('Close','மூடு'),'tool-icon')+'</div></div><div class="verb-dialog-body">'+section+'</div>';
   p.dialog.scrollTop=scroll||0;
+  TamilTranslation.hydrate(p.dialog);
   if(p.tab==='write')bind();else{pad=null;active=null}
  }
  function refreshWriting(){if(readingPopup)renderReadingPopup();else render()}
+ function exampleMeanings(x){
+  const en='<div lang="en" class="example-translation">'+esc(x.en.text)+'</div>';
+  const ta=x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':JLanguage.isTamil()?'<div lang="ta" class="example-translation example-tamil">'+TamilTranslation.slot(x.en.text)+'</div>':'';
+  return JLanguage.isTamil()?ta+en:en+ta;
+ }
  function exampleResults(r,limit,prefix){
   const status=ExampleStore.status(r),rows=ExampleStore.get(r),shown=rows.slice(0,limit),more=rows.length>shown.length||ExampleStore.hasMore(r);
   const jisho='<a class="example-jisho" href="https://jisho.org/search/'+encodeURIComponent(r.jp+' #sentences')+'" target="_blank" rel="noopener">Jisho '+text('examples','உதாரணங்கள்')+' ↗</a>';
-   let body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp)+'</div>'+speaker(x.jp.text)+'</div><div class="example-bottom"><div class="example-meanings"><div lang="en" class="example-translation">'+esc(x.en.text)+'</div>'+(x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':'')+'</div><details class="example-source"><summary aria-label="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'" title="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'">'+JIcon('info')+'</summary><div class="example-credit"><a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a><br>JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></details></div></article>').join('');
+   let body=shown.map(x=>'<article class="example-row"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp)+'</div>'+speaker(x.jp.text)+'</div><div class="example-bottom"><div class="example-meanings">'+exampleMeanings(x)+'</div><details class="example-source"><summary aria-label="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'" title="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'">'+JIcon('info')+'</summary><div class="example-credit"><a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a><br>JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></details></div></article>').join('');
    if(status==='loading'||status==='new')body+='<p class="muted" role="status">'+text('Loading examples…','உதாரணங்கள் ஏற்றப்படுகின்றன…')+'</p>';
    else if(status==='error')body+='<div class="row"><p class="muted" role="status">'+text('Could not load more examples. Try again or open Jisho.','மேலும் உதாரணங்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.')+'</p>'+iconButton(prefix+'-retry','reset',text('Retry examples','மீண்டும் முயலவும்'),'tool-icon')+'</div>';
    else if(more)body+='<div class="row example-more"><span class="muted">'+shown.length+' '+text('examples shown','உதாரணங்கள்')+'</span>'+iconButton(prefix+'-more','more',text('Load more examples','மேலும் உதாரணங்கள்'),'tool-icon')+'</div>';
    else body+='<p class="hint" role="status">'+(shown.length?text('All available examples shown.','கிடைக்கும் உதாரணங்கள் அனைத்தும் காட்டப்பட்டுள்ளன.'):text('No suitable examples found.','பொருத்தமான உதாரணங்கள் கிடைக்கவில்லை.'))+'</p>';
-   if(shown.length)body+='<p class="hint">'+'<a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a> · '+text('Tamil shown where available.','கிடைக்கும் தமிழ்ப் பொருள் மட்டும் காட்டப்படும்.')+'</p>';
+   if(shown.length)body+='<p class="hint">'+'<a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a> · '+text('Tamil shown where available.','தமிழ் கிடைக்காவிட்டால் ஆங்கிலத்திலிருந்து தானியங்கி மொழிபெயர்ப்பு காட்டப்படும்.')+'</p>';
   return '<div id="'+(r.exact?'formExampleResults':'exampleResults')+'" aria-live="polite">'+body+jisho+'</div>';
  }
  function examplesSection(r){
@@ -305,14 +311,14 @@ const Vocabulary=(()=>{
   const r=byId(id);if(!r)return '<p class="empty">Vocabulary not found.</p>';
   if(current!==id)open(id);
   const L=labels(),paths=StrokeStore.get(char)||[];
-  const tamilFirst=JLanguage.isTamil()&&!!r.ta;
+  const tamilFirst=JLanguage.isTamil();
   const primary=tamilFirst?r.ta:r.en,secondary=tamilFirst?r.en:r.ta,primaryLang=tamilFirst?'ta':'en',secondaryLang=tamilFirst?'en':'ta';
   const kind=r.kanaOnly?(/[\p{Script=Hiragana}]/u.test(r.jp)?text('Hiragana','ஹிரகானா'):text('Katakana','கடகானா')):/[\p{Script=Han}]/u.test(r.jp)?text('Kanji','காஞ்சி'):text('Kana','கானா');
   const modeLabel=mode==='order'?L.order:mode==='trace'?L.trace:L.write;
   const modes=[['order',L.order],['trace',L.trace],['write',L.write]];
   return '<section class="card vocabulary-detail'+(r.kanaOnly?' kana-detail':'')+'" data-level="'+esc(r.category||'')+'"><div class="row vocab-meta"><span>'+esc(kind)+(r.category&&r.category.startsWith('N')?' <span class="vocab-level-marker">'+esc(r.category)+'</span>':'')+'</span><span>'+(paths.length?paths.length+' '+esc(L.stroke):'—')+'</span></div><div class="vocab-top"><div><div class="vocab-detail-word jp" lang="ja">'+wordMarkup(r)+'</div>'+(!r.kanaOnly&&!/[\p{Script=Han}]/u.test(r.jp)&&r.reading!==r.jp?'<div class="vocab-reading">'+esc(r.reading)+'</div>':'')+(r.external&&r.romaji?'<div class="vocab-reading">'+esc(r.romaji)+'</div>':'')+'</div>'+speaker(r.jp)+'</div>'+
-  (r.kanaOnly?'<div class="kana-meanings"><div><span>Romaji</span><strong class="vocab-reading">'+esc(r.reading)+'</strong></div><div><span lang="ta">தமிழ்</span><strong lang="ta">'+esc(r.ta||r.en)+'</strong></div></div>':'<p class="vocab-detail-primary" lang="'+primaryLang+'">'+esc(primary)+'</p>'+(secondary&&secondary!==primary?'<p class="vocab-detail-secondary" lang="'+secondaryLang+'">'+esc(secondary)+'</p>':''))+
-  (r.external&&!r.ta?'<p class="hint">'+text('Tamil meaning not yet available.','தமிழ்ப் பொருள் இன்னும் சேர்க்கப்படவில்லை.')+'</p>':'')+verbSection(r)+examplesSection(r)+'<div class="vocab-writing"><div class="row writing-heading"><h2>'+esc(L.title)+'</h2>'+JIcon('write')+'</div>'+
+  (r.kanaOnly?'<div class="kana-meanings"><div><span>Romaji</span><strong class="vocab-reading">'+esc(r.reading)+'</strong></div><div><span lang="ta">தமிழ்</span><strong lang="ta">'+esc(r.ta||r.en)+'</strong></div></div>':'<p class="vocab-detail-primary" lang="'+primaryLang+'">'+(tamilFirst&&!primary?TamilTranslation.slot(r.en):esc(primary))+'</p>'+(secondary&&secondary!==primary?'<p class="vocab-detail-secondary" lang="'+secondaryLang+'">'+esc(secondary)+'</p>':''))+
+  verbSection(r)+examplesSection(r)+'<div class="vocab-writing"><div class="row writing-heading"><h2>'+esc(L.title)+'</h2>'+JIcon('write')+'</div>'+
   writingContent(r)+
   '</div><div class="vocab-source"><a href="https://jisho.org/search/'+encodeURIComponent(r.jp)+'" target="_blank" rel="noopener">Jisho.org</a><span>·</span><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a><span>·</span><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></section>';
  }

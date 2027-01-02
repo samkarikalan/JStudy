@@ -327,3 +327,10 @@ small{font-size:16px}
 .reading-passage>.row:first-child{flex-wrap:wrap}
 .kana-grid small{white-space:normal;overflow-wrap:anywhere}
 .stroke-index{font-size:14px}
+
+/* Tamil translations preserve the original English and identify automatic results. */
+.tamil-auto[hidden]{display:none}
+.tamil-auto{overflow-wrap:anywhere}
+.translation-note{font-size:16px;font-weight:400;color:var(--muted)}
+.translation-retry{display:inline-flex;vertical-align:middle;margin-inline-start:4px}
+.translation-original{display:block;color:var(--study-english);margin-top:8px}
