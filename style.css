@@ -342,3 +342,40 @@ small{font-size:16px}
 .menu-panel{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(740px,calc(100% - 32px));z-index:3;gap:6px;padding:8px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 12px 30px #0004}
 .menu-panel button{min-height:48px;font-size:17px;padding:12px 14px;line-height:1.45}
 .menu-panel button:active{background:var(--soft);color:var(--primary)}
+
+/* Compact, phone-first flashcard session: direction is chosen before study. */
+.furigana-toggle{position:relative;width:44px;min-width:44px;height:44px;padding:0;flex:none}
+.furigana-toggle span{font-size:25px;font-weight:700;line-height:1}
+.furigana-toggle[aria-pressed=false]::after{content:"";position:absolute;width:28px;height:2px;border-radius:2px;background:currentColor;transform:rotate(-45deg);box-shadow:0 0 0 1px var(--bg)}
+.flash-setup>.row{margin-bottom:18px}
+.flash-setup>.row h2,.flash-deck-header h2{font-size:18px;margin:0;min-width:0;overflow-wrap:anywhere}
+.flash-deck-header{margin:0 0 12px}
+.flash-deck-header .bar{margin-top:9px;height:6px}
+.flash-deck-header .tag{white-space:nowrap}
+.flash-stage.card{position:relative;display:grid;place-items:center;min-height:clamp(210px,30dvh,270px);padding:55px 16px 20px;margin-bottom:15px;text-align:center}
+.flash-flip-cover{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;background:transparent}
+.flash-stage>.speak{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:13px}
+.flash-face-content{position:relative;z-index:1;display:grid;gap:15px;justify-items:center;width:100%;pointer-events:none;overflow-wrap:anywhere}
+.flash-face-content button,.flash-face-content a{pointer-events:auto}
+.flash-word{font-size:clamp(39px,12vw,56px);font-weight:650;line-height:1.4;letter-spacing:0;color:var(--study-japanese,var(--ink));max-width:100%}
+.flash-word rt{font-size:.34em;color:var(--study-reading,var(--primary));font-weight:650}
+.flash-meaning{font-size:clamp(22px,6vw,29px);font-weight:650;color:var(--study-english,var(--blue-ink));line-height:1.45}
+.flash-secondary{display:block;font-size:17px;color:var(--muted);margin-top:5px}
+.flash-answer{border-top:1px solid var(--line);padding-top:14px;width:100%}
+.flash-reveal-hint{font-size:16px;color:var(--muted)}
+.flash-kanji-list{margin-bottom:12px}
+.flash-kanji-list h2{font-size:18px;margin-bottom:9px}
+.flash-kanji-row{display:grid;grid-template-columns:58px minmax(0,1fr) 44px 44px;gap:9px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px;margin-bottom:8px}
+.flash-kanji-tile{height:58px;width:58px;background:var(--bg);border-radius:9px;display:grid;place-items:center;overflow:hidden;color:var(--ink)}
+.flash-kanji-tile>span{font-size:38px;font-weight:550;line-height:1}
+.flash-kanji-tile .stroke-demo{margin:0;border:0;border-radius:0;width:100%;height:100%;max-width:none}
+.flash-kanji-count{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.flash-kanji-button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);padding:0}
+.flash-kanji-button .j-icon{width:24px;height:24px}
+.flash-play{background:var(--soft);color:var(--primary)}
+.flash-write{background:var(--bg);color:var(--ink)}
+.flash-credit{font-size:13px;margin:4px 0 8px;color:var(--muted);text-align:right}
+.flash-credit a{color:inherit}
+.flash-review{margin-top:10px}
+:root[data-contrast=high] .flash-kanji-row,:root[data-contrast=high] .flash-kanji-button{border-width:2px}
+@media(max-width:350px){.flash-kanji-row{grid-template-columns:49px minmax(0,1fr) 44px 44px;gap:6px;padding:7px}.flash-kanji-tile{width:49px;height:49px}.flash-kanji-count{font-size:15px}}
