@@ -1,6 +1,6 @@
 # JStudy – Japanese learning
 
-Version 1.38. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.39. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
@@ -91,3 +91,5 @@ Version 1.36: N5-first Kanji Memory popup with 125 beginner characters (JStudy l
 Version 1.37: Smart flashcard creator on All/Hard/Good/Easy review lists. Filter by existing vocabulary word types (including all adjectives and verbs + adjectives), select 5–100 cards, All or custom quantity, and choose shuffled or existing list order. Search and word type restrict both preview and generated deck; matching count and effective session size update immediately. Defaults are 20 random cards; preferences are stored per review list on the device and included in progress backups. Existing rating, learning direction, return navigation and review IDs are preserved.
 
 Version 1.38: Icon-only Forms shortcut beside pronunciation in flashcard sessions, using the existing conjugation popup with rules, examples and writing practice. Shown for supported verbs and adjectives whenever the Japanese side is visible. Closing restores the current card and review state.
+
+Version 1.39: Create reading practice from the smart flashcard list using existing Tatoeba examples and cached vocabulary records. Respects the current filters, card count and order; requests examples in batches of five words, with at most two lookups in parallel. Independent sentences (not a generated story), clickable target words, pronunciation, furigana, optional translations and per-sentence attribution. Missing examples are reported with retry; no new AI, keys or backend.

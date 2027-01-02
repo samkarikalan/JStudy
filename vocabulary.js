@@ -224,13 +224,13 @@ const Vocabulary=(()=>{
  function exampleCredit(s){
   return '<a href="https://tatoeba.org/sentences/show/'+s.id+'" target="_blank" rel="noopener">#'+s.id+(s.owner?' · '+esc(s.owner):' · Tatoeba')+'</a> · <a href="'+esc(ExampleStore.licenseUrl(s))+'" target="_blank" rel="noopener">'+esc(s.license)+'</a>';
  }
- function exampleJapanese(r,jp){
+ function exampleJapanese(r,jp,action=""){
   const value=jp.text,forms=ExampleStore.forms(r).sort((a,b)=>b.jp.length-a.jp.length),ranges=[];
   for(let offset=0;offset<value.length;){
    const f=forms.find(x=>x.jp&&value.startsWith(x.jp,offset));
    if(f){ranges.push({start:offset,end:offset+f.jp.length,form:f});offset+=f.jp.length}else offset++;
   }
-  const wrap=(html,highlight)=>highlight?'<span class="example-target">'+html+'</span>':html;
+  const wrap=(html,highlight)=>highlight?(action?'<button type="button" class="example-target example-reading-link" data-action="'+esc(action)+'" title="'+esc(text('Study word','சொல்லைப் பயிலவும்'))+'">'+html+'</button>':'<span class="example-target">'+html+'</span>'):html;
   // Plain text and the selected word still work when a source transcription is missing.
   function fallback(start,end){
    let out='',offset=start;
@@ -296,7 +296,7 @@ const Vocabulary=(()=>{
   const base=forms.find(f=>f.jp===dict)||{jp:dict,reading:r.reading};
   readingPopup={dialog,trigger,r,surface:original,base,forms,tab:'forms',formsScroll:0,formsAction:'',word:original,writingRecord:null,saved:{char,mode,playing,ink,active,pad}};
   dialog.id='readingWordDialog';dialog.className='verb-forms-dialog reading-word-dialog';dialog.setAttribute('aria-labelledby','readingWordTitle');
-  dialog.addEventListener('close',()=>{const p=readingPopup;readingPopup=null;dialog.remove();if(p){({char,mode,playing,ink,active,pad}=p.saved);if(page==='vocabularyCard'&&pad!==document.querySelector('#writingPad'))bind();if(p.trigger?.isConnected)p.trigger.focus({preventScroll:true});else document.querySelector(page==='vocabularyCard'?'[data-action="vocab-forms"]':page==='flash'?'[data-action="flash-forms"]':'[data-action="reading-word:'+encodeURIComponent(surface)+'"]')?.focus({preventScroll:true})}},{once:true});
+  dialog.addEventListener('close',()=>{const p=readingPopup;readingPopup=null;dialog.remove();if(p){({char,mode,playing,ink,active,pad}=p.saved);if(page==='vocabularyCard'&&pad!==document.querySelector('#writingPad'))bind();if(p.trigger?.isConnected)p.trigger.focus({preventScroll:true});else if(page==='exampleReading')Array.from(document.querySelectorAll('.example-reading-link')).find(b=>b.dataset.action===p.trigger?.dataset.action)?.focus({preventScroll:true});else document.querySelector(page==='vocabularyCard'?'[data-action="vocab-forms"]':page==='flash'?'[data-action="flash-forms"]':'[data-action="reading-word:'+encodeURIComponent(surface)+'"]')?.focus({preventScroll:true})}},{once:true});
   dialog.addEventListener('cancel',e=>{if(readingPopup&&readingPopup.tab!=='forms'){e.preventDefault();returnToForms()}});
   document.body.appendChild(dialog);renderReadingPopup();dialog.showModal();
   return true;
@@ -362,6 +362,9 @@ const Vocabulary=(()=>{
   const en='<div lang="en" class="example-translation">'+esc(x.en.text)+'</div>';
   const ta=x.ta?'<div lang="ta" class="example-translation example-tamil">'+esc(x.ta.text)+'</div>':JLanguage.isTamil()?'<div lang="ta" class="example-translation example-tamil">'+TamilTranslation.slot(x.en.text)+'</div>':'';
   return JLanguage.isTamil()?ta+en:en+ta;
+ }
+ function readingExampleCard(r,x,action){
+  return '<article class="example-row example-reading-card"><div class="row example-jp"><div lang="ja">'+exampleJapanese(r,x.jp,action)+'</div>'+speaker(x.jp.text)+'</div><div class="example-bottom"><details class="example-reading-translation"><summary>'+esc(text('Show translation','மொழிபெயர்ப்பைக் காட்டு'))+'</summary><div class="example-meanings">'+exampleMeanings(x)+'</div></details><details class="example-source"><summary aria-label="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'" title="'+esc(text('Source and license','மூலம் மற்றும் உரிமம்'))+'">'+JIcon('info')+'</summary><div class="example-credit"><a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a><br>JP: '+exampleCredit(x.jp)+'<br>EN: '+exampleCredit(x.en)+(x.ta?'<br>TA: '+exampleCredit(x.ta):'')+'</div></details></div></article>';
  }
  function exampleResults(r,limit,prefix){
   const status=ExampleStore.status(r),rows=ExampleStore.get(r),shown=rows.slice(0,limit),more=rows.length>shown.length||ExampleStore.hasMore(r);
@@ -448,5 +451,5 @@ const Vocabulary=(()=>{
   else if(action==='vocab-undo'){(ink[drawingKey()]||[]).pop();refreshWriting()}
   else if(action==='vocab-clear'){ink[drawingKey()]=[];refreshWriting()}
  }
- return {snapshot,restoreView,closePopup,verbDialogMarkup,showReadingForms,showCharacterPractice,flashAnimation:animation,records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more,restoreProgress,capturePosition,onScroll,afterRender,setFilter,resume,toggleStudied,typesFor,wordTypes:()=>typeDefs.map(x=>[...x]),isStudied};
+ return {snapshot,restoreView,closePopup,readingExampleCard,verbDialogMarkup,showReadingForms,showCharacterPractice,flashAnimation:animation,records,byId,byWord,open,preview,detail,bind,handle,refreshReadings,categories,category,categoryName,categoryWords,categoryCount,totalCount,categoryList,menu,categoryPage,enter,load,setQuery,more,restoreProgress,capturePosition,onScroll,afterRender,setFilter,resume,toggleStudied,typesFor,wordTypes:()=>typeDefs.map(x=>[...x]),isStudied};
 })();

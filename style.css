@@ -524,3 +524,15 @@ input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable
 .flash-creator .flash-custom-count[hidden]{display:none!important}
 .flash-creator #flashCreatorStart{margin-top:2px}
 @media(max-width:350px){.flash-creator-grid{gap:7px}.flash-creator select{padding-left:8px;padding-right:8px}}
+
+/* v1.39: selected-word example reading practice */
+.flash-reading-start{display:flex;align-items:center;justify-content:center;gap:8px}
+.flash-reading-start .j-icon{width:22px;height:22px;flex:none}
+.example-reading-header{position:relative}
+.example-reading-header .study-source-info{margin-left:auto}
+.example-reading-card .example-jp{font-size:clamp(20px,5.5vw,28px);line-height:2}
+.example-reading-card .example-jp>div{flex:1}
+.example-reading-card .example-reading-link{display:inline;vertical-align:baseline;appearance:none;-webkit-appearance:none;border:0;background:transparent;margin:0;padding:0;font:inherit;font-weight:800;color:var(--study-japanese);text-decoration:underline;text-underline-offset:4px;min-height:0;min-width:0;white-space:normal;cursor:pointer}
+.example-reading-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.example-reading-translation summary{font-size:16px;cursor:pointer;color:var(--study-example);padding:8px 0}
+.example-reading-missing strong{font-size:21px;color:var(--study-japanese)}
