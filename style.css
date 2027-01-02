@@ -474,3 +474,42 @@ input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable
 .vocab-progress-heading{flex-wrap:wrap;gap:4px}
 .vocab-progress-meta{margin-inline-start:auto;gap:3px}
 .vocab-category-header .vocab-study-controls{margin-top:0}
+
+/* v1.36 N5 kanji memory: use the existing theme and high-contrast palette */
+.writing-modes.memory-enabled{grid-template-columns:repeat(4,minmax(0,1fr))}
+.memory-open{background:var(--violet)!important;color:var(--violet-ink)!important;border-color:var(--violet-ink)!important}
+.memory-list-entry{margin:0 0 12px}.memory-list-entry .j-icon{width:27px;height:27px}
+.memory-header-actions{display:flex;gap:8px;flex-shrink:0}
+.kanji-memory-dialog .verb-dialog-header{gap:8px}
+.kanji-memory-dialog .verb-dialog-header h2{font-size:20px;line-height:1.35}
+.memory-body{font-size:17px;line-height:1.65}
+.memory-hero,.memory-recall{display:grid;justify-items:center;text-align:center;gap:8px;background:var(--soft);border-radius:16px;padding:18px 12px;margin-bottom:16px}
+.memory-character{font-size:78px;font-weight:650;line-height:1.2;color:var(--primary)}
+.memory-colored{width:120px;height:120px;display:block;overflow:visible}
+.memory-colored path{fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.memory-meaning{font-size:24px;font-weight:750;display:block;color:var(--ink)}
+.memory-secondary{font-size:17px;font-weight:500;color:var(--muted);display:block}
+.memory-section{padding:14px 0;border-top:1px solid var(--line)}
+.memory-section h3{font-size:19px;color:var(--primary);margin-bottom:10px}
+.memory-components{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:8px}
+.memory-part{border:1px solid currentColor;border-radius:12px;text-align:center;padding:8px 4px;display:grid;align-content:start;gap:4px}
+.memory-part strong{font-size:36px;line-height:1.4}
+.memory-part span{font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.memory-color-0{color:var(--blue-ink)}.memory-part.memory-color-0{background:var(--blue)}
+.memory-color-1{color:var(--primary)}.memory-part.memory-color-1{background:var(--soft)}
+.memory-color-2{color:var(--amber-ink)}.memory-part.memory-color-2{background:var(--amber)}
+.memory-color-3{color:var(--violet-ink)}.memory-part.memory-color-3{background:var(--violet)}
+.memory-story{padding:12px 14px;margin-top:12px;background:var(--amber);color:var(--amber-ink);border-radius:12px}
+.memory-story p{margin:5px 0}.memory-story .memory-secondary{color:var(--ink)}
+.memory-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.memory-readings>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;align-content:start;gap:4px}
+.memory-readings span{font-size:16px;color:var(--muted)}.memory-readings strong{font-size:20px;color:var(--primary);overflow-wrap:anywhere}
+.memory-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.memory-compare>div{background:var(--violet);color:var(--violet-ink);padding:10px;border-radius:12px;text-align:center;display:grid;font-size:17px}.memory-compare strong{font-size:42px;line-height:1.4}
+.memory-word{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.memory-word>div{min-width:0}.memory-word-jp{font-size:24px;font-weight:700;color:var(--amber-ink)}.memory-word-meaning{font-size:17px;color:var(--blue-ink)}
+.memory-kanji-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.memory-kanji-grid button{display:grid;align-content:start;gap:3px;text-align:center;min-height:86px;border:1px solid var(--line);border-radius:12px;padding:9px 4px;background:var(--soft);color:var(--primary)}
+.memory-kanji-grid b{font-size:32px;line-height:1.2}.memory-kanji-grid span{font-size:16px;overflow-wrap:anywhere;color:var(--ink)}
+.memory-question{font-size:76px;font-weight:750;min-height:130px;color:var(--muted)}.memory-recall .button{margin-top:12px}
+.memory-source{justify-content:flex-end;margin-top:8px}
+:root[data-contrast=high] .memory-part,:root[data-contrast=high] .memory-readings>div,:root[data-contrast=high] .memory-kanji-grid button{border-width:2px}
