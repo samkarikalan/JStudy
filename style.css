@@ -413,3 +413,21 @@ input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable
 .grammar-feedback.wrong{background:var(--bad-bg);color:var(--bad)}
 .grammar-feedback p{color:var(--ink);line-height:1.7}
 :root[data-contrast=high] .grammar-example,:root[data-contrast=high] .grammar-formation{border-width:2px}
+
+/* Review lists live within Flashcards and reuse the theme-aware module cards. */
+.flash-group-menu .module-icon.hard{background:var(--bad-bg);color:var(--bad)}
+.flash-group-menu .module-icon.good{background:var(--soft);color:var(--good)}
+.flash-list-head h2{margin:0}
+.flash-list-head .row{margin-bottom:12px}
+.flash-list-head .field{margin-bottom:0}
+.flash-list-row{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:72px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px}
+.flash-list-word{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.flash-list-word strong{font-size:23px;line-height:1.6;color:var(--study-japanese,var(--ink))}
+.flash-list-word>span{font-size:17px;line-height:1.5;color:var(--study-english,var(--blue-ink))}
+.flash-rating-marker{width:11px;height:11px;border-radius:50%;flex:none}
+.flash-rating-marker[data-rating=hard]{background:var(--bad)}
+.flash-rating-marker[data-rating=good]{background:var(--good)}
+.flash-rating-marker[data-rating=easy]{background:var(--study-japanese,var(--amber-ink))}
+.flash-list-empty{padding:12px}
+.flash-review [data-action="rate:hard"]{color:var(--bad);border-color:var(--bad)}
+:root[data-contrast=high] .flash-list-row{border-width:2px}
