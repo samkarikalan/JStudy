@@ -296,7 +296,7 @@ const Vocabulary=(()=>{
   const base=forms.find(f=>f.jp===dict)||{jp:dict,reading:r.reading};
   readingPopup={dialog,trigger,r,surface:original,base,forms,tab:'forms',formsScroll:0,formsAction:'',word:original,writingRecord:null,saved:{char,mode,playing,ink,active,pad}};
   dialog.id='readingWordDialog';dialog.className='verb-forms-dialog reading-word-dialog';dialog.setAttribute('aria-labelledby','readingWordTitle');
-  dialog.addEventListener('close',()=>{const p=readingPopup;readingPopup=null;dialog.remove();if(p){({char,mode,playing,ink,active,pad}=p.saved);if(page==='vocabularyCard'&&pad!==document.querySelector('#writingPad'))bind();if(p.trigger?.isConnected)p.trigger.focus({preventScroll:true});else document.querySelector(page==='vocabularyCard'?'[data-action="vocab-forms"]':'[data-action="reading-word:'+encodeURIComponent(surface)+'"]')?.focus({preventScroll:true})}},{once:true});
+  dialog.addEventListener('close',()=>{const p=readingPopup;readingPopup=null;dialog.remove();if(p){({char,mode,playing,ink,active,pad}=p.saved);if(page==='vocabularyCard'&&pad!==document.querySelector('#writingPad'))bind();if(p.trigger?.isConnected)p.trigger.focus({preventScroll:true});else document.querySelector(page==='vocabularyCard'?'[data-action="vocab-forms"]':page==='flash'?'[data-action="flash-forms"]':'[data-action="reading-word:'+encodeURIComponent(surface)+'"]')?.focus({preventScroll:true})}},{once:true});
   dialog.addEventListener('cancel',e=>{if(readingPopup&&readingPopup.tab!=='forms'){e.preventDefault();returnToForms()}});
   document.body.appendChild(dialog);renderReadingPopup();dialog.showModal();
   return true;

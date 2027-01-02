@@ -355,6 +355,7 @@ small{font-size:16px}
 .flash-stage.card{position:relative;display:grid;place-items:center;min-height:clamp(210px,30dvh,270px);padding:55px 16px 20px;margin-bottom:15px;text-align:center}
 .flash-flip-cover{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;background:transparent}
 .flash-stage>.speak{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:13px}
+.flash-stage>.flash-forms{position:absolute;top:12px;right:64px;z-index:2;width:44px;height:44px;border-radius:13px;color:var(--study-english);background:var(--blue)}
 .flash-face-content{position:relative;z-index:1;display:grid;gap:15px;justify-items:center;width:100%;pointer-events:none;overflow-wrap:anywhere}
 .flash-face-content button,.flash-face-content a{pointer-events:auto}
 .flash-word{font-size:clamp(39px,12vw,56px);font-weight:650;line-height:1.4;letter-spacing:0;color:var(--study-japanese,var(--ink));max-width:100%}
