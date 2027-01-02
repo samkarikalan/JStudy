@@ -3,7 +3,7 @@
 const Grammar=(()=>{
  const topics=Object.entries(GRAMMAR_DATA).flatMap(([level,rows])=>rows.map(([id,pattern,en,ta,formEn,formTa,ruleEn,ruleTa,examples,distractors])=>({id,level,pattern,en,ta,formEn,formTa,ruleEn,ruleTa,examples,distractors})));
  const byId=id=>topics.find(t=>t.id===id);
- const scoped=()=>topics.filter(t=>scope==='all'||t.level===scope);
+ const scoped=()=>topics.filter(t=>includesLevel(t.level));
  const count=()=>scoped().length;
  const entries=()=>state.grammar||{};
  const completed=()=>scoped().filter(t=>entries()[t.id]?.passed===true).length;
@@ -18,7 +18,7 @@ const Grammar=(()=>{
  const example=x=>'<div class="grammar-example"><div class="grammar-example-top"><div class="grammar-jp" lang="ja">'+sentence(x[0])+'</div>'+speaker(plain(x[0]))+'</div><p class="grammar-translation" lang="'+(JLanguage.isTamil()?'ta':'en')+'">'+esc(local(x[1],x[2]))+'</p>'+(JLanguage.isTamil()?'<p class="grammar-secondary" lang="en">'+esc(x[1])+'</p>':'')+'</div>';
  function list(){
   const list=scoped(),levels=['N5','N4','N3','N2','N1'];
-  return '<section class="card grammar-progress"><div class="row"><h2>'+local('Grammar patterns','இலக்கண வடிவங்கள்')+'</h2><span class="tag">'+completed()+' / '+list.length+'</span></div>'+bar(completed(),list.length)+'<p class="muted">'+local('Choose a pattern to study its formation and examples.','விதிகளையும் உதாரணங்களையும் படிக்க ஒரு வடிவத்தைத் தேர்ந்தெடுக்கவும்.')+'</p></section>'+levels.filter(level=>list.some(t=>t.level===level)).map(level=>(scope==='all'?'<h2 class="sectiontitle">'+level+'</h2>':'')+'<div class="module-list">'+list.filter(t=>t.level===level).map(t=>'<button class="module-card grammar-row" data-action="grammar-open:'+esc(t.id)+'"><span class="module-icon '+(entries()[t.id]?.passed?'':'violet')+'">'+(entries()[t.id]?.passed?'✓':'文')+'</span><span class="module-text"><strong lang="ja">'+esc(t.pattern)+'</strong><span>'+esc(local(t.en,t.ta))+'</span></span><span class="chevron" aria-hidden="true">›</span></button>').join('')+'</div>').join('')+'<p class="foot">'+local('JStudy grammar topics are grouped by approximate learning level.','JStudy இலக்கணப் பாடங்கள் தோராயமான கற்றல் நிலைப்படி தொகுக்கப்பட்டுள்ளன.')+'</p>';
+  return '<section class="card grammar-progress"><div class="row"><h2>'+local('Grammar patterns','இலக்கண வடிவங்கள்')+'</h2><span class="tag">'+completed()+' / '+list.length+'</span></div>'+bar(completed(),list.length)+'<p class="muted">'+local('Choose a pattern to study its formation and examples.','விதிகளையும் உதாரணங்களையும் படிக்க ஒரு வடிவத்தைத் தேர்ந்தெடுக்கவும்.')+'</p></section>'+levels.filter(level=>list.some(t=>t.level===level)).map(level=>(scopeLevels(scope).length>1?'<h2 class="sectiontitle">'+level+'</h2>':'')+'<div class="module-list">'+list.filter(t=>t.level===level).map(t=>'<button class="module-card grammar-row" data-action="grammar-open:'+esc(t.id)+'"><span class="module-icon '+(entries()[t.id]?.passed?'':'violet')+'">'+(entries()[t.id]?.passed?'✓':'文')+'</span><span class="module-text"><strong lang="ja">'+esc(t.pattern)+'</strong><span>'+esc(local(t.en,t.ta))+'</span></span><span class="chevron" aria-hidden="true">›</span></button>').join('')+'</div>').join('')+'<p class="foot">'+local('JStudy grammar topics are grouped by approximate learning level.','JStudy இலக்கணப் பாடங்கள் தோராயமான கற்றல் நிலைப்படி தொகுக்கப்பட்டுள்ளன.')+'</p>';
  }
  const answerPosition=t=>Array.from(t.id).reduce((n,c)=>n+c.charCodeAt(0),0)%3;
  function question(t){

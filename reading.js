@@ -116,13 +116,13 @@ const ReadingLibrary=(()=>{
  async function more(level){
   if(getStatus(level)==='loading')return;
   status.set(level,'loading');
-  const update=()=>{if(typeof page!=='undefined'&&['reading','dashboard','progress'].includes(page)&&(scope===level||scope==='all'||level==='all'))render()};
+  const update=()=>{if(typeof page!=='undefined'&&['reading','dashboard','progress'].includes(page)&&(scopeLevels(level).some(l=>includesLevel(l))))render()};
   update();
   try{
    await hydrate();
    const r=await fetch('./data/reading-index.json',{cache:'no-cache'});if(!r.ok)throw Error('Reading index unavailable');
    const index=await r.json();if(index.schema!==1||!Array.isArray(index.packs)||index.packs.length>10000||index.packs.some(p=>!p||!levels.includes(p.level)||!pathPattern.test(p.path)||!p.path.startsWith('reading-'+p.level.toLowerCase()+'-')))throw Error('Invalid reading index');
-   const candidates=index.packs.filter(p=>(level==='all'||p.level===level)&&!packs.has(p.path));
+   const candidates=index.packs.filter(p=>includesLevel(p.level,level)&&!packs.has(p.path));
    if(!candidates.length){status.set(level,'complete');return}
    const path=candidates[0].path,res=await fetch('./data/'+path);if(!res.ok)throw Error('Reading pack unavailable');
    const rows=await res.json();if(!valid(path,rows))throw Error('Invalid reading pack');
