@@ -439,3 +439,21 @@ input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable
 .level-confirm{display:grid;gap:12px}
 .level-confirm .row{flex-wrap:wrap}
 .level-summary{font-weight:700;color:var(--primary)}
+
+/* Vocabulary progress and part-of-speech filters */
+.vocab-study-controls{display:grid;gap:8px;margin-top:14px}
+.vocab-study-controls .bar{margin:0 0 4px}
+.vocab-study-controls .field{margin:5px 0}
+.vocab-status-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vocab-status-filter .button{padding:9px 5px;min-width:0;line-height:1.3;overflow-wrap:anywhere;font-size:16px}
+.vocab-status-filter .button[aria-pressed="true"]{background:var(--soft);color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.vocab-studied{color:var(--muted);background:var(--surface)}
+.vocab-studied[aria-pressed="true"]{color:var(--good);background:var(--soft);border-color:var(--good)}
+.vocab-studied[aria-pressed="true"] .j-icon circle{fill:var(--good);stroke:var(--good)}
+.vocab-studied[aria-pressed="true"] .j-icon path{stroke:var(--bg)}
+.vocab-detail-actions{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto!important}
+.vocab-pos{display:inline-block;font-size:16px;font-weight:650;color:var(--muted);margin-top:4px}
+.vocab-preview[data-pos="verb"] .vocab-preview-jp,.vocab-pos[data-pos="verb"]{color:var(--primary)}
+.vocab-preview:is([data-pos="i-adj"],[data-pos="na-adj"],[data-pos="adj"]) .vocab-preview-jp,.vocab-pos:is([data-pos="i-adj"],[data-pos="na-adj"],[data-pos="adj"]){color:var(--violet-ink)}
+.vocab-preview:is([data-pos="adverb"],[data-pos="number"],[data-pos="pronoun"]) .vocab-preview-jp,.vocab-pos:is([data-pos="adverb"],[data-pos="number"],[data-pos="pronoun"]){color:var(--blue-ink)}
+.vocab-pos[data-pos="noun"]{color:var(--amber-ink)}
