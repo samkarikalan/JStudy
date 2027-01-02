@@ -379,3 +379,8 @@ small{font-size:16px}
 .flash-review{margin-top:10px}
 :root[data-contrast=high] .flash-kanji-row,:root[data-contrast=high] .flash-kanji-button{border-width:2px}
 @media(max-width:350px){.flash-kanji-row{grid-template-columns:49px minmax(0,1fr) 44px 44px;gap:6px;padding:7px}.flash-kanji-tile{width:49px;height:49px}.flash-kanji-count{font-size:15px}}
+
+/* Prevent native long-press selection and lookup menus over study UI, including dialogs.
+   Text entry remains editable; do not disable touch scrolling or writing-pad gestures. */
+*,*::before,*::after{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable]:not([contenteditable="false"]) *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

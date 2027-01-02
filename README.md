@@ -1,6 +1,6 @@
 # JStudy – Japanese learning
 
-Version 1.27. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
+Version 1.28. A standalone mobile-first PWA adapted from the IBStudy card navigation, study and theme patterns. IBStudy remains unchanged.
 
 - 11 original lessons: hiragana, katakana, introductions, particles, polite verbs, kanji and five IB Japanese B thematic practice groups.
 - Study cards, example sentences, notes, Japanese text-to-speech (requires a device Japanese voice), spaced-review flashcards, multiple-choice quizzes and a rolling 7-day study plan.
@@ -67,3 +67,5 @@ Version 1.25 displays Tamil first in Tamil mode. Tatoeba's direct Tamil translat
 Version 1.26 reduces the hamburger menu to Home (selected-level dashboard, default All), Levels (level selector), and Settings. Menu floats over a dimmed, non-interactive current page; tapping outside, pressing Escape or Back, or selecting an item closes it.
 
 Version 1.27 adds a pre-deck learning direction screen, compact flashcards, a single-symbol furigana toggle, and separate kanji stroke animation and writing-practice controls. Reverse-direction flashcards hide Japanese and its kanji until the answer is revealed. Writing closes back to the original card. Stroke data retains KanjiVG attribution.
+
+Version 1.28 disables native text selection and long-press context menus on study pages and dialogs while preserving text editing in search and note fields.
